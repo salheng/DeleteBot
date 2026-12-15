@@ -72,3 +72,7 @@ Demo: `?demo` for the first visit; press Check my replies in the demo for the se
 ## After editing JS or CSS
 
 Run `node tools/stamp.js`. It adds a content fingerprint to each script and stylesheet link (`js/app.js?v=3f9a1c2b`) so browsers load the new file. `tests/data.test.js` fails if a link is out of date.
+
+## Hosting (Cloudflare Workers, static files)
+
+`wrangler.jsonc` deploys the site as a Worker with static assets only (no server code) and turns on the `workers.dev` address. `.assetsignore` keeps everything that isn't the website (tests, `service/`, `tools/`, notes, local secrets) from being served. `_headers` adds security headers. Pushing to `main` redeploys. Add the live address to the Google OAuth client's Authorised JavaScript origins.

@@ -1,0 +1,13 @@
+# Files in the repo that must never be served. Only the website goes live.
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+node_modules
+.wrangler
+/config.js
+README.md
+TODO.md
+service
+tests
+tools

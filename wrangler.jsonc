@@ -1,0 +1,13 @@
+// Cloudflare Worker that serves the DeleteBot website as static files. No server code runs.
+// The backend (summary and check-in emails) is separate, in service/.
+{
+  "name": "deletebot",
+  "compatibility_date": "2026-12-01",
+  // Turns on the https://deletebot.<your-subdomain>.workers.dev address.
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
