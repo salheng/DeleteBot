@@ -1,0 +1,8 @@
+# Local secrets: never commit. The app only needs the client ID, which is in js/config.js.
+/config.js
+.env
+.env.*
+service/.dev.vars
+.wrangler/
+node_modules/
+.DS_Store

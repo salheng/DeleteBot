@@ -1,0 +1,8 @@
+{
+  "meta": {
+    "about": "Australian breaches missing from Have I Been Pwned. Add entries by hand, only with an official source: the company's own notice or a regulator's page. Matched by domain only.",
+    "fields": "company, domains (web domains, all known), breachDate (YYYY-MM-DD, when it happened), dataTypes (what was involved), officialNotice (https link to the company's or regulator's notice), checkedOn (YYYY-MM-DD)",
+    "toCheck": "Candidates to research by hand before adding: Optus (2022), Medibank (2022), Latitude Financial (2023), Qantas (2025). Not added yet: we haven't read their official notices."
+  },
+  "breaches": []
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Privacy policy | DeleteBot</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styles.css?v=408b205e">
+</head>
+<body>
+<header class="wrap"><div class="logo"><a href="./">Delete<span>Bot</span></a></div></header>
+<main class="wrap doc">
+<h1 class="small">Privacy policy</h1>
+<p class="draftnote">Draft for legal review. Not yet approved for launch.</p>
+<p>Last updated 14 December 2026.</p>
+<h2>The short version</h2>
+<ul>
+<li>We don't have an account system, and no server of ours ever sees your emails or your Gmail access.</li>
+<li>Everything DeleteBot reads from your inbox stays in this browser tab and is gone when you close it or press "Wipe this page".</li>
+<li>Nothing is saved to your device: no cookies, local storage or other browser storage.</li>
+<li>We don't use analytics, ads, error-logging services or outside AI.</li>
+<li>Three things can pass through or be kept by our small service, and only if you choose them: your summary email, check-in reminders and shared replies. Each is explained below.</li>
+</ul>
+<h2>If you connect Gmail</h2>
+<p>You sign in with Google, and Google gives this page a temporary access key. It's kept in the page's memory only, never saved and never sent to us. We ask Google to cancel it when you finish, press Stop, or press Disconnect Gmail, then check that it no longer works. If it isn't cancelled, it stops working on its own within about an hour.</p>
+<p>We ask for these permissions, each only when it's needed:</p>
+<ul>
+<li><strong>Read your email</strong> (gmail.readonly). To find companies, we search your email for each company on our list and read the sender, recipient, subject and date. If you choose the slower full scan, we read those details for your newest 10,000 emails. For companies we can contact, we open a few emails to look for a membership number. We don't open emails from banks, insurers or health providers. On a later visit, we use this to find your DeleteBot requests and the replies to them.</li>
+<li><strong>Send email</strong> (gmail.send). Only when you press Send, and only for the emails you reviewed, from your address, one at a time.</li>
+<li><strong>Manage labels</strong> (gmail.labels) and <strong>basic settings</strong> (gmail.settings.basic). Only when you press Send, to make a "DeleteBot" label and a filter that moves replies to your +deletebot address out of your inbox. The filter keeps working after our access ends. You can delete it in Gmail under Settings, See all settings, Filters and blocked addresses.</li>
+</ul>
+<p>In limited mode we ask for gmail.metadata instead of gmail.readonly. We read the sender, recipient, subject and date of your emails, and can't open the emails themselves or search them.</p>
+<p>Your browser talks to Google directly. DeleteBot's use of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+<h2>What we keep</h2>
+<h3>Your summary email (on unless you switch it off)</h3>
+<p>So we can email you a list of who you asked, your browser sends our service:</p>
+<ul>
+<li>a signed token from Google that proves your email address (we swap it for a short-lived ticket, so a long visit doesn't lose your summary)</li>
+<li>your first name, so the email can say "Hi"</li>
+<li>for each request: a reference code, what you asked for, the date and whether it was sent</li>
+<li>which business it was: its ID if it's on our list, or just the business name as plain text if it isn't</li>
+</ul>
+<p>It never sends your emails, the addresses you wrote to, membership numbers, documents or your Gmail access. We send the summary only to the address Google confirms, then forget the list. We don't save it or log it. Our email provider keeps a copy of sent messages for [PLACEHOLDER: provider and retention, to confirm before launch].</p>
+<h3>Check-in reminders (only if you say yes)</h3>
+<p>We keep your email address, the date you sent your requests, which reminders have gone out, and a random unsubscribe code. That's all. We email you after 7 and 30 days. The record is deleted after the 30-day email, or straight away if you unsubscribe.</p>
+<h3>Shared replies (only if you say yes)</h3>
+<p>We add our review address, [PLACEHOLDER: review address], as a second reply address, so companies' replies also come to our team. We read them by hand to write stronger requests, note only the lesson, and never sell them or use them to train AI. An automatic job permanently deletes every reply within 7 days, including from the bin. If you say no, our address appears nowhere in your emails. We ask again each visit.</p>
+<h2>If you don't connect Gmail</h2>
+<p>The name, email and membership numbers you type stay on the page. Your own email app sends the emails.</p>
+<h2>What our web host sees</h2>
+<p>Like any website, the server that hosts these files can see basic request details such as your IP address and browser type. [To confirm once hosting is chosen: who the host is, what it logs and for how long.]</p>
+<h2>Questions</h2>
+<p>[Contact address to be added before launch.] You can also contact the <a href="https://www.oaic.gov.au/">Office of the Australian Information Commissioner</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,4873 @@
+{
+  "meta": {
+    "updated": "2026-12-15",
+    "about": "privacyEmail and requestFormUrl only come from the company's own privacy policy page (privacyPolicyUrl), checked on checkedOn. null means not confirmed: never guess. domains are sender domains used to recognise emails (subdomains match too); they are not contact addresses and were not individually verified. requestFormUrl is an extra field for companies that take requests through a form.",
+    "playbook": "Edited by hand as we learn from replies. templateVersion: which email wording this company gets. usuallyAsksFor: what the company tends to ask for (e.g. 'member number', 'web form'). extraLines: sentences added to emails to this company. Never put customer details here: no names, email addresses, numbers or reply text.",
+    "fasterRoute": "A quicker way to ask, such as the company's own delete form or an in-account setting. url must be on the company's own website and checked by hand; type is 'form' or 'in account'; signInNeeded true/false; pasteText is short text to paste; checkedOn is the date checked. tested is true only if we tried it ourselves: only then may the site call it faster, otherwise it says 'may be faster'. Leave all null until confirmed. Never customer details.",
+    "region": "AU or global. The first scan step checks every company here: 100 Australian and 50 global. Companies with no checked contact are still found and shown, but nothing is sent to them."
+  },
+  "companies": [
+    {
+      "id": "coles",
+      "name": "Coles",
+      "type": "Supermarket",
+      "domains": [
+        "coles.com.au",
+        "colesgroup.com.au",
+        "liquorland.com.au",
+        "firstchoiceliquor.com.au",
+        "vintagecellars.com.au"
+      ],
+      "privacyEmail": "privacy@coles.com.au",
+      "privacyPolicyUrl": "https://www.colesgroup.com.au/public/",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "You'll need to enter your card again next time you order online.",
+      "notes": "Policy covers Coles Supermarkets, Coles Online, Liquorland, First Choice, Vintage Cellars, Coles Express. Contact in section 8.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "kmart",
+      "name": "Kmart",
+      "type": "Department store",
+      "domains": [
+        "kmart.com.au"
+      ],
+      "privacyEmail": "kmartprivacyofficer@kmart.com.au",
+      "privacyPolicyUrl": "https://www.kmart.com.au/privacy-policy-kmart/",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Save any receipts you need for returns first.",
+      "notes": "Page shows the domain capitalised (Kmart.com.au). Policy updated December 2026.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "type": "Department store",
+      "domains": [
+        "target.com.au"
+      ],
+      "privacyEmail": "privacyofficer@target.com.au",
+      "privacyPolicyUrl": "https://www.target.com.au/privacy-policy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Save any receipts you need for returns first.",
+      "notes": "Policy updated December 2026.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "the-good-guys",
+      "name": "The Good Guys",
+      "type": "Electronics store",
+      "domains": [
+        "thegoodguys.com.au"
+      ],
+      "privacyEmail": "privacy@thegoodguys.com.au",
+      "privacyPolicyUrl": "https://www.thegoodguys.com.au/privacy-policy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Save any receipts you need for warranty first.",
+      "notes": "",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "aldi",
+      "name": "ALDI",
+      "type": "Supermarket",
+      "domains": [
+        "aldi.com.au"
+      ],
+      "privacyEmail": "dataprotection@aldi.com.au",
+      "privacyPolicyUrl": "https://www.aldi.com.au/privacy-policy/",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Save any receipts you need for returns or warranty first.",
+      "notes": "",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "endeavour",
+      "name": "Dan Murphy's and BWS",
+      "type": "Liquor store",
+      "domains": [
+        "danmurphys.com.au",
+        "bws.com.au",
+        "endeavourgroup.com.au",
+        "edg.com.au",
+        "langtons.com.au"
+      ],
+      "privacyEmail": "privacysupport@edg.com.au",
+      "privacyPolicyUrl": "https://www.endeavourgroup.com.au/privacy-at-endeavour-group/privacy-policy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Closing a My Dan's account loses any member offers.",
+      "notes": "Address is Cloudflare-protected on the page; decoded from the page's own link. Policy covers Dan Murphy's, BWS, Langtons, ALH Group.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "marley-spoon",
+      "name": "Marley Spoon",
+      "type": "Meal kits",
+      "domains": [
+        "marleyspoon.com.au",
+        "marleyspoon.com"
+      ],
+      "privacyEmail": "contact@marleyspoon.com.au",
+      "privacyPolicyUrl": "https://marleyspoon.com.au/privacy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Cancel any active subscription first, or deliveries may continue.",
+      "notes": "General contact address, which the policy gives for exercising privacy rights.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "ticketmaster",
+      "name": "Ticketmaster",
+      "type": "Event tickets",
+      "domains": [
+        "ticketmaster.com.au",
+        "ticketmaster.com"
+      ],
+      "privacyEmail": "privacy@ticketmaster.com.au",
+      "privacyPolicyUrl": "https://privacy.ticketmaster.com.au/privacy-policy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": "https://privacyportal.onetrust.com/webform/ba6f9c5b-dda5-43bd-bac4-4e06afccd928/9a08cb77-3fb6-4ef6-bbf5-322245d5d218",
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Wait until after any event you've already booked. They may refuse while you hold tickets.",
+      "notes": "Policy also offers a webform for access and deletion. Last updated 30 November 2026.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "oztix",
+      "name": "Oztix",
+      "type": "Event tickets",
+      "domains": [
+        "oztix.com.au"
+      ],
+      "privacyEmail": "privacy@oztix.com.au",
+      "privacyPolicyUrl": "https://www.oztix.com.au/legal/privacy-policy/",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Wait until after any event you've already booked.",
+      "notes": "Policy version 4.0, last updated 10 December 2026.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "crown-melbourne",
+      "name": "Crown Melbourne",
+      "type": "Casino and hotel",
+      "domains": [
+        "crownmelbourne.com.au"
+      ],
+      "privacyEmail": "privacymanager@crownmelbourne.com.au",
+      "privacyPolicyUrl": "https://www.crownresorts.com.au/privacy-policy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Casinos must keep some records by law. Closing Crown Rewards loses any points.",
+      "notes": "",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "crown-sydney",
+      "name": "Crown Sydney",
+      "type": "Casino and hotel",
+      "domains": [
+        "crownsydney.com.au"
+      ],
+      "privacyEmail": "privacymanager@crownsydney.com.au",
+      "privacyPolicyUrl": "https://www.crownresorts.com.au/privacy-policy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Casinos must keep some records by law. Closing Crown Rewards loses any points.",
+      "notes": "",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "crown-perth",
+      "name": "Crown Perth",
+      "type": "Casino and hotel",
+      "domains": [
+        "crownperth.com.au"
+      ],
+      "privacyEmail": "privacy@crownperth.com.au",
+      "privacyPolicyUrl": "https://www.crownresorts.com.au/privacy-policy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Casinos must keep some records by law. Closing Crown Rewards loses any points.",
+      "notes": "",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "telstra",
+      "name": "Telstra",
+      "type": "Phone and internet",
+      "domains": [
+        "telstra.com",
+        "telstra.com.au"
+      ],
+      "privacyEmail": "privacy@online.telstra.com.au",
+      "privacyPolicyUrl": "https://www.telstra.com.au/privacy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Check your bill payment method first so your service isn't interrupted.",
+      "notes": "",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "tpg-telecom",
+      "name": "Vodafone, TPG and iiNet",
+      "type": "Phone and internet",
+      "domains": [
+        "vodafone.com.au",
+        "tpgtelecom.com.au",
+        "tpg.com.au",
+        "iinet.net.au",
+        "internode.on.net",
+        "lebara.com.au",
+        "felixmobile.com.au"
+      ],
+      "privacyEmail": "privacy@tpgtelecom.com.au",
+      "privacyPolicyUrl": "https://www.tpgtelecom.com.au/privacy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Check your bill payment method first so your service isn't interrupted.",
+      "notes": "One privacy team for all TPG Telecom brands.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "belong",
+      "name": "Belong",
+      "type": "Phone and internet",
+      "domains": [
+        "belong.com.au"
+      ],
+      "privacyEmail": "privacy@belong.com.au",
+      "privacyPolicyUrl": "https://www.telstra.com.au/privacy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Check your bill payment method first so your service isn't interrupted.",
+      "notes": "Listed in Telstra's privacy statement. Belong is a Telstra brand.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "uber",
+      "name": "Uber and Uber Eats",
+      "type": "Rides and food delivery",
+      "domains": [
+        "uber.com",
+        "ubereats.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "https://www.uber.com/legal/en/document/?name=privacy-notice&country=australia&lang=en",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": "https://help.uber.com/riders/article/submit-a-privacy-inquiry?nodeId=489292a2-27ce-42f5-9a47-d4dd017559fd",
+      "requestMethod": "web form",
+      "sensitive": false,
+      "warning": "Use up any Uber Cash or vouchers first.",
+      "notes": "No privacy email published. Australian section links this privacy inquiry form. The policy also says deletion can be requested in the app's Privacy menu. Last updated 4 December 2026.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "hoyts",
+      "name": "HOYTS",
+      "type": "Cinemas",
+      "domains": [
+        "hoyts.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "https://www.hoyts.com.au/privacy-policy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": "https://www.hoyts.com.au/contact-us",
+      "requestMethod": "web form",
+      "sensitive": false,
+      "warning": "Closing HOYTS Rewards loses any points.",
+      "notes": "No privacy email published. The policy sends privacy requests to Customer Service via the contact page.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "snug",
+      "name": "Snug",
+      "type": "Rental applications",
+      "domains": [
+        "snug.com",
+        "snug.com.au"
+      ],
+      "privacyEmail": "privacy@snug.com",
+      "privacyPolicyUrl": "https://snug.com/privacy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Wait until any rental application you care about is decided.",
+      "notes": "",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "lj-hooker",
+      "name": "LJ Hooker",
+      "type": "Real estate",
+      "domains": [
+        "ljhooker.com",
+        "ljhooker.com.au"
+      ],
+      "privacyEmail": "compliance@ljhooker.com",
+      "privacyPolicyUrl": "https://www.ljhooker.com.au/privacy-policy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Offices are run separately and may hold their own copies. If you rented or bought through them, agents can have legal duties to keep some records.",
+      "notes": "Listed as the privacy officer's email.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "australia-post",
+      "name": "Australia Post",
+      "type": "Post and parcels",
+      "domains": [
+        "auspost.com.au"
+      ],
+      "privacyEmail": "privacy@auspost.com.au",
+      "privacyPolicyUrl": "https://auspost.com.au/privacy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "Australia Post is government-owned and keeps some records under the Archives Act.",
+      "notes": "",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "commbank",
+      "name": "Commonwealth Bank",
+      "type": "Bank",
+      "domains": [
+        "cba.com.au",
+        "commbank.com.au"
+      ],
+      "privacyEmail": "myprivacyrequest@cba.com.au",
+      "privacyPolicyUrl": "https://www.commbank.com.au/support/privacy.html",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "Banks must keep many records by law, and you need this account.",
+      "notes": "",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "ing",
+      "name": "ING",
+      "type": "Bank",
+      "domains": [
+        "ing.com.au"
+      ],
+      "privacyEmail": "privacyaccessrequests.au@ing.com",
+      "privacyPolicyUrl": "https://www.ing.com.au/privacy.html",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "Banks must keep many records by law, and you need this account.",
+      "notes": "",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "nab",
+      "name": "NAB",
+      "type": "Bank",
+      "domains": [
+        "nab.com.au",
+        "ubank.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "https://www.nab.com.au/common/privacy-policy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": "https://www.nab.com.au/privacy/access-form",
+      "requestMethod": "web form",
+      "sensitive": true,
+      "warning": "Banks must keep many records by law, and you need this account.",
+      "notes": "NAB's published route is its Personal Information Access form.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "anz",
+      "name": "ANZ",
+      "type": "Bank",
+      "domains": [
+        "anz.com",
+        "anz.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "https://www.anz.com.au/privacy/centre/policy/",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": "https://www.anz.com.au/complaint",
+      "requestMethod": "web form",
+      "sensitive": true,
+      "warning": "Banks must keep many records by law, and you need this account.",
+      "notes": "ANZ lists its online complaints form for privacy matters.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "nib",
+      "name": "nib",
+      "type": "Health insurer",
+      "domains": [
+        "nib.com.au"
+      ],
+      "privacyEmail": "privacyofficer@nib.com.au",
+      "privacyPolicyUrl": "https://www.nib.com.au/legal/privacy-policy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "Deleting details could affect your cover or claims.",
+      "notes": "",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "monash-ivf",
+      "name": "Monash IVF",
+      "type": "Health provider",
+      "domains": [
+        "monashivf.com",
+        "monashivfgroup.com"
+      ],
+      "privacyEmail": "privacy.officer@monashivfgroup.com",
+      "privacyPolicyUrl": "https://monashivf.com/privacy-policy/",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "Health records must be kept for years under state law.",
+      "notes": "",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "woolworths",
+      "name": "Woolworths and Everyday Rewards",
+      "type": "Supermarket",
+      "domains": [
+        "woolworths.com.au",
+        "woolworthsrewards.com.au",
+        "everyday.com.au",
+        "woolworthsgroup.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Privacy pages currently show the December 2026 incident notice instead of the policy. Search results point to privacy@woolworths.com.au; confirm on the live policy before adding.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "bigw",
+      "name": "BIG W",
+      "type": "Department store",
+      "domains": [
+        "bigw.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Policy page timed out during our check.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "jbhifi",
+      "name": "JB Hi-Fi",
+      "type": "Electronics store",
+      "domains": [
+        "jbhifi.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Policy page could not be read automatically.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "harvey-norman",
+      "name": "Harvey Norman",
+      "type": "Electronics and furniture",
+      "domains": [
+        "harveynorman.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Site blocked our automated check.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "bunnings",
+      "name": "Bunnings",
+      "type": "Hardware store",
+      "domains": [
+        "bunnings.com.au"
+      ],
+      "privacyEmail": "privacy@bunnings.com.au",
+      "privacyPolicyUrl": "https://www.bunnings.com.au/policies/privacy-policy-credit",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Save any receipts you need for returns or warranty first.",
+      "notes": "Address is on Bunnings' own credit-reporting privacy policy (Privacy Officer). The main policy (bunnings.com.au/policies/privacy-policy, updated December 2026) didn't show its contact text to our check. Recheck by hand.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "officeworks",
+      "name": "Officeworks",
+      "type": "Office supplies",
+      "domains": [
+        "officeworks.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Site blocked our automated check.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "myer",
+      "name": "Myer",
+      "type": "Department store",
+      "domains": [
+        "myer.com.au"
+      ],
+      "privacyEmail": "myer.privacy@myer.com.au",
+      "privacyPolicyUrl": "https://www.myer.com.au/content/privacy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Closing MYER one loses any points or rewards.",
+      "notes": "Section 9 \"Complaints or Questions\". Access requests go to privacy.accessrequests@myer.com.au; marketing opt-outs to privacy@myer.com.au.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "david-jones",
+      "name": "David Jones",
+      "type": "Department store",
+      "domains": [
+        "davidjones.com",
+        "davidjones.com.au"
+      ],
+      "privacyEmail": "privacy@davidjones.com.au",
+      "privacyPolicyUrl": "https://www.davidjones.com/information/privacy-and-security",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Closing David Jones Rewards loses any points or vouchers.",
+      "notes": "\"Contacting us\" section. Page header says last updated December 2026; body says September 2025.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "the-iconic",
+      "name": "THE ICONIC",
+      "type": "Online fashion",
+      "domains": [
+        "theiconic.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Policy text could not be read automatically.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "catch",
+      "name": "Catch",
+      "type": "Online marketplace",
+      "domains": [
+        "catch.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Site blocked our automated check.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "kogan",
+      "name": "Kogan",
+      "type": "Online marketplace",
+      "domains": [
+        "kogan.com",
+        "kogan.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Site blocked our automated check.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "chemist-warehouse",
+      "name": "Chemist Warehouse",
+      "type": "Pharmacy",
+      "domains": [
+        "chemistwarehouse.com.au",
+        "ultrabeauty.com.au"
+      ],
+      "privacyEmail": "privacy@chemistwarehouse.com.au",
+      "privacyPolicyUrl": "https://www.chemistwarehouse.com.au/help-centre/terms-and-policies/privacy-policy",
+      "checkedOn": "2026-12-14",
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "Save any receipts you need for returns first.",
+      "notes": "Section 19 \"Contact us\", Privacy Officer. Last updated December 2026. Covers chemistwarehouse.com.au and ultrabeauty.com.au.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "priceline",
+      "name": "Priceline Pharmacy",
+      "type": "Pharmacy",
+      "domains": [
+        "priceline.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Policy page not found at the address we tried.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "flybuys",
+      "name": "Flybuys",
+      "type": "Loyalty program",
+      "domains": [
+        "flybuys.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Policy page loads with JavaScript only.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "qantas",
+      "name": "Qantas and Frequent Flyer",
+      "type": "Airline",
+      "domains": [
+        "qantas.com",
+        "qantas.com.au",
+        "qantasloyalty.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Policy page timed out during our check.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "jetstar",
+      "name": "Jetstar",
+      "type": "Airline",
+      "domains": [
+        "jetstar.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Policy page timed out during our check.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "virgin-australia",
+      "name": "Virgin Australia and Velocity",
+      "type": "Airline",
+      "domains": [
+        "virginaustralia.com",
+        "velocityfrequentflyer.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Policy page timed out during our check.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "webjet",
+      "name": "Webjet",
+      "type": "Travel booking",
+      "domains": [
+        "webjet.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Policy names a Data Protection Officer but the email is hidden from automated readers.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "flight-centre",
+      "name": "Flight Centre",
+      "type": "Travel agent",
+      "domains": [
+        "flightcentre.com.au",
+        "flightcentre.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Policy page loads with JavaScript only.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "doordash",
+      "name": "DoorDash",
+      "type": "Food delivery",
+      "domains": [
+        "doordash.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Site blocked our automated check.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "menulog",
+      "name": "Menulog",
+      "type": "Food delivery",
+      "domains": [
+        "menulog.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Menulog appears to have closed (its site says \"Menulog is closed\"). Kept for matching old emails.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "hellofresh",
+      "name": "HelloFresh",
+      "type": "Meal kits",
+      "domains": [
+        "hellofresh.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Policy page not found at the address we tried.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "ticketek",
+      "name": "Ticketek",
+      "type": "Event tickets",
+      "domains": [
+        "ticketek.com.au",
+        "ticketek.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Policy page timed out during our check.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "optus",
+      "name": "Optus",
+      "type": "Phone and internet",
+      "domains": [
+        "optus.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": "",
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Site blocked our automated check.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "canva",
+      "name": "Canva",
+      "type": "Design tool",
+      "domains": [
+        "canva.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "afterpay",
+      "name": "Afterpay",
+      "type": "Buy now, pay later",
+      "domains": [
+        "afterpay.com",
+        "afterpay.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "zip",
+      "name": "Zip",
+      "type": "Buy now, pay later",
+      "domains": [
+        "zip.co",
+        "zipmoney.com.au",
+        "zippay.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "westpac",
+      "name": "Westpac",
+      "type": "Bank",
+      "domains": [
+        "westpac.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "st-george",
+      "name": "St.George",
+      "type": "Bank",
+      "domains": [
+        "stgeorge.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "bendigo-bank",
+      "name": "Bendigo Bank",
+      "type": "Bank",
+      "domains": [
+        "bendigobank.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "macquarie",
+      "name": "Macquarie",
+      "type": "Bank",
+      "domains": [
+        "macquarie.com.au",
+        "macquarie.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "up-bank",
+      "name": "Up",
+      "type": "Bank",
+      "domains": [
+        "up.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "medibank",
+      "name": "Medibank and ahm",
+      "type": "Health insurer",
+      "domains": [
+        "medibank.com.au",
+        "ahm.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "bupa",
+      "name": "Bupa",
+      "type": "Health insurer",
+      "domains": [
+        "bupa.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "hcf",
+      "name": "HCF",
+      "type": "Health insurer",
+      "domains": [
+        "hcf.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "aami",
+      "name": "AAMI",
+      "type": "Insurer",
+      "domains": [
+        "aami.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "suncorp",
+      "name": "Suncorp",
+      "type": "Insurer",
+      "domains": [
+        "suncorp.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "nrma",
+      "name": "NRMA",
+      "type": "Insurer",
+      "domains": [
+        "nrma.com.au",
+        "mynrma.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "racv",
+      "name": "RACV",
+      "type": "Insurer",
+      "domains": [
+        "racv.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "budget-direct",
+      "name": "Budget Direct",
+      "type": "Insurer",
+      "domains": [
+        "budgetdirect.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "youi",
+      "name": "Youi",
+      "type": "Insurer",
+      "domains": [
+        "youi.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "agl",
+      "name": "AGL",
+      "type": "Energy",
+      "domains": [
+        "agl.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "origin",
+      "name": "Origin Energy",
+      "type": "Energy",
+      "domains": [
+        "originenergy.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "energyaustralia",
+      "name": "EnergyAustralia",
+      "type": "Energy",
+      "domains": [
+        "energyaustralia.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "red-energy",
+      "name": "Red Energy",
+      "type": "Energy",
+      "domains": [
+        "redenergy.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "aussie-broadband",
+      "name": "Aussie Broadband",
+      "type": "Phone and internet",
+      "domains": [
+        "aussiebroadband.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "amaysim",
+      "name": "amaysim",
+      "type": "Phone and internet",
+      "domains": [
+        "amaysim.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "boost-mobile",
+      "name": "Boost Mobile",
+      "type": "Phone and internet",
+      "domains": [
+        "boost.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "foxtel",
+      "name": "Foxtel, Kayo and BINGE",
+      "type": "Streaming",
+      "domains": [
+        "foxtel.com.au",
+        "kayosports.com.au",
+        "binge.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "stan",
+      "name": "Stan",
+      "type": "Streaming",
+      "domains": [
+        "stan.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "seek",
+      "name": "SEEK",
+      "type": "Job site",
+      "domains": [
+        "seek.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "domain",
+      "name": "Domain",
+      "type": "Real estate",
+      "domains": [
+        "domain.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "rea",
+      "name": "realestate.com.au",
+      "type": "Real estate",
+      "domains": [
+        "realestate.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "ray-white",
+      "name": "Ray White",
+      "type": "Real estate",
+      "domains": [
+        "raywhite.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "gumtree",
+      "name": "Gumtree",
+      "type": "Online marketplace",
+      "domains": [
+        "gumtree.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "carsales",
+      "name": "carsales",
+      "type": "Online marketplace",
+      "domains": [
+        "carsales.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "airtasker",
+      "name": "Airtasker",
+      "type": "Online marketplace",
+      "domains": [
+        "airtasker.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "hipages",
+      "name": "hipages",
+      "type": "Online marketplace",
+      "domains": [
+        "hipages.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "event-cinemas",
+      "name": "Event Cinemas",
+      "type": "Cinemas",
+      "domains": [
+        "eventcinemas.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "dymocks",
+      "name": "Dymocks",
+      "type": "Bookshop",
+      "domains": [
+        "dymocks.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "booktopia",
+      "name": "Booktopia",
+      "type": "Bookshop",
+      "domains": [
+        "booktopia.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "rebel",
+      "name": "rebel",
+      "type": "Sports and outdoors",
+      "domains": [
+        "rebelsport.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "supercheap-auto",
+      "name": "Supercheap Auto",
+      "type": "Car parts",
+      "domains": [
+        "supercheapauto.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "bcf",
+      "name": "BCF",
+      "type": "Sports and outdoors",
+      "domains": [
+        "bcf.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "cotton-on",
+      "name": "Cotton On",
+      "type": "Fashion",
+      "domains": [
+        "cottonon.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "country-road",
+      "name": "Country Road",
+      "type": "Fashion",
+      "domains": [
+        "countryroad.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "adore-beauty",
+      "name": "Adore Beauty",
+      "type": "Beauty",
+      "domains": [
+        "adorebeauty.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "mecca",
+      "name": "MECCA",
+      "type": "Beauty",
+      "domains": [
+        "mecca.com.au",
+        "mecca.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "petbarn",
+      "name": "Petbarn",
+      "type": "Pet store",
+      "domains": [
+        "petbarn.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "amart",
+      "name": "Amart Furniture",
+      "type": "Furniture",
+      "domains": [
+        "amartfurniture.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "temple-webster",
+      "name": "Temple & Webster",
+      "type": "Furniture",
+      "domains": [
+        "templeandwebster.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "linkt",
+      "name": "Linkt",
+      "type": "Tolls",
+      "domains": [
+        "linkt.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "dominos",
+      "name": "Domino’s",
+      "type": "Food delivery",
+      "domains": [
+        "dominos.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "sportsbet",
+      "name": "Sportsbet",
+      "type": "Betting",
+      "domains": [
+        "sportsbet.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "specsavers",
+      "name": "Specsavers",
+      "type": "Health provider",
+      "domains": [
+        "specsavers.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "hotdoc",
+      "name": "HotDoc",
+      "type": "Health provider",
+      "domains": [
+        "hotdoc.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "AU"
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "type": "Online marketplace",
+      "domains": [
+        "amazon.com.au",
+        "amazon.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "ebay",
+      "name": "eBay",
+      "type": "Online marketplace",
+      "domains": [
+        "ebay.com.au",
+        "ebay.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "type": "Payments",
+      "domains": [
+        "paypal.com",
+        "paypal.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": true,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "type": "Tech company",
+      "domains": [
+        "apple.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft and Xbox",
+      "type": "Tech company",
+      "domains": [
+        "microsoft.com",
+        "xbox.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "type": "Streaming",
+      "domains": [
+        "netflix.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "type": "Streaming",
+      "domains": [
+        "spotify.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "disney-plus",
+      "name": "Disney+",
+      "type": "Streaming",
+      "domains": [
+        "disneyplus.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "meta",
+      "name": "Facebook and Instagram",
+      "type": "Social media",
+      "domains": [
+        "facebookmail.com",
+        "facebook.com",
+        "instagram.com",
+        "meta.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "type": "Social media",
+      "domains": [
+        "linkedin.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "x",
+      "name": "X (Twitter)",
+      "type": "Social media",
+      "domains": [
+        "x.com",
+        "twitter.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "type": "Social media",
+      "domains": [
+        "tiktok.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "snapchat",
+      "name": "Snapchat",
+      "type": "Social media",
+      "domains": [
+        "snapchat.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "pinterest",
+      "name": "Pinterest",
+      "type": "Social media",
+      "domains": [
+        "pinterest.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "type": "Social media",
+      "domains": [
+        "reddit.com",
+        "redditmail.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "type": "Social media",
+      "domains": [
+        "discord.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "airbnb",
+      "name": "Airbnb",
+      "type": "Travel booking",
+      "domains": [
+        "airbnb.com",
+        "airbnb.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "booking",
+      "name": "Booking.com",
+      "type": "Travel booking",
+      "domains": [
+        "booking.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "expedia",
+      "name": "Expedia, Hotels.com and Wotif",
+      "type": "Travel booking",
+      "domains": [
+        "expedia.com.au",
+        "expedia.com",
+        "hotels.com",
+        "wotif.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "agoda",
+      "name": "Agoda",
+      "type": "Travel booking",
+      "domains": [
+        "agoda.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "tripadvisor",
+      "name": "Tripadvisor",
+      "type": "Travel booking",
+      "domains": [
+        "tripadvisor.com",
+        "tripadvisor.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "emirates",
+      "name": "Emirates",
+      "type": "Airline",
+      "domains": [
+        "emirates.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "shein",
+      "name": "SHEIN",
+      "type": "Online fashion",
+      "domains": [
+        "shein.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "temu",
+      "name": "Temu",
+      "type": "Online marketplace",
+      "domains": [
+        "temu.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "aliexpress",
+      "name": "AliExpress",
+      "type": "Online marketplace",
+      "domains": [
+        "aliexpress.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "asos",
+      "name": "ASOS",
+      "type": "Online fashion",
+      "domains": [
+        "asos.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "zara",
+      "name": "Zara",
+      "type": "Fashion",
+      "domains": [
+        "zara.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "hm",
+      "name": "H&M",
+      "type": "Fashion",
+      "domains": [
+        "hm.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "uniqlo",
+      "name": "UNIQLO",
+      "type": "Fashion",
+      "domains": [
+        "uniqlo.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "nike",
+      "name": "Nike",
+      "type": "Sports and outdoors",
+      "domains": [
+        "nike.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "adidas",
+      "name": "adidas",
+      "type": "Sports and outdoors",
+      "domains": [
+        "adidas.com",
+        "adidas.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "etsy",
+      "name": "Etsy",
+      "type": "Online marketplace",
+      "domains": [
+        "etsy.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "ikea",
+      "name": "IKEA",
+      "type": "Furniture",
+      "domains": [
+        "ikea.com",
+        "ikea.com.au"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "samsung",
+      "name": "Samsung",
+      "type": "Tech company",
+      "domains": [
+        "samsung.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "type": "Cloud storage",
+      "domains": [
+        "dropbox.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "type": "Video calls",
+      "domains": [
+        "zoom.us"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "duolingo",
+      "name": "Duolingo",
+      "type": "Learning app",
+      "domains": [
+        "duolingo.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "audible",
+      "name": "Audible",
+      "type": "Audiobooks",
+      "domains": [
+        "audible.com.au",
+        "audible.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "strava",
+      "name": "Strava",
+      "type": "Fitness app",
+      "domains": [
+        "strava.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "tinder",
+      "name": "Tinder",
+      "type": "Dating app",
+      "domains": [
+        "gotinder.com",
+        "tinder.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "bumble",
+      "name": "Bumble",
+      "type": "Dating app",
+      "domains": [
+        "bumble.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "hinge",
+      "name": "Hinge",
+      "type": "Dating app",
+      "domains": [
+        "hinge.co"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "twitch",
+      "name": "Twitch",
+      "type": "Gaming",
+      "domains": [
+        "twitch.tv"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "type": "Gaming",
+      "domains": [
+        "steampowered.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "playstation",
+      "name": "PlayStation",
+      "type": "Gaming",
+      "domains": [
+        "playstation.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "epic-games",
+      "name": "Epic Games",
+      "type": "Gaming",
+      "domains": [
+        "epicgames.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "nintendo",
+      "name": "Nintendo",
+      "type": "Gaming",
+      "domains": [
+        "nintendo.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    },
+    {
+      "id": "didi",
+      "name": "DiDi",
+      "type": "Rides and food delivery",
+      "domains": [
+        "didiglobal.com"
+      ],
+      "privacyEmail": null,
+      "privacyPolicyUrl": null,
+      "checkedOn": null,
+      "deletePageUrl": null,
+      "requestFormUrl": null,
+      "requestMethod": "email",
+      "sensitive": false,
+      "warning": "",
+      "notes": "Added 15 December 2026 so the scan can recognise it. Privacy contact not checked yet: find it on their own privacy policy before use.",
+      "playbook": {
+        "templateVersion": 1,
+        "usuallyAsksFor": [],
+        "extraLines": [],
+        "lastReviewed": null
+      },
+      "fasterRoute": {
+        "url": null,
+        "type": null,
+        "signInNeeded": null,
+        "pasteText": null,
+        "checkedOn": null,
+        "tested": false
+      },
+      "region": "global"
+    }
+  ]
+}

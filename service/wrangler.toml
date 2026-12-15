@@ -1,0 +1,25 @@
+# >>> PLACEHOLDERS. Nothing here is deployed. Fill in once the domain and accounts exist.
+name = "deletebot-service"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# No request logs or traces: the service must not log what passes through it.
+[observability]
+enabled = false
+
+[triggers]
+crons = ["0 20 * * *"]  # daily, 7am Sydney (AEDT)
+
+[[d1_databases]]
+binding = "DB"
+database_name = "deletebot"
+database_id = "PLACEHOLDER-D1-ID"
+
+[vars]
+SITE_ORIGIN = "https://PLACEHOLDER-SITE.example"
+SITE_URL = "https://PLACEHOLDER-SITE.example/"
+SERVICE_URL = "https://PLACEHOLDER-SERVICE.example"
+SUMMARY_FROM = "summary@PLACEHOLDER-DOMAIN.example"
+GOOGLE_CLIENT_ID = "407528760650-d1o0gqhore6ear4ob8bobconr9dodkfm.apps.googleusercontent.com"
+SES_REGION = "ap-southeast-2"
+# Secrets (wrangler secret put): SES_ACCESS_KEY_ID, SES_SECRET_ACCESS_KEY, COUNTER_KEY
