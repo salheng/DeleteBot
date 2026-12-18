@@ -380,9 +380,9 @@
   /* ---------- Email drafts ---------- */
 
   var ASK_TEXT = {
-    'Name': 'my name', 'Email': 'my email address', 'Phone': 'my phone number', 'Address': 'my addresses, including old ones',
-    'Saved card': 'saved payment cards', 'Marketing profile': 'marketing and advertising profiles about me',
-    'Member number': 'my membership record'
+    'Name': 'name', 'Email': 'email address', 'Phone': 'phone number', 'Address': 'addresses (including old ones)',
+    'Saved card': 'saved payment cards', 'Marketing profile': 'marketing profile',
+    'Member number': 'membership record'
   };
 
   var TAG_LINE = 'Sent by me, from my own email, using DeleteBot.';
@@ -414,33 +414,46 @@
     var email = cleanHeader(user.email) || '[your email address]';
     var memberFact = facts.filter(function (x) { return x.label === 'Member number' && x.value; })[0];
     var member = cleanHeader(opts.member || (memberFact && memberFact.value) || '');
-    var who = opts.guest ?
-      'I checked out with you as a guest, using this email address, ' + email + '.' :
-      'I\u2019m writing from the email address on my account, ' + email + '.' + (member ? ' My member number is ' + member + '.' : '');
+    var pb = (company && company.playbook) || {};
+    // The brand is named in the request because some companies share a privacy mailbox (BIG W and Woolworths).
+    var acct = company ? 'my account with ' + company.name : 'my account';
 
-    var ask = [];
+    var items = [];
     facts.forEach(function (x) {
       if (factState(x.rule, choice) !== 'gone') return;
       var t = ASK_TEXT[x.label];
-      if (t && ask.indexOf('- ' + t) === -1) ask.push('- ' + t);
+      if (t && items.indexOf(t) === -1) items.push(t);
     });
-    if (facts.some(function (x) { return x.rule === 'law'; })) ask.push("- past records you aren't legally required to keep");
+    var past = facts.some(function (x) { return x.rule === 'law'; });
+    // Strip keeps the account, so past records are qualified. Delete and guest already say "aren't legally required to keep".
+    var pastText = choice === 'strip' ? 'any past records you aren\'t legally required to keep' : 'past records';
+    var all = past ? items.concat([pastText]) : items;
+    var list = all.length ? (items.length ? 'my ' : '') + listJoin(all) : '';
 
-    var open;
-    if (choice === 'strip') open = who + ' I want to keep my account open.\n\nPlease delete any personal information you no longer need, including:';
-    else if (opts.guest) open = who + '\n\nPlease tell me what personal information you hold about me, then delete everything you aren\u2019t legally required to keep, including:';
-    else open = who + '\n\nPlease close my account and delete all personal information you aren\u2019t legally required to keep, including:';
+    var open, scope;
+    if (choice === 'strip') {
+      open = 'I\'d like to keep ' + acct + ' open, but please delete any personal information you no longer need.';
+      scope = list ? 'That includes ' + list + '.' : '';
+    } else if (opts.guest) {
+      open = 'I shopped with ' + (company ? company.name : 'you') + ' as a guest. Please tell me what personal information you hold about me, then delete everything you aren\'t legally required to keep.';
+      scope = list ? 'That includes ' + list + '.' : '';
+    } else {
+      open = 'Please close ' + acct + ' and delete my personal information.';
+      scope = 'Please delete everything you aren\'t legally required to keep' + (list ? ', including ' + list : '') + '.';
+    }
 
-    var pb = (company && company.playbook) || {};
+    var details = 'My details:\nName: ' + name + '\n' + (opts.guest ? 'Email I used: ' : 'Email on the account: ') + email +
+      (member && !opts.guest ? '\nMember number: ' + member : '');
+
     var extra = playbookLines(company, pb).concat(opts.extraLines || pb.extraLines || []).map(cleanLine).filter(Boolean);
     var greeting = 'Hi ' + (company ? company.name : 'there') + ' privacy team,';
-    return greeting + '\n\n' + open + '\n' + ask.join('\n') +
+    return greeting + '\n\n' + open + '\n\n' + details +
+      (scope ? '\n\n' + scope : '') +
       (extra.length ? '\n\n' + extra.join('\n\n') : '') +
       '\n\nPlease also stop sending me marketing, and stop sharing my information with third parties for marketing.' +
-      '\n\nIf you have any questions, please ask them all in one reply. If this isn\u2019t enough to find my ' + (opts.guest ? 'details' : 'account') + ', please tell me what you need. ' +
-      VERIFY_TEXT[VERIFY_TEXT[pb.verify] ? pb.verify : 'email'] +
-      '\n\nWhen it\u2019s done, please confirm what you deleted, what you kept, why you kept it and when it will be deleted.' +
-      '\n\nThanks,\n' + name;
+      '\n\n' + VERIFY_TEXT[VERIFY_TEXT[pb.verify] ? pb.verify : 'email'] + ' If you need anything else from me, please ask for it all in one reply.' +
+      '\n\nOnce it\'s done, could you let me know what you deleted, what you kept and why, and when the rest will be deleted?' +
+      '\n\nThanks for your help,\n' + name;
   }
 
   /*
@@ -450,9 +463,9 @@
    *   a company with both an email and a form is asked to treat the email as the form request
    */
   var VERIFY_TEXT = {
-    email: 'If you need to confirm it\u2019s me, please send a code or link to this email address rather than asking for ID documents.',
-    'sign in': 'If you need to confirm it\u2019s me, I can sign in to my account, or you can send a code or link to this email address.',
-    phone: 'If you need to call me to confirm it\u2019s me, please email first so I know the call is really from you.'
+    email: 'If you need to confirm it\'s me, please send a code or link to this email address rather than asking for ID documents.',
+    'sign in': 'If you need to confirm it\'s me, I can sign in to my account, or you can send a code or link to this email address.',
+    phone: 'If you need to call me to confirm it\'s me, please email first so I know the call is really from you.'
   };
 
   function listJoin(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
@@ -462,7 +475,7 @@
     var also = (pb.alsoCovers || []).map(cleanLine).filter(Boolean).slice(0, 5);
     if (also.length) out.push('Please include any details you hold for me through ' + listJoin(also) + '.');
     var law = cleanLine(pb.keepsByLaw);
-    if (law) out.push('I understand you may need to keep some ' + law + '. Please keep only what the law requires, and delete the rest.');
+    if (law) out.push('I understand you may need to keep some ' + law + '. Please keep only what the law requires.');
     if (company && company.privacyEmail && company.requestFormUrl) out.push('If you usually take these requests through your online form, please treat this email as that request.');
     return out;
   }
@@ -527,6 +540,30 @@
     return out;
   }
 
+  /*
+   * Quoted-printable (RFC 2045): the body travels as readable text, not base64. Spam filters score a base64
+   * plain-text body as "disguised" text, and these emails need to reach a real person's inbox.
+   * Lines are at most 76 characters, with a soft break (=) that never splits an =XX escape.
+   */
+  function quotedPrintable(text) {
+    var HEX = '0123456789ABCDEF';
+    return String(text).replace(/\r\n?/g, '\n').split('\n').map(function (line) {
+      var bytes = utf8Bytes(line), parts = [], i;
+      for (i = 0; i < bytes.length; i++) {
+        var c = bytes[i], last = i === bytes.length - 1;
+        if ((c >= 33 && c <= 126 && c !== 61) || ((c === 32 || c === 9) && !last)) parts.push(String.fromCharCode(c));
+        else parts.push('=' + HEX[c >> 4] + HEX[c & 15]);
+      }
+      var out = [], cur = '';
+      parts.forEach(function (t) {
+        if (cur.length + t.length > 75) { out.push(cur + '='); cur = ''; }
+        cur += t;
+      });
+      out.push(cur);
+      return out.join('\r\n');
+    }).join('\r\n');
+  }
+
   function buildMime(to, subject, body, opts) {
     opts = opts || {};
     to = cleanHeader(to);
@@ -536,7 +573,7 @@
     var refs = cleanHeader(opts.references || '').split(' ').filter(function (r) { return MSGID_RE.test(r); });
     var irt = cleanHeader(opts.inReplyTo || '');
     if (irt && !MSGID_RE.test(irt)) irt = '';
-    var encodedBody = b64(utf8Bytes(String(body).replace(/\r?\n/g, '\r\n'))).replace(/(.{76})/g, '$1\r\n');
+    var encodedBody = quotedPrintable(body);
     var head = ['To: ' + to];
     if (replyTo.length) head.push('Reply-To: ' + replyTo.join(', '));
     if (irt) head.push('In-Reply-To: ' + irt);
@@ -545,7 +582,7 @@
       'Subject: ' + encodeHeaderWord(subject),
       'MIME-Version: 1.0',
       'Content-Type: text/plain; charset="UTF-8"',
-      'Content-Transfer-Encoding: base64',
+      'Content-Transfer-Encoding: quoted-printable',
       '',
       encodedBody
     ]).join('\r\n');
@@ -843,7 +880,7 @@
     findMemberNumber: findMemberNumber, hasSavedCardHint: hasSavedCardHint, htmlToText: htmlToText, luhn: luhn,
     classify: classify, RULES: RULES, RULE_YEARS: RULE_YEARS, newRules: newRules, ruleFor: ruleFor, applyRules: applyRules, ruleExempt: ruleExempt, DEFAULT_CHOICE: DEFAULT_CHOICE,
     factsFor: factsFor, factState: factState,
-    draft: draft, withTag: withTag, subjectFor: subjectFor, TAG_LINE: TAG_LINE, playbookLines: playbookLines, VERIFY_TEXT: VERIFY_TEXT, testRecipient: testRecipient, refFilterQueries: refFilterQueries,
+    draft: draft, withTag: withTag, subjectFor: subjectFor, TAG_LINE: TAG_LINE, playbookLines: playbookLines, VERIFY_TEXT: VERIFY_TEXT, testRecipient: testRecipient, quotedPrintable: quotedPrintable, refFilterQueries: refFilterQueries,
     buildMime: buildMime, rawForGmail: rawForGmail, b64url: b64url, mailtoHref: mailtoHref,
     PROVIDERS: PROVIDERS, providerFor: providerFor, composeHref: composeHref,
     SendQueue: SendQueue, choiceFromSubject: choiceFromSubject,

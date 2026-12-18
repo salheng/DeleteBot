@@ -16,8 +16,8 @@ Static site. No build step, no backend, no storage. Brief: `~/Desktop/deletebot.
 | `GOOGLE_CLIENT_ID` | `''` | Paste your OAuth Web client ID. Authorised JavaScript origin: `http://localhost:8080`. |
 | `MICROSOFT_CLIENT_ID` | `''` | Paste your Microsoft Entra app's Application (client) ID, for Outlook. Empty: Connect Outlook says this copy isn't set up for Outlook. See Microsoft setup below. |
 | `MAX_OUTLOOK_MESSAGES` | `1000000` | Most Outlook emails to list, newest first. Listing is cheap: 1,000 per request. |
-| `SENDING_ENABLED` | `true` (testing, 18 Dec) | Off: the whole journey runs and shows what would be sent. Nothing is sent and the send permission is never asked for. |
-| `TEST_RECIPIENT` | `'self'` (testing) | If set, every email goes to this address instead of the company. `'self'` means the address you sign in with, so no personal address sits in this public file. Set `''` only to email the real companies. |
+| `SENDING_ENABLED` | `true` | On: emails are really sent from the person's own mailbox. Off: the whole journey runs and shows what would be sent, nothing is sent and the send permission is never asked for. |
+| `TEST_RECIPIENT` | `''` | `''`: emails go to the real companies. If set, every email goes to this address instead. `'self'` means the address you sign in with (its +deletebot form), so no personal address sits in this public file. |
 | `LIMITED_MODE` | `false` | Asks for `gmail.metadata` only: full scan, no member numbers, no folder, no Check my replies. |
 | `PER_COMPANY` | `3` | Emails read per company in step 1 of the scan (the companies on our list). Step 2 then looks through every other sender. |
 | `BODIES_PER_COMPANY` | `2` | Full emails opened per matched company, to look for a member number. |

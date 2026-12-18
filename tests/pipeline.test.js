@@ -10,10 +10,9 @@ const facts = info => DB.factsFor(KMART, Object.assign({ scanned: true }, info),
 
 /* ---------- stronger first email ---------- */
 
-test('first email asks for questions in one reply and what they need if it is not enough', () => {
+test('first email asks for everything in one reply', () => {
   const b = DB.draft(KMART, facts({}), 'strip', USER, {});
-  assert.match(b, /please ask them all in one reply/);
-  assert.match(b, /If this isn’t enough to find my account, please tell me what you need\./);
+  assert.match(b, /If you need anything else from me, please ask for it all in one reply\./);
   assert.doesNotMatch(b, /guarantee|everything you need/i);
 });
 
@@ -263,6 +262,7 @@ const draftFor = (id, choice, info) => { const c = byId(id); return DB.draft(c, 
 test('linked programs from the policy are named so one email covers them', () => {
   assert.match(draftFor('coles', 'delete'), /\n\nPlease include any details you hold for me through Liquorland, First Choice Liquor, Vintage Cellars and Coles Online\.\n\n/);
   assert.match(draftFor('myer', 'strip'), /through MYER one\./);
+  assert.doesNotMatch(draftFor('woolworths', 'delete'), /through Everyday Rewards/, 'already in the company name');
   assert.doesNotMatch(draftFor('kmart', 'delete'), /Please include any details/);
 });
 
@@ -272,7 +272,7 @@ test('linked programs never name another company on our list', () => {
 });
 
 test('what the policy says it must keep by law is named, and only that is kept', () => {
-  assert.match(draftFor('commbank', 'strip'), /I understand you may need to keep some records under anti-money laundering and tax law\. Please keep only what the law requires, and delete the rest\./);
+  assert.match(draftFor('commbank', 'strip'), /I understand you may need to keep some records under anti-money laundering and tax law\. Please keep only what the law requires\./);
   assert.match(draftFor('telstra', 'delete'), /customer details for 2 years after an account closes/);
   assert.doesNotMatch(draftFor('coles', 'delete'), /I understand you may need to keep/);
 });

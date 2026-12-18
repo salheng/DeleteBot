@@ -116,7 +116,7 @@ async function storageEmpty(page) {
     // read and edit the email
     await page.click('.row[data-id="perkpile"] .link');
     const body = await page.inputValue('#mailText');
-    check(body.startsWith('Hi PerkPile Rewards privacy team,') && body.includes('Please close my account'), 'email draft matches choice');
+    check(body.startsWith('Hi PerkPile Rewards privacy team,') && body.includes('Please close my account with PerkPile Rewards'), 'email draft matches choice');
     check((await page.textContent('#mailTag')).includes('Sent by me, from my own email, using DeleteBot.'), 'tag line shown in preview');
     await page.fill('#mailText', body + '\nEDITED');
     await page.click('#mailSave');
@@ -147,7 +147,7 @@ async function storageEmpty(page) {
     check(!pre.includes('using DeleteBot'), 'tag off respected');
     check(/Subject: Privacy request: .* \[DB-[2-9A-HJKMNP-Z]{5}\]/.test(pre), 'subject has a DB reference');
     check(pre.includes('Reply-To: alex.nguyen+deletebot@example.com, replies@deletebot.example'), 'share yes: both Reply-To addresses');
-    check(pre.includes("I’m writing from the email address on my account, alex.nguyen@example.com.") && pre.includes('please ask them all in one reply'), 'stronger first email');
+    check(pre.includes('Email on the account: alex.nguyen@example.com') && pre.includes('please ask for it all in one reply'), 'stronger first email');
     const statuses = await page.$$eval('#slist .status', a => a.map(x => x.textContent));
     check(statuses.length > 5 && statuses.every(s => s === 'Sent'), 'all demo statuses sent: ' + statuses.join(','));
     check(await page.$eval('#slist', s => s.textContent.includes('Formfold Tickets') && s.textContent.includes('Open their web form')), 'web form company listed separately');
@@ -206,7 +206,7 @@ async function storageEmpty(page) {
     await page.screenshot({ path: SHOTS + '/6-review-phone.png', fullPage: true });
     await page.click('.row[data-id="kmart"] .link');
     const body = await page.inputValue('#mailText');
-    check(body.includes('I’m writing from the email address on my account, alex@example.com. My member number is KM 9988.') && !/\[DB-/.test(body), 'manual email uses typed member number, no reference');
+    check(body.includes('Email on the account: alex@example.com\nMember number: KM 9988') && !/\[DB-/.test(body), 'manual email uses typed member number, no reference');
     await page.click('#mailCancel');
     await page.click('#toConfirm');
     await page.click('#confSend');

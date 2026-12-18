@@ -14,14 +14,14 @@ window.DELETEBOT_CONFIG = Object.freeze({
   // Most Outlook emails to list (newest first). Listing is cheap: 1,000 per request.
   MAX_OUTLOOK_MESSAGES: 1000000,
 
-  // With it off, the whole journey runs and shows what would have been sent,
-  // but nothing is sent. ON FOR TESTING (18 Dec 2026): keep TEST_RECIPIENT set while it's on.
+  // On: emails are really sent, from the person's own mailbox, to each company's privacy address.
+  // Off: the whole journey runs and shows what would have been sent, but nothing is sent.
   SENDING_ENABLED: true,
 
-  // For testing with sending on: if set, EVERY email goes here instead of the company.
-  // 'self' = the address you sign in with (Gmail or Outlook), so no personal address lives in this file.
-  // Set it to '' only when you mean to email the real companies.
-  TEST_RECIPIENT: 'self',
+  // For testing: if set, EVERY email goes here instead of the company.
+  // 'self' = the address you sign in with (its +deletebot form, so it lands in the DeleteBot folder).
+  // '' = emails go to the real companies.
+  TEST_RECIPIENT: '',
 
   // Limited mode: Gmail's "metadata" permission only. DeleteBot reads senders, subjects
   // and dates, never what's inside, and can't search. So: full scan only, no member

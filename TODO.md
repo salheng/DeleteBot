@@ -109,6 +109,13 @@ Last run: 108 unit tests, 229 browser checks, all passing (`node --test tests/*.
 - [x] DeleteBot folder failed on the live site: Gmail answers the filter list with 204 and no body when an account has no filters yet, and we read that as an error. Fixed; the pretend Gmail in the tests now does the same. The dialog also shows Gmail's reason and the step
 - [ ] Flaky unit test: "with Gmail-style ids, dates come from the ids once proven" fails about 1 run in 5
 
+## 12. Real sending (18 Dec)
+- [x] TEST_RECIPIENT is '' so emails go to the companies' privacy addresses (45 companies have one)
+- [x] Email rewritten: request first, a "My details" block (name, account email, member number), one sentence listing what to delete, brand named in the body (BIG W shares Woolworths' mailbox, Boost shares Telstra's). Plain ASCII, no links, longest 1,037 characters
+- [x] Body sent as quoted-printable, not base64 (spam filters score base64 plain text as disguised)
+- [ ] Lawyer or privacy group to read the wording before public launch (brief, section 6)
+- [ ] First real replies: note what companies ask for in playbook.usuallyAsksFor
+
 ## Waiting on you
 - [ ] Microsoft app registration (Entra) and its client ID for MICROSOFT_CLIENT_ID
 - [ ] Test Outlook accounts: one Outlook.com or Hotmail, one Microsoft 365 work or school

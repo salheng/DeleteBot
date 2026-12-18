@@ -157,29 +157,37 @@ const facts = info => DB.factsFor(KMART, Object.assign({ scanned: true }, info),
 test('strip it back keeps the account and lists only extras', () => {
   const f = facts({ member: 'AB123456', marketing: true, savedCard: true, orders: 3 });
   const body = DB.draft(KMART, f, 'strip', USER, {});
-  assert.match(body, /^Hi Kmart privacy team,/);
-  assert.match(body, /I’m writing from the email address on my account, alex@example\.com\. My member number is AB123456\. I want to keep my account open\./);
-  assert.match(body, /- saved payment cards/);
-  assert.match(body, /- marketing and advertising profiles about me/);
-  assert.match(body, /- past records you aren't legally required to keep/);
-  assert.doesNotMatch(body, /- my name|- my email address/);
+  assert.match(body, /^Hi Kmart privacy team,\n\nI'd like to keep my account with Kmart open, but please delete any personal information you no longer need\.\n\n/);
+  assert.match(body, /\n\nMy details:\nName: Alex Nguyen\nEmail on the account: alex@example\.com\nMember number: AB123456\n\n/);
+  assert.match(body, /\n\nThat includes my marketing profile, saved payment cards, .* and any past records you aren't legally required to keep\.\n\n/);
+  assert.doesNotMatch(body.split('My details:')[1].split('\n\n')[1], /my name|email address/, 'what the account needs is not on the list');
   assert.match(body, /stop sending me marketing, and stop sharing my information with third parties for marketing/);
-  assert.match(body, /confirm what you deleted, what you kept, why you kept it and when it will be deleted/);
-  assert.match(body, /Thanks,\nAlex Nguyen$/);
+  assert.match(body, /let me know what you deleted, what you kept and why, and when the rest will be deleted\?/);
+  assert.match(body, /Thanks for your help,\nAlex Nguyen$/);
 });
 
 test('delete everything closes the account and includes name and email', () => {
   const body = DB.draft(KMART, facts({}), 'delete', USER, {});
-  assert.match(body, /I’m writing from the email address on my account, alex@example\.com\.\n\nPlease close my account and delete all personal information/);
-  assert.match(body, /- my name/);
-  assert.match(body, /- my email address/);
+  assert.match(body, /^Hi Kmart privacy team,\n\nPlease close my account with Kmart and delete my personal information\.\n\nMy details:\nName: Alex Nguyen\nEmail on the account: alex@example\.com\n\n/);
+  assert.match(body, /Please delete everything you aren't legally required to keep, including my name, email address, .* and past records\./);
+  assert.equal(body.match(/legally required/g).length, 1, 'said once');
 });
 
 test('guest checkout wording asks what they hold', () => {
   const body = DB.draft(KMART, facts({ orders: 1 }), 'delete', USER, { guest: true });
-  assert.match(body, /I checked out with you as a guest, using this email address, alex@example\.com\./);
-  assert.match(body, /Please tell me what personal information you hold about me/);
+  assert.match(body, /I shopped with Kmart as a guest\. Please tell me what personal information you hold about me, then delete everything you aren't legally required to keep\./);
+  assert.match(body, /\nEmail I used: alex@example\.com\n/);
+  assert.doesNotMatch(body, /Member number|my account/);
   assert.equal(DB.subjectFor('delete', true), 'Privacy request: please delete my guest checkout details');
+});
+
+test('the email is plain text a help desk can read anywhere: no curly quotes, dashes or links', () => {
+  for (const choice of ['strip', 'delete']) {
+    const body = DB.draft(KMART, facts({ member: 'AB123456', savedCard: true, marketing: true, orders: 2 }), choice, USER, {});
+    assert.match(body, /^[\x20-\x7e\n]+$/, 'plain ASCII');
+    assert.doesNotMatch(body, /https?:|www\./);
+    assert.ok(body.length < 1100, choice + ' is ' + body.length + ' chars');
+  }
 });
 
 test('emails never contain card numbers, passwords, ID numbers or birth dates', () => {
@@ -235,13 +243,24 @@ test('names and member numbers from the inbox cannot add headers to the email', 
   assert.equal(headers.split('\r\n').length, 5);
 });
 
+const unQP = q => Buffer.from(q.replace(/=\r\n/g, '').replace(/=([0-9A-F]{2})/g, (m, h) => String.fromCharCode(parseInt(h, 16))), 'latin1').toString('utf8').replace(/\r\n/g, '\n');
+
+test('the body is sent as readable text (quoted-printable), not base64, in lines of 76 at most', () => {
+  const body = DB.draft(KMART, facts({ member: 'AB123456' }), 'delete', { name: 'Zoë Nguyễn', email: 'zoe@example.com' }, {}) + '\n1 + 1 = 2 \n';
+  const mime = DB.buildMime('privacy@kmart.com.au', 'Privacy request', body);
+  const wire = mime.split('\r\n\r\n').slice(1).join('\r\n\r\n');
+  assert.ok(wire.split('\r\n').every(l => l.length <= 76 && /^[\x20-\x7e]*$/.test(l)));
+  assert.ok(wire.includes('Please close my account with Kmart'), 'readable on the wire');
+  assert.doesNotMatch(wire, /=[0-9A-F]?\r\n[0-9A-F]/, 'an escape is never split across lines');
+  assert.equal(unQP(wire), body);
+});
+
 test('buildMime refuses a bad recipient and encodes the body', () => {
   assert.throws(() => DB.buildMime('privacy@kmart.com.au\r\nBcc: a@b.com', 's', 'b'));
   assert.throws(() => DB.buildMime('not-an-email', 's', 'b'));
   const mime = DB.buildMime('privacy@kmart.com.au', 'Privacy request', 'Hi ’ there');
   assert.match(mime, /^To: privacy@kmart\.com\.au\r\nSubject: Privacy request\r\n/);
-  const b64 = mime.split('\r\n\r\n')[1].replace(/\r\n/g, '');
-  assert.equal(Buffer.from(b64, 'base64').toString('utf8'), 'Hi ’ there');
+  assert.match(mime, /\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\nHi =E2=80=99 there$/);
   assert.doesNotMatch(DB.rawForGmail('privacy@kmart.com.au', 's', 'b'), /[+/=]/);
 });
 
