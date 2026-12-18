@@ -81,6 +81,8 @@
 
   function show(id) {
     ['start', 'pick', 'scan', 'review', 'send', 'done', 'check', 'problem'].forEach(function (s) { $(s).hidden = s !== id; });
+    document.body.setAttribute('data-screen', id);
+    closeTip();
     window.scrollTo(0, 0);
     var h = $(id).querySelector('h1');
     if (h) h.focus({ preventScroll: true });
@@ -95,6 +97,31 @@
   }
   $('probRetry').onclick = function () { show('start'); };
   $('probManual').onclick = startManual;
+
+  /* ---------- Info buttons: a short heading on the page, the detail drops down under it ---------- */
+
+  // Each .info button names its note with aria-controls. The note sits right after it in the page and opens in place.
+  function setTip(btn, open) {
+    var tip = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!tip) return;
+    tip.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function closeTip() {
+    Array.prototype.forEach.call(document.querySelectorAll('button.info[aria-expanded="true"]'), function (b) { setTip(b, false); });
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var btn = e.target.closest('button.info');
+    // In the lists, pressing anywhere on the line opens it, not just the small button.
+    if (!btn && !e.target.closest('.tip, a, button, input, label')) {
+      var line = e.target.closest('.how li, .next > div, .trust li, .keeplist li');
+      btn = line && line.querySelector('button.info');
+    }
+    if (!btn) return;
+    e.preventDefault();
+    setTip(btn, btn.getAttribute('aria-expanded') !== 'true');
+  });
 
   var flashTimer;
   function flash(text) {
@@ -170,14 +197,44 @@
   Array.prototype.slice.call(segNode('hero', 'strip', '').querySelectorAll('label')).forEach(function (l) { $('heroSeg').appendChild(l); });
   $('heroSeg').addEventListener('change', function (e) { paint($('heroFacts'), HERO, e.target.value); });
 
+  /* ---------- Start page motion. All of it is off when the person asks for reduced motion. ---------- */
+
+  // The sample file plays through the three choices by itself until the person touches it.
+  var heroAuto = null;
+  function stopHeroAuto() { clearInterval(heroAuto); heroAuto = null; }
+  if (!reduced) {
+    heroAuto = setInterval(function () {
+      if (document.hidden || $('start').hidden || $('connectDlg').open) return;
+      var inputs = $('heroSeg').querySelectorAll('input'), at = 0;
+      for (var i = 0; i < inputs.length; i++) if (inputs[i].checked) at = i;
+      var next = inputs[(at + 1) % inputs.length];
+      next.checked = true;
+      paint($('heroFacts'), HERO, next.value);
+    }, 2600);
+    ['pointerdown', 'keydown', 'focusin'].forEach(function (ev) { $('heroSeg').addEventListener(ev, stopHeroAuto); });
+
+    // Blocks further down the page rise in as they come into view.
+    if (window.IntersectionObserver) {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); seen.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      ['.band h2.sec', '.steps>div', '.how li', '.fcols>div'].forEach(function (sel) {
+        Array.prototype.forEach.call(document.querySelectorAll(sel), function (n, i) {
+          n.classList.add('rv');
+          n.style.setProperty('--i', i);
+          seen.observe(n);
+        });
+      });
+    }
+  }
+
   if (LIMITED) {
     var hb = $('howBodies');
     hb.querySelector('h3').textContent = "We don't open your emails";
     hb.querySelector('p').textContent = "We only read the envelope details above, never what's inside. So we can't find member numbers. You can add one when you read each email.";
     $('howSearch').querySelector('h3').textContent = 'We read the envelope';
     $('howSearch').querySelector('p').textContent = 'For your newest 10,000 emails we look at who sent it, who it was to, the subject, the date and whether there\u2019s an unsubscribe link.';
-    $('checkReplies').hidden = true;
-    $('checkNote').hidden = true;
+    $('checkWrap').hidden = true;
   }
 
   /* ---------- Share replies? Asked after sign-in on every visit, nothing pre-selected ---------- */
@@ -250,7 +307,18 @@
   // Every logo in one file, fetched whole at the start, so no request ever names a company someone deals with.
   // Not needed: if it fails, every company shows initials.
   var LOGOS = {};
-  if (!DEMO) fetch('data/logos.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { LOGOS = j || {}; if (!$('pick').hidden) renderPick(); }, function () {});
+  if (!DEMO) fetch('data/logos.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { LOGOS = j || {}; if (!$('pick').hidden) renderPick(); dataReady.then(buildTicker, function () {}); }, function () {});
+
+  // A moving strip of the companies we know, under the start page's pitch. Logos come from the one file above.
+  function buildTicker() {
+    var list = S.companies.filter(function (c) { return c.logo && LOGOS.hasOwnProperty(c.id); }).slice(0, 40);
+    if (list.length < 12) return;
+    var track = clear($('tickerTrack'));
+    // Twice over, so the loop has no seam.
+    list.concat(list).forEach(function (c) { track.appendChild(el('li', null, markNode(c), el('span', { text: c.name }))); });
+    $('tickerCount').textContent = S.companies.length;
+    $('ticker').hidden = false;
+  }
 
   /* ---------- Google sign-in (token in memory only) ---------- */
 
@@ -297,7 +365,7 @@
   }
   function paintSigning() {
     var on = !!signing;
-    $('connect').disabled = on; $('connectMs').disabled = on; $('confSend').disabled = on;
+    $('connect').disabled = on; $('connectMs').disabled = on; $('connectEmail').disabled = on; $('confSend').disabled = on;
     $('retry').disabled = on || !!(S.queue && S.queue.running);
   }
   // Gets rid of a key we won't use: Google's is cancelled; Microsoft can't cancel one, so we just forget it.
@@ -334,7 +402,7 @@
       return;
     }
     if (!(window.google && google.accounts && google.accounts.oauth2)) {
-      loadGis().then(function () { $('connectErr').textContent = 'Ready. Press Connect Gmail again.'; },
+      loadGis().then(function () { $('connectErr').textContent = 'Ready. Press Connect your email again.'; },
         function () { problem("We couldn't reach Google", "Google's sign-in didn't load. Check your connection, or turn off any blocker for accounts.google.com, then try again.", 'You can also pick companies yourself without Gmail.'); });
       return;
     }
@@ -359,7 +427,14 @@
     gReadId = beginSignIn(3 * 60000);
     readClient.requestAccessToken();
   }
-  $('connect').onclick = function () { if (!signing) connectGmail(); };
+  // One button on the page; where the email lives is chosen in a small window. The sign-in starts from that
+  // same press, so browsers don't block the Google or Microsoft window.
+  $('connectEmail').onclick = function () { if (!signing) { $('connectErr').textContent = ''; $('connectDlg').showModal(); } };
+  $('connectClose').onclick = function () { $('connectDlg').close(); };
+  $('connectDlg').addEventListener('click', function (e) { if (e.target === $('connectDlg')) $('connectDlg').close(); });
+  $('connectDlg').addEventListener('close', function () { closeTip(); });
+  function closeConnect() { if ($('connectDlg').open) $('connectDlg').close(); }
+  $('connect').onclick = function () { closeConnect(); if (!signing) connectGmail(); };
 
   /* ---------- Microsoft sign-in (Outlook.com, Hotmail, Live, Microsoft 365). Token in memory only. ---------- */
 
@@ -397,7 +472,7 @@
       $('connectErr').textContent = msError(err, 'read');
     });
   }
-  $('connectMs').onclick = function () { if (!signing) connectOutlook(); };
+  $('connectMs').onclick = function () { closeConnect(); if (!signing) connectOutlook(); };
 
   function setConn() {
     var on = !!S.token || (DEMO && S.mode === 'gmail' && S.revoked == null);
@@ -1049,16 +1124,20 @@
 
   /* ---------- Mode B: pick companies yourself ---------- */
 
-  function startManual() {
+  // via: which email the person said they use (from the connect window), so "Send them with" starts right.
+  function startManual(via) {
+    via = typeof via === 'string' && DB.PROVIDERS[via] ? via : '';
+    closeConnect();
     fresh();
     S.mode = 'manual';
     S.provider = 'google'; // the picker's words and summary are the Gmail ones; a failed Outlook try mustn't change them
     $('pName').value = ''; $('pEmail').value = ''; $('pSearch').value = '';
-    S.sendVia = 'app'; S.viaChosen = false; paintVia();
+    S.sendVia = via || 'app'; S.viaChosen = !!via; paintVia();
     dataReady.then(renderPick);
     show('pick');
   }
   $('manual').onclick = startManual;
+  ['viaYahoo', 'viaIcloud'].forEach(function (id) { $(id).onclick = function () { startManual($(id).getAttribute('data-via')); }; });
 
   // Which webmail opens each email. Guessed from the address until the person picks one.
   function paintVia() {
