@@ -385,7 +385,7 @@
     'Member number': 'membership record'
   };
 
-  var TAG_LINE = 'Sent by me, from my own email, using DeleteBot.';
+  var TAG_LINE = 'Sent by me, from my own email, using Stickybeak.';
 
   function subjectFor(choice, guest, ref, noAccount) {
     var s = choice === 'strip' ? 'Privacy request: please delete personal information you no longer need' :

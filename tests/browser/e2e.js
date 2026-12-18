@@ -88,7 +88,7 @@ async function storageEmpty(page) {
     await page.goto(BASE + '?demo');
     check(await page.isVisible('#demoBar'), 'demo banner visible');
     await page.screenshot({ path: SHOTS + '/1-start-desktop.png', fullPage: true });
-    check(await page.$('#shareBox') === null && !(await page.textContent('#start')).includes('Help make DeleteBot better'), 'sign-on screen has no questions');
+    check(await page.$('#shareBox') === null && !(await page.textContent('#start')).includes('Help make Stickybeak better'), 'sign-on screen has no questions');
     await via(page, '#connect');
     await page.waitForSelector('#scan:not([hidden])');
     check(await page.isVisible('#scanShare .sharebox'), 'share card on the scan screen, after sign-in');
@@ -119,7 +119,7 @@ async function storageEmpty(page) {
     await page.click('.row[data-id="perkpile"] .link');
     const body = await page.inputValue('#mailText');
     check(body.startsWith('Hi PerkPile Rewards privacy team,') && body.includes('Please close my account with PerkPile Rewards'), 'email draft matches choice');
-    check((await page.textContent('#mailTag')).includes('Sent by me, from my own email, using DeleteBot.'), 'tag line shown in preview');
+    check((await page.textContent('#mailTag')).includes('Sent by me, from my own email, using Stickybeak.'), 'tag line shown in preview');
     await page.fill('#mailText', body + '\nEDITED');
     await page.click('#mailSave');
     // Use our picks puts every company back to our suggestion
@@ -135,7 +135,7 @@ async function storageEmpty(page) {
     await page.uncheck('#tag');
     await page.check('input[name=checkin][value=no]');
     await page.click('#confSend');
-    check(await page.isVisible('#confirm') && (await page.textContent('#confErr')).includes('Help make DeleteBot better'), 'share answer required before sending');
+    check(await page.isVisible('#confirm') && (await page.textContent('#confErr')).includes('Help make Stickybeak better'), 'share answer required before sending');
     await page.click('#confShare .shareYes');
     await page.uncheck('input[name=checkin][value=no]').catch(() => {});
     await page.evaluate(() => { document.querySelectorAll('input[name=checkin]').forEach(i => { i.checked = false; }); DBApp.state().checkin = null; });
@@ -146,7 +146,7 @@ async function storageEmpty(page) {
     await page.waitForSelector('#send:not([hidden])');
     await page.waitForFunction(() => !document.querySelector('#toDone').disabled, null, { timeout: 20000 });
     const pre = await page.$eval('#slist [data-company="perkpile"] pre', p => p.textContent);
-    check(!pre.includes('using DeleteBot'), 'tag off respected');
+    check(!pre.includes('using Stickybeak'), 'tag off respected');
     check(/Subject: Privacy request: .* \[DB-[2-9A-HJKMNP-Z]{5}\]/.test(pre), 'subject has a DB reference');
     check(pre.includes('Reply-To: alex.nguyen+deletebot@example.com, replies@deletebot.example'), 'share yes: both Reply-To addresses');
     check(pre.includes('Email on the account: alex.nguyen@example.com') && pre.includes('please ask for it all in one reply'), 'stronger first email');
@@ -214,7 +214,7 @@ async function storageEmpty(page) {
     await page.click('#confSend');
     await page.waitForSelector('#send:not([hidden])');
     const href = await page.getAttribute('#slist a.btn[href^="mailto:"]', 'href');
-    check(href.startsWith('mailto:kmartprivacyofficer@kmart.com.au?subject=') && decodeURIComponent(href).includes(' using DeleteBot.'), 'mailto has address, subject and tag line');
+    check(href.startsWith('mailto:kmartprivacyofficer@kmart.com.au?subject=') && decodeURIComponent(href).includes(' using Stickybeak.'), 'mailto has address, subject and tag line');
     const formHref = await page.getAttribute('#slist a:has-text("Open their web form")', 'href');
     check(formHref.startsWith('https://help.uber.com/'), 'uber goes to its web form');
     await page.click('#slist button:has-text("Copy text")');
@@ -609,7 +609,7 @@ async function storageEmpty(page) {
   {
     const { page, errors, requests, ctx } = await newPage(browser);
     await page.goto(BASE + '?demo');
-    check((await page.textContent('#checkNote')).includes('We only look for your DeleteBot requests and their replies, then remove our access.'), 'home page notice');
+    check((await page.textContent('#checkNote')).includes('We only look for your Stickybeak requests and their replies, then remove our access.'), 'home page notice');
     await page.click('#checkReplies');
     await page.waitForSelector('#checkActs:not([hidden])', { timeout: 20000 });
     check(await page.isVisible('#checkShare .sharebox'), 'share question asked again on the second visit, after sign-in');
@@ -652,7 +652,7 @@ async function storageEmpty(page) {
     check(await page.$('#checkGroups a[href*="example"]') === null, 'no links from replies made clickable');
     await page.fill('#v2Name', 'Alex Nguyen');
     await page.click('#sendAll');
-    check((await page.textContent('#checkErr')).includes('Help make DeleteBot better'), 'follow-ups wait for the share answer');
+    check((await page.textContent('#checkErr')).includes('Help make Stickybeak better'), 'follow-ups wait for the share answer');
     await page.click('#checkShare .shareNo');
     const before = await page.textContent('#sendAll');
     await page.click('#sendAll');

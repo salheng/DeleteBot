@@ -204,7 +204,7 @@ test('DeleteBot line is added only when switched on, once', () => {
   const tagged = DB.withTag(b, true);
   assert.ok(tagged.endsWith('\n\n' + DB.TAG_LINE));
   assert.equal(DB.withTag(b, false), b);
-  assert.equal(DB.TAG_LINE, 'Sent by me, from my own email, using DeleteBot.');
+  assert.equal(DB.TAG_LINE, 'Sent by me, from my own email, using Stickybeak.');
 });
 
 test('facts mark what we found differently from what they might hold', () => {

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style 'sha256-88QphsXJQwxKP9xXR175ZSMzpaq6Swzj9u3QQ+G2Wig='; img-src 'self' data:; connect-src 'self' https://graph.microsoft.com https://login.microsoftonline.com https://haveibeenpwned.com https://service.deletebot-placeholder.invalid https://gmail.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>DeleteBot</title>
+<title>Stickybeak</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/styles.css?v=c7793151">
 <script src="js/config.js?v=194c9cfe" defer></script>
-<script src="js/lib.js?v=49988a2a" defer></script>
+<script src="js/lib.js?v=d9796d48" defer></script>
 <script src="js/finder.js?v=a89a8124" defer></script>
 <script src="js/summary.js?v=07522785" defer></script>
 <script src="js/fakebox.js?v=96f5f7e4" defer></script>
@@ -18,8 +18,8 @@
 <script src="js/mslogin.js?v=c00f76c5" defer></script>
 <script src="js/demo.js?v=4fdd840b" defer></script>
 <script src="js/service.js?v=2597e766" defer></script>
-<script src="js/app.js?v=4ec42f6a" defer></script>
-<script src="js/visit2.js?v=48da76ff" defer></script>
+<script src="js/app.js?v=9494fe40" defer></script>
+<script src="js/visit2.js?v=ae4cd563" defer></script>
 </head>
 <body data-screen="start">
 <p class="demo" id="demoBar" hidden>Demo with made-up people and companies. Gmail isn't connected and nothing gets sent. <a href="./" class="link">Leave the demo</a></p>
@@ -29,9 +29,9 @@
   <button class="link" id="disconnect">Disconnect Gmail</button>
 </div></div>
 <header class="top"><div class="wrap">
-  <div class="logo"><a href="./">Delete<span>Bot</span></a></div>
+  <div class="logo"><a href="./" aria-label="Stickybeak">Sticky<span>beak</span></a></div>
   <nav class="topnav" aria-label="Shortcuts">
-    <span class="navitem" id="checkWrap"><button class="btn alt sm" id="checkReplies">Check my replies</button><button class="info" type="button" aria-label="More about: checking your replies" aria-expanded="false" aria-controls="checkNote">i</button><span class="tip" id="checkNote" role="note" hidden>Back to see who wrote back? Gmail only for now. Google will ask for access to your email. We only look for your DeleteBot requests and their replies, then remove our access.</span></span>
+    <span class="navitem" id="checkWrap"><button class="btn alt sm" id="checkReplies">Check my replies</button><button class="info" type="button" aria-label="More about: checking your replies" aria-expanded="false" aria-controls="checkNote">i</button><span class="tip" id="checkNote" role="note" hidden>Back to see who wrote back? Gmail only for now. Google will ask for access to your email. We only look for your Stickybeak requests and their replies, then remove our access.</span></span>
   </nav>
 </div></header>
 
@@ -184,7 +184,7 @@
         <div class="acts left"><button class="btn alt" id="again">Wipe this page and start again</button></div>
       </div>
       <div>
-        <div class="share" id="share"><p id="shareText"></p><small>Find out who has yours. DeleteBot</small></div>
+        <div class="share" id="share"><p id="shareText"></p><small>Find out who has yours. Stickybeak</small></div>
         <div class="sharebtns"><button class="btn" id="copy">Copy this message</button><span id="copied" role="status"></span></div>
         <p class="note">Only the number is shared, never the company names.</p>
       </div>
@@ -235,7 +235,7 @@
   <div class="fcols">
     <div>
       <h2>Free. No ads. No data sold.<button class="info" type="button" aria-label="More about: who made this and how it is paid for" aria-expanded="false" aria-controls="tipWho">i</button></h2>
-      <p class="tip" id="tipWho" role="note" hidden>DeleteBot is made by SyncPay, an Australian payments and fraud company. It's free. There are no ads, and it isn't paid for by selling or sharing your data. We have no server that sees your emails.</p>
+      <p class="tip" id="tipWho" role="note" hidden>Stickybeak is made by SyncPay, an Australian payments and fraud company. It's free. There are no ads, and it isn't paid for by selling or sharing your data. We have no server that sees your emails.</p>
       <p>Made by SyncPay in Australia.</p>
     </div>
     <div>
@@ -248,8 +248,8 @@
       </ul>
     </div>
     <div>
-      <h2>We ask. We can't force.<button class="info" type="button" aria-label="More about: what DeleteBot can and cannot do" aria-expanded="false" aria-controls="tipAsk">i</button></h2>
-      <p class="tip" id="tipAsk" role="note" hidden>DeleteBot asks companies to delete your data. It can't make them, and some records must be kept by law. Less on file means less to leak.</p>
+      <h2>We ask. We can't force.<button class="info" type="button" aria-label="More about: what Stickybeak can and cannot do" aria-expanded="false" aria-controls="tipAsk">i</button></h2>
+      <p class="tip" id="tipAsk" role="note" hidden>Stickybeak asks companies to delete your data. It can't make them, and some records must be kept by law. Less on file means less to leak.</p>
       <p>Less on file means less to leak.</p>
     </div>
   </div>
@@ -287,7 +287,7 @@
 <dialog id="confirm" aria-labelledby="confTitle"><div class="dlg">
   <h2 id="confTitle"></h2>
   <ul class="sum" id="confSum"></ul>
-  <label class="check"><input type="checkbox" id="tag" checked><span>Add "Sent by me, from my own email, using DeleteBot" to the bottom</span></label>
+  <label class="check"><input type="checkbox" id="tag" checked><span>Add "Sent by me, from my own email, using Stickybeak" to the bottom</span></label>
   <div id="confShare"></div>
   <div id="confExtras">
     <label class="check" id="sumOnRow"><input type="checkbox" id="sumOn" checked><span>Email me a summary<small class="sub">We'll email you a summary. To do that, your company list passes through our system. We don't keep it.</small></span></label>

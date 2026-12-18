@@ -1,6 +1,6 @@
 /*
- * DeleteBot second visit: "Check my replies".
- * Signs in again with temporary access, finds the person's DeleteBot requests, finds replies sent to
+ * Stickybeak second visit: "Check my replies".
+ * Signs in again with temporary access, finds the person's Stickybeak requests, finds replies sent to
  * their +deletebot address, sorts them with simple rules, drafts follow-ups, sends them in the same
  * thread, then removes our access and clears the page.
  *
@@ -59,7 +59,7 @@
     A.resetShare();
     V = { requests: [], source: '', fakeIgnored: 0, followSent: {}, queue: null, sendClient: null, bounces: 0 };
     if (DEMO) { S.gmail = A.newClient('second'); return run(); }
-    if (!CFG.GOOGLE_CLIENT_ID) { $('connectErr').textContent = 'This copy of DeleteBot isn’t set up for Gmail yet.'; return; }
+    if (!CFG.GOOGLE_CLIENT_ID) { $('connectErr').textContent = 'This copy of Stickybeak isn’t set up for Gmail yet.'; return; }
     if (!(window.google && google.accounts && google.accounts.oauth2)) {
       A.loadGis().then(function () { $('connectErr').textContent = 'Ready. Press Check my replies again.'; }, function () { $('connectErr').textContent = 'Google’s sign-in didn’t load.'; });
       return;
@@ -86,7 +86,7 @@
   function run() {
     A.show('check');
     $('checkTitle').textContent = 'Checking your replies';
-    $('checkLede').textContent = 'We only look for your DeleteBot requests and their replies, then remove our access.';
+    $('checkLede').textContent = 'We only look for your Stickybeak requests and their replies, then remove our access.';
     $('checkProgress').hidden = false;
     $('checkActs').hidden = true; $('checkDone').hidden = true; $('sum2Label').hidden = false;
     clear($('checkGroups')); $('checkErr').textContent = ''; $('checkSource').textContent = '';
@@ -111,7 +111,7 @@
       if (V.stopped) return;
       if (!V.requests.length) {
         A.revoke();
-        A.problem('We couldn’t find any DeleteBot requests', 'We didn’t find a DeleteBot summary or any DeleteBot requests in your Sent mail. We’ve disconnected Gmail.', 'If you sent them from a different Gmail address, sign in with that one.', 'Back to the start');
+        A.problem('We couldn’t find any Stickybeak requests', 'We didn’t find a DeleteBot summary or any Stickybeak requests in your Sent mail. We’ve disconnected Gmail.', 'If you sent them from a different Gmail address, sign in with that one.', 'Back to the start');
         return;
       }
       step('Looking for replies in your DeleteBot folder', 0.55);
@@ -467,7 +467,7 @@
     var list = chosen();
     if (!list.length || (V.queue && V.queue.running)) return;
     if (!S.user.name) { $('checkErr').textContent = 'Add your name first, so the follow-ups are signed.'; var n = $('v2Name'); if (n) n.focus(); return; }
-    if (A.needShareChoice($('checkShare'))) { $('checkErr').textContent = 'Please answer “Help make DeleteBot better?” first.'; return; }
+    if (A.needShareChoice($('checkShare'))) { $('checkErr').textContent = 'Please answer “Help make Stickybeak better?” first.'; return; }
     var items = list.map(function (req) {
       var t = req.resend ? { threadId: '', inReplyTo: '', references: '' } : threadInfo(req);
       var test = DEMO ? null : DB.testRecipient(CFG.TEST_RECIPIENT, S.user.email);
@@ -555,10 +555,10 @@
       sendUpdate();
       clear(box);
       if (ok) {
-        box.append(el('strong', { text: 'Gmail access is gone. ' }), 'DeleteBot can no longer read or send your email.' + (S.revokeChecked ? ' We checked: the old access no longer works.' : ''));
+        box.append(el('strong', { text: 'Gmail access is gone. ' }), 'Stickybeak can no longer read or send your email.' + (S.revokeChecked ? ' We checked: the old access no longer works.' : ''));
       } else {
         box.className = 'revoke bad';
-        box.append(el('strong', { text: 'We couldn’t confirm Gmail access was removed. ' }), 'Remove DeleteBot in your ',
+        box.append(el('strong', { text: 'We couldn’t confirm Gmail access was removed. ' }), 'Remove Stickybeak in your ',
           el('a', { href: 'https://myaccount.google.com/permissions', target: '_blank', rel: 'noreferrer', text: 'Google account permissions' }), '.');
       }
     });
@@ -584,7 +584,7 @@
         el('details', { class: 'preview' }, el('summary', { text: 'Exactly what we’d send' }),
           el('pre', { text: forwardBody(x) })));
     }));
-    var btn = el('button', { class: 'btn', text: 'Send my replies to DeleteBot' });
+    var btn = el('button', { class: 'btn', text: 'Send my replies to Stickybeak' });
     var skip = el('button', { class: 'btn alt', text: 'Don’t send them' });
     var status = el('p', { class: 'note', role: 'status' });
     box.append(el('h2', { text: 'Share these replies with our team?' }),
@@ -613,7 +613,7 @@
   }
 
   function forwardBody(x) {
-    return 'Shared by a DeleteBot user who chose to share replies. Delete within 7 days.\n\n---------- Forwarded message ----------\nFrom: ' +
+    return 'Shared by a Stickybeak user who chose to share replies. Delete within 7 days.\n\n---------- Forwarded message ----------\nFrom: ' +
       DB.cleanHeader(x.msg.from) + '\nDate: ' + new Date(x.msg.date).toUTCString() + '\nSubject: ' + DB.cleanHeader(x.msg.subject) + '\n\n' + x.msg.text;
   }
 })();

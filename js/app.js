@@ -1,5 +1,5 @@
 /*
- * DeleteBot page logic.
+ * Stickybeak page logic.
  * Rules this file keeps:
  *  - Nothing is written to localStorage, sessionStorage, IndexedDB or cookies.
  *  - The Gmail token lives in memory only, and is revoked when we're done.
@@ -271,7 +271,7 @@
     }
     var id = 'shareQ' + shareBoxes.indexOf(box);
     box.appendChild(el('div', { class: 'sharebox', role: 'group', 'aria-labelledby': id },
-      el('h2', { id: id, text: 'Help make DeleteBot better?' }),
+      el('h2', { id: id, text: 'Help make Stickybeak better?' }),
       el('p', { text: 'Companies\u2019 replies will also come to our team. We read them to write stronger requests. We never sell them or use them to train AI, and we permanently delete them within 7 days.' }),
       el('div', { class: 'sharebtns' },
         el('button', { class: 'btn shareYes', type: 'button', text: 'Yes, share replies', onclick: function () { setShare(true); } }),
@@ -407,7 +407,7 @@
     resetShare();
     if (DEMO) { S.provider = 'google'; startScan(); return; }
     if (!CFG.GOOGLE_CLIENT_ID) {
-      $('connectErr').textContent = "This copy of DeleteBot isn't set up for Gmail yet (there's no Google client ID in js/config.js). You can still pick companies yourself.";
+      $('connectErr').textContent = "This copy of Stickybeak isn't set up for Gmail yet (there's no Google client ID in js/config.js). You can still pick companies yourself.";
       return;
     }
     if (!(window.google && google.accounts && google.accounts.oauth2)) {
@@ -424,7 +424,7 @@
           if (resp.error) { $('connectErr').textContent = "Google didn't give access, so nothing was read."; return; }
           if (!google.accounts.oauth2.hasGrantedAllScopes(resp, READ_SCOPE)) {
             dropToken('google', resp.access_token);
-            problem('DeleteBot needs to read your email', "You didn't tick the box that lets DeleteBot read your email, so it can't look for companies. Nothing was read.", 'If you try again, tick the box that lets DeleteBot view your email. Or pick companies yourself.');
+            problem('Stickybeak needs to read your email', "You didn't tick the box that lets Stickybeak read your email, so it can't look for companies. Nothing was read.", 'If you try again, tick the box that lets Stickybeak view your email. Or pick companies yourself.');
             return;
           }
           takeToken('google', resp.access_token, resp.expires_in);
@@ -454,7 +454,7 @@
     var msg = t === 'popup_blocked' ? 'Your browser blocked the Microsoft window. Allow pop-ups for this page and try again.' :
       t === 'popup_closed' ? 'The Microsoft window closed before you finished. Nothing was shared.' :
       t === 'denied' ? (where === 'read' ? "You didn't allow access, so nothing was read." : "You didn't allow sending, so nothing was sent.") :
-      t === 'admin' ? 'Your work or school account needs an administrator to approve DeleteBot first. You can pick companies yourself instead.' :
+      t === 'admin' ? 'Your work or school account needs an administrator to approve Stickybeak first. You can pick companies yourself instead.' :
       t === 'timeout' ? 'The Microsoft window was open too long. Try again.' :
       "Microsoft sign-in didn't work. Try again.";
     return msg;
@@ -464,14 +464,14 @@
     resetShare();
     if (DEMO) { S.provider = 'google'; startScan(); return; }
     if (!CFG.MICROSOFT_CLIENT_ID) {
-      $('connectErr').textContent = "This copy of DeleteBot isn't set up for Outlook yet (there's no Microsoft client ID in js/config.js). You can still pick companies yourself.";
+      $('connectErr').textContent = "This copy of Stickybeak isn't set up for Outlook yet (there's no Microsoft client ID in js/config.js). You can still pick companies yourself.";
       return;
     }
     var id = beginSignIn(11 * 60000);
     window.MsLogin.signIn({ clientId: CFG.MICROSOFT_CLIENT_ID, scopes: MS_READ, selectAccount: true }).then(function (t) {
       if (!finishSignIn(id)) return; // an older sign-in: its key is simply forgotten
       if (!window.MsLogin.hasScope(t.scope, 'Mail.Read')) {
-        problem('DeleteBot needs to read your email', "Microsoft didn't give permission to read your email, so we couldn't look for companies. Nothing was read.", 'If you try again, allow DeleteBot to read your email. Or pick companies yourself.');
+        problem('Stickybeak needs to read your email', "Microsoft didn't give permission to read your email, so we couldn't look for companies. Nothing was read.", 'If you try again, allow Stickybeak to read your email. Or pick companies yourself.');
         return;
       }
       takeToken('microsoft', t.accessToken, t.expiresIn);
@@ -533,9 +533,9 @@
   $('disconnect').onclick = function () {
     if (S.gmail && S.scanning) S.gmail.stop();
     revoke(function (ok) {
-      flash(ok ? 'Gmail disconnected. DeleteBot can no longer read or send your email.' :
-        MS() ? 'Outlook disconnected. We deleted our access key from this page. Microsoft doesn\u2019t let apps cancel it early, so it runs out on its own within 90 minutes. To remove DeleteBot now, see your Microsoft account\u2019s app permissions.' :
-        "We couldn't confirm Gmail was disconnected. Remove DeleteBot at myaccount.google.com/permissions to be sure.");
+      flash(ok ? 'Gmail disconnected. Stickybeak can no longer read or send your email.' :
+        MS() ? 'Outlook disconnected. We deleted our access key from this page. Microsoft doesn\u2019t let apps cancel it early, so it runs out on its own within 90 minutes. To remove Stickybeak now, see your Microsoft account\u2019s app permissions.' :
+        "We couldn't confirm Gmail was disconnected. Remove Stickybeak at myaccount.google.com/permissions to be sure.");
       if (!$('scan').hidden) show('start');
       if (!$('send').hidden) setSendButtons();
     });
@@ -1006,7 +1006,7 @@
   function scanProblem(err) {
     var code = err && err.code;
     if (code === 'auth') problem(MAIL() + ' access ended', CO() + ' stopped our access before the scan finished. This happens if access expires or you removed it.', 'Nothing was saved. Try again, or pick companies yourself.');
-    else if (code === 'scope') problem('DeleteBot needs to read your email', CO() + " didn't give permission to read your email, so we couldn't look for companies.", 'If you try again, tick the box that lets DeleteBot view your email.');
+    else if (code === 'scope') problem('Stickybeak needs to read your email', CO() + " didn't give permission to read your email, so we couldn't look for companies.", 'If you try again, tick the box that lets Stickybeak view your email.');
     else if (code === 'rate') problem(MAIL() + ' is busy', MAIL() + ' asked us to slow down and kept saying no, even after we slowed right down. Wait a few minutes and try again.', "We've disconnected " + MAIL() + ". Nothing was saved. (" + MAIL() + " said: " + err.message.replace(/^(Gmail|Outlook) is busy \(|\)$/g, '') + ')');
     else if (code === 'network') problem('Connection problem', "We lost touch with " + MAIL() + " part way through. Check your connection and try again.", "We've disconnected " + MAIL() + ". Nothing was saved.");
     else problem('Something went wrong', "The scan stopped because of an error. We've disconnected " + MAIL() + " and nothing was saved.", 'Try again, or pick companies yourself. (' + ((err && err.message) || 'unknown error') + ')');
@@ -1464,7 +1464,7 @@
   function tagPreview() {
     $('mailTag').textContent = '';
     if (S.tagOn) $('mailTag').append('Added at the bottom when sent: ', el('b', { text: DB.TAG_LINE }));
-    else $('mailTag').textContent = 'The DeleteBot line is switched off.';
+    else $('mailTag').textContent = 'The Stickybeak line is switched off.';
   }
   $('groups').addEventListener('click', function (e) {
     if (!e.target.closest('.link') || !e.target.closest('.row')) return;
@@ -1536,7 +1536,7 @@
       $('confTitle').textContent = 'Send ' + plural(nEmail, 'email', 'emails') + ' from your ' + MAIL() + '?';
       $('confNote').textContent = DEMO ? 'This is the demo, so nothing is really sent.' :
         S.dryRun ? "Sending is switched off in this build. You'll see exactly what would have been sent, and nothing leaves your " + MAIL() + "." :
-          CO() + ' will ask you to allow sending. DeleteBot sends one at a time from your address, then disconnects.';
+          CO() + ' will ask you to allow sending. Stickybeak sends one at a time from your address, then disconnects.';
       $('confSend').textContent = S.dryRun ? 'Show what would be sent' : 'Send ' + plural(nEmail, 'email', 'emails');
     }
     $('confirm').showModal();
@@ -1572,7 +1572,7 @@
   $('confSend').onclick = function () {
     if (S.queue) return;
     if (S.mode === 'gmail' && needShareChoice($('confShare'))) {
-      $('confErr').textContent = 'Please answer “Help make DeleteBot better?” first.';
+      $('confErr').textContent = 'Please answer “Help make Stickybeak better?” first.';
       return;
     }
     if (S.mode === 'gmail' && !S.checkin) {
@@ -1666,7 +1666,7 @@
     }).catch(function (err) {
       S.folder = { ok: false, error: err && err.message };
       var said = err && err.step ? ' (Gmail said, making the ' + err.step + ': ' + DB.cleanHeader(err.message + (err.detail ? '. ' + err.detail : '')) + ')' : '';
-      $('folderAskText').textContent = (err && err.status === 403 ? 'Google didn\u2019t give DeleteBot permission to make the folder. ' : 'Something went wrong making the folder' + said + '. ') +
+      $('folderAskText').textContent = (err && err.status === 403 ? 'Google didn\u2019t give Stickybeak permission to make the folder. ' : 'Something went wrong making the folder' + said + '. ') +
         'You can still send. Replies would go to your inbox instead.';
       folderThen = then;
       $('folderAsk').showModal();
@@ -1992,7 +1992,7 @@
         'Our summary service isn\u2019t set up in this build yet, so we can\u2019t ' + what + '.' }), ctx.summary ? preview : '');
     } else if (ctx.status === 'sending') box.append(el('p', { text: 'Sending your summary\u2026' }));
     else if (ctx.status === 'sent') {
-      box.append(el('p', { text: (ctx.summary ? 'We\u2019ve emailed your summary to ' + S.ticket.email + '. Save it: DeleteBot uses it to find your requests next time.' : '') +
+      box.append(el('p', { text: (ctx.summary ? 'We\u2019ve emailed your summary to ' + S.ticket.email + '. Save it: Stickybeak uses it to find your requests next time.' : '') +
         (ctx.checkins ? ' We\u2019ll check in after 7 and 30 days.' : '') }), ctx.summary ? preview : '');
     } else if (ctx.status === 'needTicket') {
       var gsi = el('div', { class: 'gbtn' });
@@ -2051,21 +2051,21 @@
     if (MS()) {
       box.className = 'revoke bad';
       box.append(el('strong', { text: 'We deleted our Outlook access key from this page. ' }),
-        'Microsoft doesn\u2019t let apps cancel access early, so the key keeps working for up to 90 minutes, though nothing here uses it. To remove DeleteBot now, go to ',
+        'Microsoft doesn\u2019t let apps cancel access early, so the key keeps working for up to 90 minutes, though nothing here uses it. To remove Stickybeak now, go to ',
         el('a', { href: window.MsLogin.PERMISSIONS_PERSONAL, target: '_blank', rel: 'noreferrer', text: 'your Microsoft account\u2019s app permissions' }),
         ' (Outlook.com and Hotmail) or ',
         el('a', { href: window.MsLogin.PERMISSIONS_WORK, target: '_blank', rel: 'noreferrer', text: 'My Apps' }), ' (work or school).');
       return;
     }
-    if (S.revoked) { box.append(el('strong', { text: 'Gmail access is gone. ' }), 'DeleteBot can no longer read or send your email.' + (S.revokeChecked ? ' We checked: the old access no longer works.' : '')); return; }
+    if (S.revoked) { box.append(el('strong', { text: 'Gmail access is gone. ' }), 'Stickybeak can no longer read or send your email.' + (S.revokeChecked ? ' We checked: the old access no longer works.' : '')); return; }
     box.className = 'revoke bad';
     box.append(el('strong', { text: "We couldn't confirm Gmail access was removed. " }),
-      'Our access runs out on its own within an hour, but to be sure, remove DeleteBot in your ',
+      'Our access runs out on its own within an hour, but to be sure, remove Stickybeak in your ',
       el('a', { href: 'https://myaccount.google.com/permissions', target: '_blank', rel: 'noreferrer', text: 'Google account permissions' }), '.');
   }
 
   $('copy').onclick = function () {
-    var text = $('shareText').textContent + ' Find out who has yours: DeleteBot';
+    var text = $('shareText').textContent + ' Find out who has yours: Stickybeak';
     copyText(text).then(function (ok) { $('copied').textContent = ok ? 'Copied' : "Couldn't copy. Select the text above instead."; });
   };
 
