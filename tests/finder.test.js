@@ -416,3 +416,13 @@ test('rules never select a business whose address we would not select ourselves'
   assert.equal(DB.ruleExempt({ contact: { status: 'check' }, addressEdited: true, company: {} }), false);
   assert.equal(DB.ruleExempt({ contact: { status: 'ready' }, company: {} }), false);
 });
+
+test('found by testing a varied made-up mailbox: hosted help desks are their own business, numbered shared mailboxes are shared', () => {
+  const senders = {};
+  F.addRecord(senders, { from: 'Parcel Help <support@parcelhelp.zendesk.com>', to: 'alex@example.com', date: NOW2 }, ME);
+  F.addRecord(senders, { from: 'Bike Shop <support@bikeshop.zendesk.com>', to: 'alex@example.com', date: NOW2 }, ME);
+  assert.deepEqual(Object.keys(senders).sort(), ['bikeshop.zendesk.com', 'parcelhelp.zendesk.com']);
+  assert.equal(F.displayName(senders['parcelhelp.zendesk.com']), 'Parcel Help');
+  assert.equal(contact([{ from: 'Clinic <reception2@eastclinic.example>' }]).status, 'ready');
+  assert.equal(contact([{ from: 'Sale <sale2024@barn.example>' }]).status, 'check');
+});

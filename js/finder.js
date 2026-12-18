@@ -33,6 +33,16 @@
     return SHARED.indexOf(domain) !== -1 || SHARED.indexOf(DB.baseDomain(domain)) !== -1;
   }
 
+  // Help desks and shops hosted on someone else's web address: the business is the part in front
+  // ("parcelhelp.zendesk.com"), so each one is its own sender rather than all of them being "Zendesk".
+  var HOSTED = ['zendesk.com', 'freshdesk.com', 'myshopify.com'];
+  function orgDomain(domain) {
+    domain = String(domain || '').toLowerCase();
+    var base = DB.baseDomain(domain);
+    if (HOSTED.indexOf(base) === -1 || domain === base) return base;
+    return domain.split('.').slice(-(base.split('.').length + 1)).join('.');
+  }
+
   function parseList(header) {
     var out = [];
     String(header || '').split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).forEach(function (part) {
@@ -47,7 +57,7 @@
     if (!addr || !addr.email) return null;
     var domain = addr.domain || addr.email.split('@')[1];
     var shared = isShared(domain);
-    return { key: shared ? addr.email.toLowerCase() : DB.baseDomain(domain), domain: domain, email: addr.email.toLowerCase(), name: addr.name || '', shared: shared };
+    return { key: shared ? addr.email.toLowerCase() : orgDomain(domain), domain: domain, email: addr.email.toLowerCase(), name: addr.name || '', shared: shared };
   }
 
   // The other party in an email: the sender of mail we received, or the recipients of mail we sent.
@@ -108,7 +118,7 @@
   }
   var ROLE_MORE = /^(consultants?|recruiters?|applications?|hiring|contactus|customersupport|customercare|customers|connect|talent|resumes|admissions|enrolments|enquire|feedback|members|membership|people|peopleandculture|legal|compliance|dpo|dataprotection|.*privacy.*)$/i;
   function isRole(email) {
-    var l = String(email || '').split('@')[0].replace(/[._-]/g, '');
+    var l = String(email || '').split('@')[0].replace(/[._-]/g, '').replace(/\d{1,2}$/, ''); // reception2@ is still reception
     return ROLE.test(l) || ROLE_MORE.test(l);
   }
   function isPrivacyAddress(email) { return /privacy|dataprotection|^dpo$/i.test(String(email || '').split('@')[0]); }
@@ -234,13 +244,13 @@
 
   // "smithrealty.com.au" -> "Smithrealty". Never shows a domain, so it can't become a link.
   function nameFromDomain(domain) {
-    var label = DB.baseDomain(String(domain || '').toLowerCase()).split('.')[0].replace(/[-_]+/g, ' ');
+    var label = orgDomain(domain).split('.')[0].replace(/[-_]+/g, ' ');
     return label.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) || 'Unknown';
   }
   // A display name for a business. Strips anything that looks like a link or an address.
   function nameFitsDomain(name, domain) {
     var sq = String(name).toLowerCase().replace(/[^a-z0-9]/g, '');
-    var first = DB.baseDomain(String(domain || '').toLowerCase()).split('.')[0];
+    var first = orgDomain(domain).split('.')[0];
     var tokens = first.split('-').filter(function (t) { return t.length >= 4; });
     var base = first.replace(/-/g, '');
     if (!sq) return false;
@@ -593,7 +603,7 @@
     var groups = {}, outMap = {};
     var rank = { ready: 2, check: 1, blocked: 0 };
     items.forEach(function (it) {
-      var label = DB.baseDomain(String(it.domain || '').toLowerCase()).split('.')[0];
+      var label = orgDomain(it.domain).split('.')[0];
       if (label.length < 4) return;
       (groups[label] = groups[label] || []).push(it);
     });
