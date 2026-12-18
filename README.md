@@ -47,13 +47,14 @@ Providers: Gmail and Outlook get the scan. Yahoo, iCloud and others don't: they 
 - `js/demo.js`: made-up companies and a pretend inbox, used only with `?demo`.
 - `data/companies.json`: 50 companies, 30 with a checked contact. See below.
 - `privacy.html`, `terms.html`: drafts for legal review.
+- `data/logos.json`: every company logo as a 72px WebP, in one file. Built by `tools/logos.js` from `logos/` (the source files, not served).
 
 ## Tests
 
     node --test tests/*.test.js        # 72 unit tests
     cd service && npm test             # 11 service tests (no install needed)
     # browser checks (needs playwright-core and a Chromium; edit EXE path in the file):
-    node tests/browser/e2e.js          # 141 checks
+    node tests/browser/e2e.js          # BASE=http://localhost:8081/ to use another port
     node tests/browser/outlook-e2e.js  # Outlook with a pretend Graph, and the picker's webmail links
 
 `tests/outlook.test.js` covers the Outlook client against a pretend Graph mailbox (search words, folders, paging, throttling, sending, no double sending), plus the picker's provider guess and compose links.
@@ -67,6 +68,14 @@ Demo: `?demo` for the first visit; press Check my replies in the demo for the se
 Each company also has a `playbook`, read from its own privacy policy on 18 Dec 2026 (`research/policies-2026-12-18.json`, not served). `draft()` in `js/lib.js` uses it so one email covers everything: linked programs on the same customer record (`alsoCovers`), what the company says it must keep by law (`keepsByLaw`), how it may confirm identity (`verify`: a code or link to the sending address by default, never ID documents), and, for companies with both an email and a form, a line asking them to treat the email as the form request. 51 of 150 companies can be contacted.
 
 Earlier note: 20 companies are "found, but no contact yet", mostly because the site blocked our automated check or loaded by JavaScript only (Woolworths, BIG W, JB Hi-Fi, Officeworks, Qantas, Virgin, Jetstar, Optus, Flybuys and others). These need checking by hand in a browser. Search results suggest `privacy@woolworths.com.au`, but it isn't in the list because we couldn't see it on Woolworths' own page.
+
+## Logos
+
+140 of the 150 companies have a logo, from the DeleteBot research on Flashdrive (`DeleteBot-research-300-2026-12-15.zip`, `research/final300/logos`). Each company's `logo` in `companies.json` says where it came from (`source`, and `thirdParty` when it isn't the company's own site) and whether it needs a dark tile. The 10 without one show initials on a colour: AAMI, Amart, BCF, Catch, Dymocks, Event Cinemas, rebel, St.George, Supercheap Auto, Tripadvisor.
+
+The page loads all logos in one file at the start, never one file per company: a request for `logos/kmart.png` would tell our server who the person deals with. To add or change one, put `<id>.png` or `<id>.svg` in `logos/`, set the company's `logo.file`, then:
+
+    NODE_PATH=<folder with playwright-core> node tools/logos.js
 
 ## Security notes
 

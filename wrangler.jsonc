@@ -5,6 +5,9 @@
   "compatibility_date": "2026-12-01",
   // Turns on the https://deletebot.<your-subdomain>.workers.dev address.
   "workers_dev": true,
+  // Lets Cloudflare build a preview for each pull request (its build runs `npx wrangler preview`).
+  // Empty: previews use the same assets and settings as above.
+  "previews": {},
   "assets": {
     "directory": ".",
     "html_handling": "auto-trailing-slash",
