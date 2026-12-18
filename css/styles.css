@@ -275,19 +275,24 @@ footer ul{display:grid;gap:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:22px 0 28px}
 .tile{display:flex;align-items:center;gap:10px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;animation:pop .25s ease-out both}
 .tile .mark{flex:none;width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:.02em}
+.tile .mark.logo,.co .mark.logo{background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.mark.logo.dark{background:#111}
+.mark.logo img{width:78%;height:78%;object-fit:contain;display:block}
+.co{display:flex;align-items:center;gap:12px;min-width:0}
+.co .mark{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:.02em}
 .tile .nm{font-size:14px;font-weight:650;line-height:1.25;overflow:hidden;text-overflow:ellipsis;hyphens:auto;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.tile .c0{background:#1f3a5f;color:#ffffff}
-.tile .c1{background:#7a2e3a;color:#ffffff}
-.tile .c2{background:#2f5d3a;color:#ffffff}
-.tile .c3{background:#5b3f8c;color:#ffffff}
-.tile .c4{background:#8a4b0f;color:#ffffff}
-.tile .c5{background:#0f5e66;color:#ffffff}
-.tile .c6{background:#3c3c3c;color:#ffffff}
-.tile .c7{background:#ffe14d;color:#111111}
-.tile .c8{background:#d9e8ff;color:#0d2a52}
-.tile .c9{background:#ffd9cf;color:#5a1a0a}
-.tile .c10{background:#dff3e4;color:#173d22}
-.tile .c11{background:#efe2ff;color:#3b1e66}
+.mark.c0{background:#1f3a5f;color:#ffffff}
+.mark.c1{background:#7a2e3a;color:#ffffff}
+.mark.c2{background:#2f5d3a;color:#ffffff}
+.mark.c3{background:#5b3f8c;color:#ffffff}
+.mark.c4{background:#8a4b0f;color:#ffffff}
+.mark.c5{background:#0f5e66;color:#ffffff}
+.mark.c6{background:#3c3c3c;color:#ffffff}
+.mark.c7{background:#ffe14d;color:#111111}
+.mark.c8{background:#d9e8ff;color:#0d2a52}
+.mark.c9{background:#ffd9cf;color:#5a1a0a}
+.mark.c10{background:#dff3e4;color:#173d22}
+.mark.c11{background:#efe2ff;color:#3b1e66}
 @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tile{animation:none}}
 .livedone{background:var(--sheet);border:2px solid var(--ink);border-radius:12px;padding:20px;margin-bottom:48px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
