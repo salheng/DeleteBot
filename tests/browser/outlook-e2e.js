@@ -3,11 +3,13 @@
 //   NODE_PATH=<playwright>/node_modules node tests/browser/outlook-e2e.js
 const { chromium } = require('playwright-core');
 const fs = require('fs');
-const BASE = 'http://localhost:8080/';
+const BASE = process.env.BASE || 'http://localhost:8080/';
 const SHOTS = process.argv[2] || __dirname + '/shots';
 fs.mkdirSync(SHOTS, { recursive: true });
 const EXE = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
 let passes = 0, failures = 0;
+// One Connect button on the page; where the email lives is chosen in the window it opens.
+async function via(page, sel) { await page.click('#connectEmail'); await page.click(sel); }
 function check(ok, label) { if (ok) passes++; else { failures++; console.log('FAIL', label); } }
 
 const ROOT = require('path').resolve(__dirname, '../..');
@@ -143,7 +145,7 @@ const cfg = { GOOGLE_CLIENT_ID: '', MICROSOFT_CLIENT_ID: '00000000-test', SENDIN
     await ctx.route('https://oauth2.googleapis.com/**', r => r.fulfill({ status: 400, headers: CORS, body: '{}' }));
     await page.goto(BASE);
     await page.waitForFunction(() => window.google && google.accounts.oauth2.initTokenClient);
-    await page.click('#connect');
+    await via(page, '#connect');
     await page.waitForSelector('#liveDone:not([hidden])', { timeout: 60000 });
     // The review rows are built when the person opens the list.
     await page.click('#toReview');
@@ -158,10 +160,15 @@ const cfg = { GOOGLE_CLIENT_ID: '', MICROSOFT_CLIENT_ID: '00000000-test', SENDIN
     const { page, errors, requests, ctx } = await newPage(browser, { config: Object.assign({}, cfg, { SENDING_ENABLED: true, TEST_RECIPIENT: 'me@example.net' }) });
     const auth = await mockMicrosoft(ctx, graph);
     await page.goto(BASE);
-    check(await page.isVisible('#connect') && await page.isVisible('#connectMs'), 'both connect buttons shown');
-    check((await page.textContent('#manual')).includes('Yahoo, iCloud'), 'picker offered for other providers');
+    check(await page.isVisible('#connectEmail') && !(await page.isVisible('#connect')) && !(await page.isVisible('#connectMs')), 'one connect button on the page');
     await page.screenshot({ path: SHOTS + '/o1-start-desktop.png' });
+    await page.click('#connectEmail');
+    check(await page.isVisible('#connect') && await page.isVisible('#connectMs'), 'Gmail and Outlook offered in the connect window');
+    check(await page.isVisible('#viaYahoo') && await page.isVisible('#viaIcloud') && await page.isVisible('#manual'), 'picker offered for other providers');
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: SHOTS + '/o1b-connect-window.png' });
     await page.click('#connectMs');
+    check(!(await page.isVisible('#connectDlg')), 'connect window closes once a provider is picked');
     await page.waitForSelector('#scan:not([hidden])', { timeout: 15000 });
     check(auth.asked[0] === 'User.Read Mail.Read', 'read access only at sign-in: ' + auth.asked[0]);
     check(ctx.pages().length === 1, 'pop-up closed after sign-in');
@@ -221,7 +228,7 @@ const cfg = { GOOGLE_CLIENT_ID: '', MICROSOFT_CLIENT_ID: '00000000-test', SENDIN
     const { page, errors, ctx } = await newPage(browser, { config: cfg });
     const auth = await mockMicrosoft(ctx, graph);
     await page.goto(BASE);
-    await page.click('#connectMs');
+    await via(page, '#connectMs');
     await page.waitForSelector('#liveDone:not([hidden])', { timeout: 60000 });
     await page.click('#toReview');
     await page.click('#toConfirm');
@@ -241,7 +248,7 @@ const cfg = { GOOGLE_CLIENT_ID: '', MICROSOFT_CLIENT_ID: '00000000-test', SENDIN
     const { page, ctx } = await newPage(browser, { config: cfg });
     await mockMicrosoft(ctx, graph);
     await page.goto(BASE);
-    await page.click('#connectMs');
+    await via(page, '#connectMs');
     await page.waitForSelector('#conn:not([hidden])', { timeout: 15000 });
     await page.click('#disconnect');
     await page.waitForSelector('#flash');
@@ -258,12 +265,12 @@ const cfg = { GOOGLE_CLIENT_ID: '', MICROSOFT_CLIENT_ID: '00000000-test', SENDIN
     const { page, errors, ctx } = await newPage(browser, { config: cfg });
     await mockMicrosoft(ctx, fakeGraph([], 'a@b.com'), opts);
     await page.goto(BASE);
-    await page.click('#connectMs');
+    await via(page, '#connectMs');
     await page.waitForFunction(() => document.querySelector('#connectErr').textContent, null, { timeout: 15000 });
     const msg = await page.textContent('#connectErr');
     check(msg.includes(expect) && await page.isVisible('#start'), label + ': ' + msg);
     check(!(await page.isDisabled('#connect')) && !(await page.isDisabled('#connectMs')), label + ': connect buttons work again');
-    await page.click('#manual');
+    await via(page, '#manual');
     check((await page.evaluate(() => DBApp.state().provider)) === 'google' && (await page.evaluate(() => DBApp.state().token)) === null, label + ': picking yourself afterwards is not treated as Outlook');
     check(errors.length === 0, label + ' console errors: ' + errors.join(' / '));
     await ctx.close();
@@ -272,7 +279,7 @@ const cfg = { GOOGLE_CLIENT_ID: '', MICROSOFT_CLIENT_ID: '00000000-test', SENDIN
     const { page, ctx } = await newPage(browser, { config: cfg });
     await ctx.route('https://login.microsoftonline.com/**', async r => { await new Promise(x => setTimeout(x, 300)); r.fulfill({ contentType: 'text/html', body: '<p>Microsoft</p>' }); });
     await page.goto(BASE);
-    const [popup] = await Promise.all([ctx.waitForEvent('page'), page.click('#connectMs')]);
+    const [popup] = await Promise.all([ctx.waitForEvent('page'), via(page, '#connectMs')]);
     await popup.waitForLoadState().catch(() => {});
     await popup.close();
     await page.waitForFunction(() => document.querySelector('#connectErr').textContent, null, { timeout: 15000 });
@@ -287,7 +294,7 @@ const cfg = { GOOGLE_CLIENT_ID: '', MICROSOFT_CLIENT_ID: '00000000-test', SENDIN
     const hold = new Promise(r => { release = r; });
     const auth = await mockMicrosoft(ctx, graph, { bare: true, hold });
     await page.goto(BASE);
-    await page.click('#connectMs');
+    await via(page, '#connectMs');
     await page.waitForFunction(() => document.querySelector('#connectMs').disabled, null, { timeout: 5000 });
     check(await page.isDisabled('#connect') && await page.isDisabled('#connectMs'), 'both connect buttons off while a sign-in is open');
     const second = await page.evaluate(() => MsLogin.signIn({ clientId: 'x', scopes: 'User.Read' }).then(() => 'resolved', e => e.type + '|' + e.message));
@@ -306,7 +313,7 @@ const cfg = { GOOGLE_CLIENT_ID: '', MICROSOFT_CLIENT_ID: '00000000-test', SENDIN
   {
     const { page, ctx } = await newPage(browser, { config: Object.assign({}, cfg, { MICROSOFT_CLIENT_ID: '' }) });
     await page.goto(BASE);
-    await page.click('#connectMs');
+    await via(page, '#connectMs');
     check((await page.textContent('#connectErr')).includes('no Microsoft client ID'), 'missing client ID explained');
     check(ctx.pages().length === 1, 'no pop-up without a client ID');
     await ctx.close();
@@ -317,7 +324,7 @@ const cfg = { GOOGLE_CLIENT_ID: '', MICROSOFT_CLIENT_ID: '00000000-test', SENDIN
     const { page, errors, ctx } = await newPage(browser, { config: cfg, viewport: { width: 390, height: 844 } });
     await page.goto(BASE);
     await page.screenshot({ path: SHOTS + '/o5-start-phone.png', fullPage: true });
-    await page.click('#manual');
+    await via(page, '#manual');
     await page.waitForSelector('#pick:not([hidden])');
     await page.fill('#pName', 'Alex Nguyen');
     await page.fill('#pEmail', 'alex@yahoo.com.au');

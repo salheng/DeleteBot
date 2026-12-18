@@ -7,6 +7,8 @@ fs.mkdirSync(SHOTS, { recursive: true });
 const EXE = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
 
 let failures = 0, passes = 0;
+// One Connect button on the page; where the email lives is chosen in the window it opens.
+async function via(page, sel) { await page.click('#connectEmail'); await page.click(sel); }
 function check(ok, label) { if (ok) passes++; else { failures++; console.log('FAIL', label); } }
 
 const FAKE_GIS = `
@@ -86,8 +88,8 @@ async function storageEmpty(page) {
     await page.goto(BASE + '?demo');
     check(await page.isVisible('#demoBar'), 'demo banner visible');
     await page.screenshot({ path: SHOTS + '/1-start-desktop.png', fullPage: true });
-    check(await page.$('#shareBox') === null && !(await page.textContent('#start')).includes('Help make DeleteBot better'), 'sign-on screen has no questions');
-    await page.click('#connect');
+    check(await page.$('#shareBox') === null && !(await page.textContent('#start')).includes('Help make Stickybeak better'), 'sign-on screen has no questions');
+    await via(page, '#connect');
     await page.waitForSelector('#scan:not([hidden])');
     check(await page.isVisible('#scanShare .sharebox'), 'share card on the scan screen, after sign-in');
     check(await page.$$eval('#scanShare [aria-pressed="true"]', a => a.length) === 0, 'share: nothing pre-selected');
@@ -117,7 +119,7 @@ async function storageEmpty(page) {
     await page.click('.row[data-id="perkpile"] .link');
     const body = await page.inputValue('#mailText');
     check(body.startsWith('Hi PerkPile Rewards privacy team,') && body.includes('Please close my account with PerkPile Rewards'), 'email draft matches choice');
-    check((await page.textContent('#mailTag')).includes('Sent by me, from my own email, using DeleteBot.'), 'tag line shown in preview');
+    check((await page.textContent('#mailTag')).includes('Sent by me, from my own email, using Stickybeak.'), 'tag line shown in preview');
     await page.fill('#mailText', body + '\nEDITED');
     await page.click('#mailSave');
     // Use our picks puts every company back to our suggestion
@@ -133,7 +135,7 @@ async function storageEmpty(page) {
     await page.uncheck('#tag');
     await page.check('input[name=checkin][value=no]');
     await page.click('#confSend');
-    check(await page.isVisible('#confirm') && (await page.textContent('#confErr')).includes('Help make DeleteBot better'), 'share answer required before sending');
+    check(await page.isVisible('#confirm') && (await page.textContent('#confErr')).includes('Help make Stickybeak better'), 'share answer required before sending');
     await page.click('#confShare .shareYes');
     await page.uncheck('input[name=checkin][value=no]').catch(() => {});
     await page.evaluate(() => { document.querySelectorAll('input[name=checkin]').forEach(i => { i.checked = false; }); DBApp.state().checkin = null; });
@@ -144,7 +146,7 @@ async function storageEmpty(page) {
     await page.waitForSelector('#send:not([hidden])');
     await page.waitForFunction(() => !document.querySelector('#toDone').disabled, null, { timeout: 20000 });
     const pre = await page.$eval('#slist [data-company="perkpile"] pre', p => p.textContent);
-    check(!pre.includes('using DeleteBot'), 'tag off respected');
+    check(!pre.includes('using Stickybeak'), 'tag off respected');
     check(/Subject: Privacy request: .* \[DB-[2-9A-HJKMNP-Z]{5}\]/.test(pre), 'subject has a DB reference');
     check(pre.includes('Reply-To: alex.nguyen+deletebot@example.com, replies@deletebot.example'), 'share yes: both Reply-To addresses');
     check(pre.includes('Email on the account: alex.nguyen@example.com') && pre.includes('please ask for it all in one reply'), 'stronger first email');
@@ -179,7 +181,7 @@ async function storageEmpty(page) {
     const { page, errors, requests, ctx } = await newPage(browser, { viewport: { width: 390, height: 844 }, reduced: true });
     await page.goto(BASE);
     await page.screenshot({ path: SHOTS + '/4-start-phone.png', fullPage: true });
-    await page.click('#manual');
+    await via(page, '#manual');
     await page.waitForSelector('#pick:not([hidden])');
     const total = await page.$$eval('#plist .row', a => a.length);
     check(total >= 40, 'picker lists companies: ' + total);
@@ -212,7 +214,7 @@ async function storageEmpty(page) {
     await page.click('#confSend');
     await page.waitForSelector('#send:not([hidden])');
     const href = await page.getAttribute('#slist a.btn[href^="mailto:"]', 'href');
-    check(href.startsWith('mailto:kmartprivacyofficer@kmart.com.au?subject=') && decodeURIComponent(href).includes(' using DeleteBot.'), 'mailto has address, subject and tag line');
+    check(href.startsWith('mailto:kmartprivacyofficer@kmart.com.au?subject=') && decodeURIComponent(href).includes(' using Stickybeak.'), 'mailto has address, subject and tag line');
     const formHref = await page.getAttribute('#slist a:has-text("Open their web form")', 'href');
     check(formHref.startsWith('https://help.uber.com/'), 'uber goes to its web form');
     await page.click('#slist button:has-text("Copy text")');
@@ -236,7 +238,7 @@ async function storageEmpty(page) {
   {
     const { page, errors, ctx } = await newPage(browser, { config: { GOOGLE_CLIENT_ID: '', SENDING_ENABLED: false } });
     await page.goto(BASE);
-    await page.click('#connect');
+    await via(page, '#connect');
     check((await page.textContent('#connectErr')).includes('client ID'), 'missing client ID explained');
     check(errors.length === 0, 'no-client console errors: ' + errors.join(' / '));
     await ctx.close();
@@ -252,7 +254,7 @@ async function storageEmpty(page) {
     await mockGoogle(page, box, log);
     await page.goto(BASE);
     await page.waitForFunction(() => window.google && window.google.accounts);
-    await page.click('#connect');
+    await via(page, '#connect');
     await page.waitForSelector('#scan:not([hidden])');
     check(await page.$('#scanShare .sharebox') === null, 'share question hidden without a review address');
     await page.waitForSelector('#liveDone:not([hidden])', { timeout: 60000 });
@@ -348,7 +350,7 @@ async function storageEmpty(page) {
     await mockGoogle(page, box, log);
     await page.goto(BASE);
     await page.waitForFunction(() => window.google && window.google.accounts);
-    await page.click('#connect');
+    await via(page, '#connect');
     await page.waitForSelector('#grid li', { timeout: 20000 });
     check(await page.isHidden('#scanStats'), 'scan details hidden while scanning');
     await page.click('#seeList');
@@ -382,7 +384,7 @@ async function storageEmpty(page) {
     });
     await page.goto(BASE + '?bench=fast');
     await page.waitForFunction(() => window.google && window.google.accounts);
-    await page.click('#connect');
+    await via(page, '#connect');
     await page.waitForSelector('#scanStats:not([hidden]) pre', { timeout: 60000 });
     const res = await page.textContent('#scanStats pre');
     check(/7 headers\): 60 accepted.*about 100 units each/.test(res), 'speed test: scan reads ' + res.split('\n')[1]);
@@ -402,7 +404,7 @@ async function storageEmpty(page) {
     await mockGoogle(page, box, log);
     await page.goto(BASE);
     await page.waitForFunction(() => window.google && window.google.accounts);
-    await page.click('#connect');
+    await via(page, '#connect');
     await page.waitForSelector('#seeList:not([hidden])', { timeout: 30000 });
     check(await page.isHidden('#liveDone'), 'known companies ready before the full scan ends');
     check((await page.textContent('#readyText')).includes('of the big companies on our list have your details'), 'ready message: ' + await page.textContent('#readyText'));
@@ -455,7 +457,7 @@ async function storageEmpty(page) {
     await page.goto(BASE);
     await page.waitForFunction(() => window.google && window.google.accounts);
     await page.evaluate(() => { window.__long = []; new PerformanceObserver(l => l.getEntries().forEach(e => __long.push(e.duration))).observe({ type: 'longtask', buffered: false }); });
-    await page.click('#connect');
+    await via(page, '#connect');
     await page.waitForSelector('#liveDone:not([hidden])', { timeout: 180000 });
     const n = await page.$$eval('#grid li', a => a.length);
     const long = await page.evaluate(() => __long);
@@ -474,7 +476,7 @@ async function storageEmpty(page) {
     await mockGoogle(page, box, log);
     await page.goto(BASE);
     await page.waitForFunction(() => window.google && window.google.accounts);
-    await page.click('#connect');
+    await via(page, '#connect');
     await page.waitForSelector('#grid li');
     check(await page.$eval('#grid li', t => getComputedStyle(t).animationName === 'none'), 'reduced motion: tiles simply appear');
     await page.waitForSelector('#liveDone:not([hidden])', { timeout: 30000 });
@@ -489,7 +491,7 @@ async function storageEmpty(page) {
     await page.goto(BASE);
     check(await page.isVisible('#testBar'), 'test recipient banner');
     await page.waitForFunction(() => window.google && window.google.accounts);
-    await page.click('#connect');
+    await via(page, '#connect');
     await page.click('#scanShare .shareYes');
     await page.waitForSelector('#liveDone:not([hidden])', { timeout: 60000 });
     await page.click('#toReview');
@@ -535,7 +537,7 @@ async function storageEmpty(page) {
     await mockGoogle(page, box, log);
     await page.goto(BASE);
     await page.waitForFunction(() => window.google && window.google.accounts);
-    await page.click('#connect');
+    await via(page, '#connect');
     await page.click('#scanShare .shareNo');
     await page.waitForSelector('#liveDone:not([hidden])', { timeout: 60000 });
     await page.click('#toReview');
@@ -571,7 +573,7 @@ async function storageEmpty(page) {
     });
     await page.goto(BASE);
     await page.waitForFunction(() => window.google && window.google.accounts);
-    await page.click('#connect');
+    await via(page, '#connect');
     await page.waitForSelector('#liveDone:not([hidden])', { timeout: 60000 });
     await page.click('#toReview');
     await page.click('#toConfirm');
@@ -607,7 +609,7 @@ async function storageEmpty(page) {
   {
     const { page, errors, requests, ctx } = await newPage(browser);
     await page.goto(BASE + '?demo');
-    check((await page.textContent('#checkNote')).includes('We only look for your DeleteBot requests and their replies, then remove our access.'), 'home page notice');
+    check((await page.textContent('#checkNote')).includes('We only look for your Stickybeak requests and their replies, then remove our access.'), 'home page notice');
     await page.click('#checkReplies');
     await page.waitForSelector('#checkActs:not([hidden])', { timeout: 20000 });
     check(await page.isVisible('#checkShare .sharebox'), 'share question asked again on the second visit, after sign-in');
@@ -650,7 +652,7 @@ async function storageEmpty(page) {
     check(await page.$('#checkGroups a[href*="example"]') === null, 'no links from replies made clickable');
     await page.fill('#v2Name', 'Alex Nguyen');
     await page.click('#sendAll');
-    check((await page.textContent('#checkErr')).includes('Help make DeleteBot better'), 'follow-ups wait for the share answer');
+    check((await page.textContent('#checkErr')).includes('Help make Stickybeak better'), 'follow-ups wait for the share answer');
     await page.click('#checkShare .shareNo');
     const before = await page.textContent('#sendAll');
     await page.click('#sendAll');
@@ -720,7 +722,7 @@ async function storageEmpty(page) {
     await mockGoogle(page, box, log, { gis: FAKE_GIS.replace('cb({ successful: true })', 'cb({ successful: false, error: "x" })') });
     await page.goto(BASE);
     await page.waitForFunction(() => window.google && window.google.accounts);
-    await page.click('#connect');
+    await via(page, '#connect');
     await page.waitForSelector('#liveDone:not([hidden])', { timeout: 60000 });
     await page.click('#disconnect');
     await page.waitForSelector('#flash');

@@ -1,5 +1,5 @@
 /*
- * DeleteBot page logic.
+ * Stickybeak page logic.
  * Rules this file keeps:
  *  - Nothing is written to localStorage, sessionStorage, IndexedDB or cookies.
  *  - The Gmail token lives in memory only, and is revoked when we're done.
@@ -82,6 +82,8 @@
 
   function show(id) {
     ['start', 'pick', 'scan', 'review', 'send', 'done', 'check', 'problem'].forEach(function (s) { $(s).hidden = s !== id; });
+    document.body.setAttribute('data-screen', id);
+    closeTip();
     window.scrollTo(0, 0);
     var h = $(id).querySelector('h1');
     if (h) h.focus({ preventScroll: true });
@@ -96,6 +98,40 @@
   }
   $('probRetry').onclick = function () { show('start'); };
   $('probManual').onclick = startManual;
+
+  /* ---------- Info buttons: a short heading on the page, the detail drops down under it ---------- */
+
+  // Each .info button names its note with aria-controls. The note sits right after it in the page and opens in place.
+  function setTip(btn, open) {
+    var tip = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!tip) return;
+    tip.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  // A heading with an info button, and the note that drops down under it. Returns both, for el().
+  var moreSeq = 0;
+  function headMore(tag, attrs, title, note) {
+    var id = 'more' + (++moreSeq);
+    return [
+      el(tag, attrs, title, el('button', { class: 'info', type: 'button', 'aria-label': 'More about: ' + title, 'aria-expanded': 'false', 'aria-controls': id })),
+      el('p', { class: 'tip', id: id, role: 'note', hidden: true }, note)
+    ];
+  }
+  function closeTip() {
+    Array.prototype.forEach.call(document.querySelectorAll('button.info[aria-expanded="true"]'), function (b) { setTip(b, false); });
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var btn = e.target.closest('button.info');
+    // In the lists, pressing anywhere on the line opens it, not just the small button.
+    if (!btn && !e.target.closest('.tip, a, button, input, label')) {
+      var line = e.target.closest('.how li, .next > div, .trust li, .keeplist li');
+      btn = line && line.querySelector('button.info');
+    }
+    if (!btn) return;
+    e.preventDefault();
+    setTip(btn, btn.getAttribute('aria-expanded') !== 'true');
+  });
 
   var flashTimer;
   function flash(text) {
@@ -171,14 +207,44 @@
   Array.prototype.slice.call(segNode('hero', 'strip', '').querySelectorAll('label')).forEach(function (l) { $('heroSeg').appendChild(l); });
   $('heroSeg').addEventListener('change', function (e) { paint($('heroFacts'), HERO, e.target.value); });
 
+  /* ---------- Start page motion. All of it is off when the person asks for reduced motion. ---------- */
+
+  // The sample file plays through the three choices by itself until the person touches it.
+  var heroAuto = null;
+  function stopHeroAuto() { clearInterval(heroAuto); heroAuto = null; }
+  if (!reduced) {
+    heroAuto = setInterval(function () {
+      if (document.hidden || $('start').hidden || $('connectDlg').open) return;
+      var inputs = $('heroSeg').querySelectorAll('input'), at = 0;
+      for (var i = 0; i < inputs.length; i++) if (inputs[i].checked) at = i;
+      var next = inputs[(at + 1) % inputs.length];
+      next.checked = true;
+      paint($('heroFacts'), HERO, next.value);
+    }, 2600);
+    ['pointerdown', 'keydown', 'focusin'].forEach(function (ev) { $('heroSeg').addEventListener(ev, stopHeroAuto); });
+
+    // Blocks further down the page rise in as they come into view.
+    if (window.IntersectionObserver) {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); seen.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      ['.band h2.sec', '.steps>div', '.how li', '.fcols>div'].forEach(function (sel) {
+        Array.prototype.forEach.call(document.querySelectorAll(sel), function (n, i) {
+          n.classList.add('rv');
+          n.style.setProperty('--i', i);
+          seen.observe(n);
+        });
+      });
+    }
+  }
+
   if (LIMITED) {
     var hb = $('howBodies');
     hb.querySelector('h3').textContent = "We don't open your emails";
     hb.querySelector('p').textContent = "We only read the envelope details above, never what's inside. So we can't find member numbers. You can add one when you read each email.";
     $('howSearch').querySelector('h3').textContent = 'We read the envelope';
     $('howSearch').querySelector('p').textContent = 'For your newest 10,000 emails we look at who sent it, who it was to, the subject, the date and whether there\u2019s an unsubscribe link.';
-    $('checkReplies').hidden = true;
-    $('checkNote').hidden = true;
+    $('checkWrap').hidden = true;
   }
 
   /* ---------- Share replies? Asked after sign-in on every visit, nothing pre-selected ---------- */
@@ -206,7 +272,7 @@
     }
     var id = 'shareQ' + shareBoxes.indexOf(box);
     box.appendChild(el('div', { class: 'sharebox', role: 'group', 'aria-labelledby': id },
-      el('h2', { id: id, text: 'Help make DeleteBot better?' }),
+      el('h2', { id: id, text: 'Help make Stickybeak better?' }),
       el('p', { text: 'Companies\u2019 replies will also come to our team. We read them to write stronger requests. We never sell them or use them to train AI, and we permanently delete them within 7 days.' }),
       el('div', { class: 'sharebtns' },
         el('button', { class: 'btn shareYes', type: 'button', text: 'Yes, share replies', onclick: function () { setShare(true); } }),
@@ -256,7 +322,18 @@
   // Every logo in one file, fetched whole at the start, so no request ever names a company someone deals with.
   // Not needed: if it fails, every company shows initials.
   var LOGOS = {};
-  if (!DEMO) fetch('data/logos.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { LOGOS = j || {}; if (!$('pick').hidden) renderPick(); }, function () {});
+  if (!DEMO) fetch('data/logos.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { LOGOS = j || {}; if (!$('pick').hidden) renderPick(); dataReady.then(buildTicker, function () {}); }, function () {});
+
+  // A moving strip of the companies we know, under the start page's pitch. Logos come from the one file above.
+  function buildTicker() {
+    var list = S.companies.filter(function (c) { return c.logo && LOGOS.hasOwnProperty(c.id); }).slice(0, 40);
+    if (list.length < 12) return;
+    var track = clear($('tickerTrack'));
+    // Twice over, so the loop has no seam.
+    list.concat(list).forEach(function (c) { track.appendChild(el('li', null, markNode(c), el('span', { text: c.name }))); });
+    $('tickerCount').textContent = S.companies.length;
+    $('ticker').hidden = false;
+  }
 
   /* ---------- Google sign-in (token in memory only) ---------- */
 
@@ -303,7 +380,7 @@
   }
   function paintSigning() {
     var on = !!signing;
-    $('connect').disabled = on; $('connectMs').disabled = on; $('confSend').disabled = on;
+    $('connect').disabled = on; $('connectMs').disabled = on; $('connectEmail').disabled = on; $('confSend').disabled = on;
     $('retry').disabled = on || !!(S.queue && S.queue.running);
   }
   // Gets rid of a key we won't use: Google's is cancelled; Microsoft can't cancel one, so we just forget it.
@@ -336,11 +413,11 @@
     resetShare();
     if (DEMO) { S.provider = 'google'; startScan(); return; }
     if (!CFG.GOOGLE_CLIENT_ID) {
-      $('connectErr').textContent = "This copy of DeleteBot isn't set up for Gmail yet (there's no Google client ID in js/config.js). You can still pick companies yourself.";
+      $('connectErr').textContent = "This copy of Stickybeak isn't set up for Gmail yet (there's no Google client ID in js/config.js). You can still pick companies yourself.";
       return;
     }
     if (!(window.google && google.accounts && google.accounts.oauth2)) {
-      loadGis().then(function () { $('connectErr').textContent = 'Ready. Press Connect Gmail again.'; },
+      loadGis().then(function () { $('connectErr').textContent = 'Ready. Press Connect your email again.'; },
         function () { problem("We couldn't reach Google", "Google's sign-in didn't load. Check your connection, or turn off any blocker for accounts.google.com, then try again.", 'You can also pick companies yourself without Gmail.'); });
       return;
     }
@@ -353,7 +430,7 @@
           if (resp.error) { $('connectErr').textContent = "Google didn't give access, so nothing was read."; return; }
           if (!google.accounts.oauth2.hasGrantedAllScopes(resp, READ_SCOPE)) {
             dropToken('google', resp.access_token);
-            problem('DeleteBot needs to read your email', "You didn't tick the box that lets DeleteBot read your email, so it can't look for companies. Nothing was read.", 'If you try again, tick the box that lets DeleteBot view your email. Or pick companies yourself.');
+            problem('Stickybeak needs to read your email', "You didn't tick the box that lets Stickybeak read your email, so it can't look for companies. Nothing was read.", 'If you try again, tick the box that lets Stickybeak view your email. Or pick companies yourself.');
             return;
           }
           takeToken('google', resp.access_token, resp.expires_in);
@@ -365,7 +442,14 @@
     gReadId = beginSignIn(3 * 60000);
     readClient.requestAccessToken();
   }
-  $('connect').onclick = function () { if (!signing) connectGmail(); };
+  // One button on the page; where the email lives is chosen in a small window. The sign-in starts from that
+  // same press, so browsers don't block the Google or Microsoft window.
+  $('connectEmail').onclick = function () { if (!signing) { $('connectErr').textContent = ''; $('connectDlg').showModal(); } };
+  $('connectClose').onclick = function () { $('connectDlg').close(); };
+  $('connectDlg').addEventListener('click', function (e) { if (e.target === $('connectDlg')) $('connectDlg').close(); });
+  $('connectDlg').addEventListener('close', function () { closeTip(); });
+  function closeConnect() { if ($('connectDlg').open) $('connectDlg').close(); }
+  $('connect').onclick = function () { closeConnect(); if (!signing) connectGmail(); };
 
   /* ---------- Microsoft sign-in (Outlook.com, Hotmail, Live, Microsoft 365). Token in memory only. ---------- */
 
@@ -376,7 +460,7 @@
     var msg = t === 'popup_blocked' ? 'Your browser blocked the Microsoft window. Allow pop-ups for this page and try again.' :
       t === 'popup_closed' ? 'The Microsoft window closed before you finished. Nothing was shared.' :
       t === 'denied' ? (where === 'read' ? "You didn't allow access, so nothing was read." : "You didn't allow sending, so nothing was sent.") :
-      t === 'admin' ? 'Your work or school account needs an administrator to approve DeleteBot first. You can pick companies yourself instead.' :
+      t === 'admin' ? 'Your work or school account needs an administrator to approve Stickybeak first. You can pick companies yourself instead.' :
       t === 'timeout' ? 'The Microsoft window was open too long. Try again.' :
       "Microsoft sign-in didn't work. Try again.";
     return msg;
@@ -386,14 +470,14 @@
     resetShare();
     if (DEMO) { S.provider = 'google'; startScan(); return; }
     if (!CFG.MICROSOFT_CLIENT_ID) {
-      $('connectErr').textContent = "This copy of DeleteBot isn't set up for Outlook yet (there's no Microsoft client ID in js/config.js). You can still pick companies yourself.";
+      $('connectErr').textContent = "This copy of Stickybeak isn't set up for Outlook yet (there's no Microsoft client ID in js/config.js). You can still pick companies yourself.";
       return;
     }
     var id = beginSignIn(11 * 60000);
     window.MsLogin.signIn({ clientId: CFG.MICROSOFT_CLIENT_ID, scopes: MS_READ, selectAccount: true }).then(function (t) {
       if (!finishSignIn(id)) return; // an older sign-in: its key is simply forgotten
       if (!window.MsLogin.hasScope(t.scope, 'Mail.Read')) {
-        problem('DeleteBot needs to read your email', "Microsoft didn't give permission to read your email, so we couldn't look for companies. Nothing was read.", 'If you try again, allow DeleteBot to read your email. Or pick companies yourself.');
+        problem('Stickybeak needs to read your email', "Microsoft didn't give permission to read your email, so we couldn't look for companies. Nothing was read.", 'If you try again, allow Stickybeak to read your email. Or pick companies yourself.');
         return;
       }
       takeToken('microsoft', t.accessToken, t.expiresIn);
@@ -403,7 +487,7 @@
       $('connectErr').textContent = msError(err, 'read');
     });
   }
-  $('connectMs').onclick = function () { if (!signing) connectOutlook(); };
+  $('connectMs').onclick = function () { closeConnect(); if (!signing) connectOutlook(); };
 
   function setConn() {
     var on = !!S.token || (DEMO && S.mode === 'gmail' && S.revoked == null);
@@ -455,9 +539,9 @@
   $('disconnect').onclick = function () {
     if (S.gmail && S.scanning) S.gmail.stop();
     revoke(function (ok) {
-      flash(ok ? 'Gmail disconnected. DeleteBot can no longer read or send your email.' :
-        MS() ? 'Outlook disconnected. We deleted our access key from this page. Microsoft doesn\u2019t let apps cancel it early, so it runs out on its own within 90 minutes. To remove DeleteBot now, see your Microsoft account\u2019s app permissions.' :
-        "We couldn't confirm Gmail was disconnected. Remove DeleteBot at myaccount.google.com/permissions to be sure.");
+      flash(ok ? 'Gmail disconnected. Stickybeak can no longer read or send your email.' :
+        MS() ? 'Outlook disconnected. We deleted our access key from this page. Microsoft doesn\u2019t let apps cancel it early, so it runs out on its own within 90 minutes. To remove Stickybeak now, see your Microsoft account\u2019s app permissions.' :
+        "We couldn't confirm Gmail was disconnected. Remove Stickybeak at myaccount.google.com/permissions to be sure.");
       if (!$('scan').hidden) show('start');
       if (!$('send').hidden) setSendButtons();
     });
@@ -860,8 +944,7 @@
     if (added.length) {
       var sec = $('lateGroup');
       if (!sec) {
-        sec = el('section', { class: 'group', id: 'lateGroup' }, el('h2', { text: 'Found while you were cleaning up' }),
-          el('p', { text: 'We found these after you started. We\u2019ve picked a starting point for each, like the ones above.' }), el('div', { class: 'rows' }));
+        sec = el('section', { class: 'group', id: 'lateGroup' }, headMore('h2', null, 'Found while you were cleaning up', 'We found these after you started. We\u2019ve picked a starting point for each, like the ones above.'), el('div', { class: 'rows' }));
         $('groups').appendChild(sec);
       }
       var box = sec.querySelector('.rows');
@@ -929,7 +1012,7 @@
   function scanProblem(err) {
     var code = err && err.code;
     if (code === 'auth') problem(MAIL() + ' access ended', CO() + ' stopped our access before the scan finished. This happens if access expires or you removed it.', 'Nothing was saved. Try again, or pick companies yourself.');
-    else if (code === 'scope') problem('DeleteBot needs to read your email', CO() + " didn't give permission to read your email, so we couldn't look for companies.", 'If you try again, tick the box that lets DeleteBot view your email.');
+    else if (code === 'scope') problem('Stickybeak needs to read your email', CO() + " didn't give permission to read your email, so we couldn't look for companies.", 'If you try again, tick the box that lets Stickybeak view your email.');
     else if (code === 'rate') problem(MAIL() + ' is busy', MAIL() + ' asked us to slow down and kept saying no, even after we slowed right down. Wait a few minutes and try again.', "We've disconnected " + MAIL() + ". Nothing was saved. (" + MAIL() + " said: " + err.message.replace(/^(Gmail|Outlook) is busy \(|\)$/g, '') + ')');
     else if (code === 'network') problem('Connection problem', "We lost touch with " + MAIL() + " part way through. Check your connection and try again.", "We've disconnected " + MAIL() + ". Nothing was saved.");
     else problem('Something went wrong', "The scan stopped because of an error. We've disconnected " + MAIL() + " and nothing was saved.", 'Try again, or pick companies yourself. (' + ((err && err.message) || 'unknown error') + ')');
@@ -1070,16 +1153,20 @@
 
   /* ---------- Mode B: pick companies yourself ---------- */
 
-  function startManual() {
+  // via: which email the person said they use (from the connect window), so "Send them with" starts right.
+  function startManual(via) {
+    via = typeof via === 'string' && DB.PROVIDERS[via] ? via : '';
+    closeConnect();
     fresh();
     S.mode = 'manual';
     S.provider = 'google'; // the picker's words and summary are the Gmail ones; a failed Outlook try mustn't change them
     $('pName').value = ''; $('pEmail').value = ''; $('pSearch').value = '';
-    S.sendVia = 'app'; S.viaChosen = false; paintVia();
+    S.sendVia = via || 'app'; S.viaChosen = !!via; paintVia();
     dataReady.then(renderPick);
     show('pick');
   }
   $('manual').onclick = startManual;
+  ['viaYahoo', 'viaIcloud'].forEach(function (id) { $(id).onclick = function () { startManual($(id).getAttribute('data-via')); }; });
 
   // Which webmail opens each email. Guessed from the address until the person picks one.
   function paintVia() {
@@ -1191,7 +1278,7 @@
     GROUPS.forEach(function (gr) {
       var rows = S.rows.filter(function (r) { return r.group === gr[0] && !r.late; });
       if (!rows.length) return;
-      g.appendChild(el('section', { class: 'group' }, el('h2', { text: gr[1] }), el('p', { text: gr[2] }),
+      g.appendChild(el('section', { class: 'group' }, headMore('h2', null, gr[1], gr[2]),
         el('div', { class: 'rows' }, rows.map(rowNode))));
     });
     if (S.mode !== 'manual' && (S.noContact.length || S.others.length)) {
@@ -1200,7 +1287,7 @@
       if (S.others.length) box.appendChild(el('div', { class: 'none' },
         el('p', null, el('strong', { text: plural(S.others.length, 'other sender', 'other senders') + ' not on our list yet.' }), ' Their newsletters usually have an unsubscribe link at the bottom.'),
         el('details', { class: 'others' }, el('summary', { text: 'Show them' }), el('ul', null, S.others.slice(0, 200).map(function (n) { return el('li', { text: n }); })))));
-      g.appendChild(el('section', { class: 'group' }, el('h2', { text: 'No contact yet' }), el('p', { text: "We found these in your inbox, but don't have a privacy contact for them." }), box));
+      g.appendChild(el('section', { class: 'group' }, headMore('h2', null, 'No contact yet', "We found these in your inbox, but don't have a privacy contact for them."), box));
     }
     if (S.mode === 'gmail' && S.people) g.appendChild(el('p', { class: 'note', text: 'We left out ' + plural(S.people, 'person', 'people') + ', like friends and family. We never suggest emailing them.' }));
     if (S.mode === 'gmail') runRules();
@@ -1240,9 +1327,7 @@
       list.appendChild(li);
     });
     return el('section', { class: 'rules', 'aria-labelledby': 'rulesTitle' },
-      el('h2', { id: 'rulesTitle', text: 'Quick rules' }),
-      el('p', { class: 'why', text: 'Change lots of businesses at once, including ones we find later. Your own choices always stay.' }),
-      el('p', { class: 'small', text: 'If two rules fit, the higher one wins. Banks, insurers, health and businesses we\u2019re not sure about are never changed.' }),
+      headMore('h2', { id: 'rulesTitle' }, 'Quick rules', 'Change lots of businesses at once, including ones we find later. Your own choices always stay. If two rules fit, the higher one wins. Banks, insurers, health and businesses we\u2019re not sure about are never changed.'),
       list, el('p', { class: 'why', id: 'rulesDone', role: 'status' }));
   }
   // Applies the rules to every row, then repaints rows, counts and the dock.
@@ -1275,8 +1360,7 @@
     var top = S.mode === 'gmail' ? DB.topFive(S.rows) : [];
     var box = el('section', { class: 'firstfive', 'aria-labelledby': 'ffTitle' });
     if (top.length) {
-      box.appendChild(el('h2', { id: 'ffTitle', text: 'Do these ' + top.length + ' first' }));
-      box.appendChild(el('p', { class: 'why', text: 'Our best guess at who holds the most about you, from documents you sent, orders, saved cards, ID checks and old accounts.' }));
+      headMore('h2', { id: 'ffTitle' }, 'Do these ' + top.length + ' first', 'Our best guess at who holds the most about you, from documents you sent, orders, saved cards, ID checks and old accounts.').forEach(function (n) { box.appendChild(n); });
       box.appendChild(el('ol', null, top.map(function (t) {
         var r = rowById(t.id);
         return el('li', null, el('strong', { text: r.company.name }), t.why.length ? el('span', { class: 'why', text: ' (' + t.why.join(', ') + ')' }) : null);
@@ -1403,7 +1487,7 @@
   function tagPreview() {
     $('mailTag').textContent = '';
     if (S.tagOn) $('mailTag').append('Added at the bottom when sent: ', el('b', { text: DB.TAG_LINE }));
-    else $('mailTag').textContent = 'The DeleteBot line is switched off.';
+    else $('mailTag').textContent = 'The Stickybeak line is switched off.';
   }
   $('groups').addEventListener('click', function (e) {
     if (!e.target.closest('.link') || !e.target.closest('.row')) return;
@@ -1478,7 +1562,7 @@
       $('confTitle').textContent = 'Send ' + plural(nEmail, 'email', 'emails') + ' from your ' + MAIL() + '?';
       $('confNote').textContent = DEMO ? 'This is the demo, so nothing is really sent.' :
         S.dryRun ? "Sending is switched off in this build. You'll see exactly what would have been sent, and nothing leaves your " + MAIL() + "." :
-          CO() + ' will ask you to allow sending. DeleteBot sends one at a time from your address, then disconnects.';
+          CO() + ' will ask you to allow sending. Stickybeak sends one at a time from your address, then disconnects.';
       $('confSend').textContent = S.dryRun ? 'Show what would be sent' : 'Send ' + plural(nEmail, 'email', 'emails');
     }
     $('confSend').disabled = !!S.overCap;
@@ -1516,7 +1600,7 @@
     if (S.queue) return;
     if (S.overCap) return;
     if (S.mode === 'gmail' && needShareChoice($('confShare'))) {
-      $('confErr').textContent = 'Please answer “Help make DeleteBot better?” first.';
+      $('confErr').textContent = 'Please answer “Help make Stickybeak better?” first.';
       return;
     }
     if (S.mode === 'gmail' && !S.checkin) {
@@ -1610,7 +1694,7 @@
     }).catch(function (err) {
       S.folder = { ok: false, error: err && err.message };
       var said = err && err.step ? ' (Gmail said, making the ' + err.step + ': ' + DB.cleanHeader(err.message + (err.detail ? '. ' + err.detail : '')) + ')' : '';
-      $('folderAskText').textContent = (err && err.status === 403 ? 'Google didn\u2019t give DeleteBot permission to make the folder. ' : 'Something went wrong making the folder' + said + '. ') +
+      $('folderAskText').textContent = (err && err.status === 403 ? 'Google didn\u2019t give Stickybeak permission to make the folder. ' : 'Something went wrong making the folder' + said + '. ') +
         'You can still send. Replies would go to your inbox instead.';
       folderThen = then;
       $('folderAsk').showModal();
@@ -1936,7 +2020,7 @@
         'Our summary service isn\u2019t set up in this build yet, so we can\u2019t ' + what + '.' }), ctx.summary ? preview : '');
     } else if (ctx.status === 'sending') box.append(el('p', { text: 'Sending your summary\u2026' }));
     else if (ctx.status === 'sent') {
-      box.append(el('p', { text: (ctx.summary ? 'We\u2019ve emailed your summary to ' + S.ticket.email + '. Save it: DeleteBot uses it to find your requests next time.' : '') +
+      box.append(el('p', { text: (ctx.summary ? 'We\u2019ve emailed your summary to ' + S.ticket.email + '. Save it: Stickybeak uses it to find your requests next time.' : '') +
         (ctx.checkins ? ' We\u2019ll check in after 7 and 30 days.' : '') }), ctx.summary ? preview : '');
     } else if (ctx.status === 'needTicket') {
       var gsi = el('div', { class: 'gbtn' });
@@ -1995,21 +2079,21 @@
     if (MS()) {
       box.className = 'revoke bad';
       box.append(el('strong', { text: 'We deleted our Outlook access key from this page. ' }),
-        'Microsoft doesn\u2019t let apps cancel access early, so the key keeps working for up to 90 minutes, though nothing here uses it. To remove DeleteBot now, go to ',
+        'Microsoft doesn\u2019t let apps cancel access early, so the key keeps working for up to 90 minutes, though nothing here uses it. To remove Stickybeak now, go to ',
         el('a', { href: window.MsLogin.PERMISSIONS_PERSONAL, target: '_blank', rel: 'noreferrer', text: 'your Microsoft account\u2019s app permissions' }),
         ' (Outlook.com and Hotmail) or ',
         el('a', { href: window.MsLogin.PERMISSIONS_WORK, target: '_blank', rel: 'noreferrer', text: 'My Apps' }), ' (work or school).');
       return;
     }
-    if (S.revoked) { box.append(el('strong', { text: 'Gmail access is gone. ' }), 'DeleteBot can no longer read or send your email.' + (S.revokeChecked ? ' We checked: the old access no longer works.' : '')); return; }
+    if (S.revoked) { box.append(el('strong', { text: 'Gmail access is gone. ' }), 'Stickybeak can no longer read or send your email.' + (S.revokeChecked ? ' We checked: the old access no longer works.' : '')); return; }
     box.className = 'revoke bad';
     box.append(el('strong', { text: "We couldn't confirm Gmail access was removed. " }),
-      'Our access runs out on its own within an hour, but to be sure, remove DeleteBot in your ',
+      'Our access runs out on its own within an hour, but to be sure, remove Stickybeak in your ',
       el('a', { href: 'https://myaccount.google.com/permissions', target: '_blank', rel: 'noreferrer', text: 'Google account permissions' }), '.');
   }
 
   $('copy').onclick = function () {
-    var text = $('shareText').textContent + ' Find out who has yours: DeleteBot';
+    var text = $('shareText').textContent + ' Find out who has yours: Stickybeak';
     copyText(text).then(function (ok) { $('copied').textContent = ok ? 'Copied' : "Couldn't copy. Select the text above instead."; });
   };
 
@@ -2024,7 +2108,7 @@
   window.DBApp = {
     CFG: CFG, DEMO: DEMO, LIMITED: LIMITED, READ_SCOPE: READ_SCOPE, SEND_SCOPE: SEND_SCOPE,
     state: function () { return S; }, fresh: function () { var keep = S.token, exp = S.tokenExpires; fresh(); S.token = keep; S.tokenExpires = exp; return S; },
-    $: $, el: el, clear: clear, show: show, problem: problem, flash: flash, setBar: setBar, copyBtn: copyBtn, copyText: copyText,
+    $: $, el: el, clear: clear, show: show, headMore: headMore, problem: problem, flash: flash, setBar: setBar, copyBtn: copyBtn, copyText: copyText,
     revoke: revoke, setConn: setConn, wipe: wipe, dataReady: dataReady, loadGis: loadGis, tokenError: tokenError,
     needShareChoice: needShareChoice, shareAddress: shareAddress, review: function () { return REVIEW; }, contactable: contactable,
     renderShare: renderShare, resetShare: resetShare, confirmEmail: confirmEmail, deliverSummary: deliverSummary, getIdToken: getIdToken,
