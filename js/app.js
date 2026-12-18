@@ -239,6 +239,11 @@
   });
   function contactable(c) { return !!(c.privacyEmail || c.requestFormUrl); }
 
+  // Every logo in one file, fetched whole at the start, so no request ever names a company someone deals with.
+  // Not needed: if it fails, every company shows initials.
+  var LOGOS = {};
+  if (!DEMO) fetch('data/logos.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { LOGOS = j || {}; if (!$('pick').hidden) renderPick(); }, function () {});
+
   /* ---------- Google sign-in (token in memory only) ---------- */
 
   var gisLoaded = null;
@@ -594,7 +599,7 @@
     if (live.shown[id]) return;
     if (!c && (s.shared || j.kind === 'person' || j.kind === 'notsure')) return;
     live.shown[id] = true;
-    live.queue.push(c ? c.name : DBFind.displayName(s));
+    live.queue.push(c || { name: DBFind.displayName(s) });
     if (!live.pumping) pumpTiles();
   }
 
@@ -615,9 +620,22 @@
     else live.pumping = false;
   }
 
-  function tileNode(name) {
+  function tileNode(c) {
+    return el('li', { class: 'tile' }, markNode(c), el('span', { class: 'nm', text: c.name }));
+  }
+
+  // The company's logo from logos/, or initials on a colour when there's none or it fails to load. Decorative: the name is always next to it.
+  function initialsNode(name) {
     var t = DBFind.tile(name);
-    return el('li', { class: 'tile' }, el('span', { class: 'mark c' + t.index, 'aria-hidden': 'true', text: t.initials }), el('span', { class: 'nm', text: name }));
+    return el('span', { class: 'mark c' + t.index, 'aria-hidden': 'true', text: t.initials });
+  }
+  function markNode(c) {
+    var src = c && c.logo && c.id && LOGOS.hasOwnProperty(c.id) ? LOGOS[c.id] : '';
+    if (!/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(src)) return initialsNode(c.name);
+    var box = el('span', { class: 'mark logo' + (c.logo.darkTile ? ' dark' : ''), 'aria-hidden': 'true' });
+    box.appendChild(el('img', { src: src, alt: '', decoding: 'async', draggable: false,
+      onerror: function () { box.replaceWith(initialsNode(c.name)); } }));
+    return box;
   }
 
   // Follow the newest tiles gently, unless the person scrolls themselves.
@@ -963,7 +981,7 @@
       var pill = !ok ? ['No contact yet', 'tagpill off'] : c.sensitive ? ['Usually skipped', 'tagpill off'] : c.privacyEmail ? ['Email', 'tagpill'] : ['Web form', 'tagpill'];
       var row = el('div', { class: 'row', 'data-id': c.id },
         el('input', { type: 'checkbox', id: idn, checked: picked, disabled: !ok, 'aria-describedby': idn + '-m' }),
-        el('div', null, el('label', { for: idn }, el('strong', { text: c.name })), el('p', { class: 'meta', id: idn + '-m', text: c.type + (ok ? '' : '. Found, but no privacy contact yet.') })),
+        el('div', { class: 'co' }, markNode(c), el('div', null, el('label', { for: idn }, el('strong', { text: c.name })), el('p', { class: 'meta', id: idn + '-m', text: c.type + (ok ? '' : '. Found, but no privacy contact yet.') }))),
         el('span', { class: pill[1], text: pill[0] }));
       if (picked) {
         var mid = 'm-' + c.id;
@@ -1158,7 +1176,7 @@
   function rowNode(r) {
     var c = r.company;
     return el('article', { class: 'row', 'data-id': r.id },
-      el('div', { class: 'who' }, el('h3', { text: c.name }), el('p', { class: 'meta', text: r.meta }),
+      el('div', { class: 'who' }, el('div', { class: 'co' }, markNode(c), el('h3', { text: c.name })), el('p', { class: 'meta', text: r.meta }),
         r.evidence ? el('p', { class: 'evidence', text: r.evidence }) : null, breachNode(r)),
       segNode('c-' + r.id, r.choice, 'What should ' + c.name + ' do?'),
       holdNode(factsFor(r), r.choice),

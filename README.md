@@ -36,13 +36,14 @@ Google Cloud setup: create a project, enable the Gmail API, set the OAuth consen
 - `js/demo.js`: made-up companies and a pretend inbox, used only with `?demo`.
 - `data/companies.json`: 50 companies, 30 with a checked contact. See below.
 - `privacy.html`, `terms.html`: drafts for legal review.
+- `data/logos.json`: every company logo as a 72px WebP, in one file. Built by `tools/logos.js` from `logos/` (the source files, not served).
 
 ## Tests
 
     node --test tests/*.test.js        # 72 unit tests
     cd service && npm test             # 11 service tests (no install needed)
     # browser checks (needs playwright-core and a Chromium; edit EXE path in the file):
-    node tests/browser/e2e.js          # 141 checks
+    node tests/browser/e2e.js          # BASE=http://localhost:8081/ to use another port
 
 Demo: `?demo` for the first visit; press Check my replies in the demo for the second visit. `?demo=nosummary` shows the Sent-mail fallback.
 
@@ -51,6 +52,14 @@ Demo: `?demo` for the first visit; press Check my replies in the demo for the se
 `privacyEmail` and `requestFormUrl` are only filled when we saw them on the company's own privacy page (`privacyPolicyUrl`, `checkedOn`). Endeavour's address was hidden by Cloudflare on the page; it was decoded from the page's own link. `domains` are sender domains for matching, not contacts, and weren't each verified.
 
 20 companies are "found, but no contact yet", mostly because the site blocked our automated check or loaded by JavaScript only (Woolworths, BIG W, JB Hi-Fi, Officeworks, Qantas, Virgin, Jetstar, Optus, Flybuys and others). These need checking by hand in a browser. Search results suggest `privacy@woolworths.com.au`, but it isn't in the list because we couldn't see it on Woolworths' own page.
+
+## Logos
+
+140 of the 150 companies have a logo, from the DeleteBot research on Flashdrive (`DeleteBot-research-300-2026-12-15.zip`, `research/final300/logos`). Each company's `logo` in `companies.json` says where it came from (`source`, and `thirdParty` when it isn't the company's own site) and whether it needs a dark tile. The 10 without one show initials on a colour: AAMI, Amart, BCF, Catch, Dymocks, Event Cinemas, rebel, St.George, Supercheap Auto, Tripadvisor.
+
+The page loads all logos in one file at the start, never one file per company: a request for `logos/kmart.png` would tell our server who the person deals with. To add or change one, put `<id>.png` or `<id>.svg` in `logos/`, set the company's `logo.file`, then:
+
+    NODE_PATH=<folder with playwright-core> node tools/logos.js
 
 ## Security notes
 

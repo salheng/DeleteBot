@@ -1,7 +1,7 @@
 // Browser check for DeleteBot. Usage: node e2e.js [shotsDir]
 const { chromium } = require('playwright-core');
 const fs = require('fs');
-const BASE = 'http://localhost:8080/';
+const BASE = process.env.BASE || 'http://localhost:8080/';
 const SHOTS = process.argv[2] || __dirname + '/shots';
 fs.mkdirSync(SHOTS, { recursive: true });
 const EXE = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
@@ -183,6 +183,10 @@ async function storageEmpty(page) {
     await page.waitForSelector('#pick:not([hidden])');
     const total = await page.$$eval('#plist .row', a => a.length);
     check(total >= 40, 'picker lists companies: ' + total);
+    await page.waitForFunction(() => document.querySelectorAll('#plist .mark.logo img').length > 0);
+    const marks = await page.$$eval('#plist .row', rows => rows.map(r => ({ id: r.dataset.id, logo: !!r.querySelector('.mark.logo img'), ok: !!r.querySelector('.mark.logo img') && r.querySelector('.mark.logo img').naturalWidth > 0 })));
+    check(marks.filter(m => m.logo).length >= 130 && marks.every(m => !m.logo || m.ok), 'picker shows company logos: ' + marks.filter(m => m.logo).length);
+    check(marks.some(m => !m.logo) && (await page.$$eval('#plist .mark:not(.logo)', a => a.every(x => /^[A-Z0-9&]{1,2}$/.test(x.textContent)))), 'companies with no logo show initials');
     await page.click('#pickNext');
     check((await page.textContent('#pickSub')).includes('name'), 'asks for name first');
     await page.fill('#pName', 'Alex Nguyen');
@@ -330,7 +334,7 @@ async function storageEmpty(page) {
     check(await storageEmpty(page), 'gmail: nothing stored');
     check(errors.length === 0, 'gmail dry run console errors: ' + errors.join(' / '));
     const hosts = [...new Set(requests.map(u => new URL(u).origin))];
-    check(hosts.every(h => ['http://localhost:8080', 'https://accounts.google.com', 'https://gmail.googleapis.com', 'https://oauth2.googleapis.com', 'https://haveibeenpwned.com'].includes(h)), 'only our files, Google and the breach list: ' + hosts.join(', '));
+    check(hosts.every(h => [new URL(BASE).origin, 'https://accounts.google.com', 'https://gmail.googleapis.com', 'https://oauth2.googleapis.com', 'https://haveibeenpwned.com'].includes(h)), 'only our files, Google and the breach list: ' + hosts.join(', '));
     const hibpReqs = requests.filter(u => u.startsWith('https://haveibeenpwned.com'));
     check(hibpReqs.length === 1 && hibpReqs[0] === HIBP_URL, 'breach list fetched once, fixed URL, nothing personal: ' + hibpReqs.join(','));
     check(requests.filter(u => !u.startsWith('https://gmail.googleapis.com')).every(u => !/harbourside|kmart|coles|seabreeze|clearpath/i.test(u)), 'no request outside Gmail names a company');

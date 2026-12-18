@@ -4,7 +4,8 @@
     "about": "privacyEmail and requestFormUrl only come from the company's own privacy policy page (privacyPolicyUrl), checked on checkedOn. null means not confirmed: never guess. domains are sender domains used to recognise emails (subdomains match too); they are not contact addresses and were not individually verified. requestFormUrl is an extra field for companies that take requests through a form.",
     "playbook": "Edited by hand as we learn from replies. templateVersion: which email wording this company gets. usuallyAsksFor: what the company tends to ask for (e.g. 'member number', 'web form'). extraLines: sentences added to emails to this company. Never put customer details here: no names, email addresses, numbers or reply text.",
     "fasterRoute": "A quicker way to ask, such as the company's own delete form or an in-account setting. url must be on the company's own website and checked by hand; type is 'form' or 'in account'; signInNeeded true/false; pasteText is short text to paste; checkedOn is the date checked. tested is true only if we tried it ourselves: only then may the site call it faster, otherwise it says 'may be faster'. Leave all null until confirmed. Never customer details.",
-    "region": "AU or global. The first scan step checks every company here: 100 Australian and 50 global. Companies with no checked contact are still found and shown, but nothing is sent to them."
+    "region": "AU or global. The first scan step checks every company here: 100 Australian and 50 global. Companies with no checked contact are still found and shown, but nothing is sent to them.",
+    "logo": "logo.file is the company's own mark, served from logos/ (from DeleteBot research, Flashdrive, 2026-12-15; resized to 160px max). source is where it was downloaded; thirdParty means it came from Wikimedia, an app store or Google's favicon service, not the company's site. darkTile: the mark is white and needs a dark tile. null: no logo, the page shows initials."
   },
   "companies": [
     {
@@ -41,7 +42,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/coles.png",
+        "darkTile": false,
+        "source": "https://www.coles.com.au/content/dam/coles/global/icons/favicons/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "kmart",
@@ -73,7 +80,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/kmart.svg",
+        "darkTile": false,
+        "source": "https://www.kmart.com.au/ (inline header SVG id=kmartLogo)",
+        "thirdParty": false
+      }
     },
     {
       "id": "target",
@@ -105,7 +118,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/target.svg",
+        "darkTile": false,
+        "source": "https://www.target.com.au/medias/static_content/_ui/_assets/images/site/target-logo.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "the-good-guys",
@@ -137,7 +156,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/the-good-guys.svg",
+        "darkTile": false,
+        "source": "https://cdn.shopify.com/s/files/1/0840/4392/3767/files/The_Good_Guys_logo_square.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "aldi",
@@ -169,7 +194,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/aldi.png",
+        "darkTile": false,
+        "source": "https://www.aldi.com.au/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "endeavour",
@@ -205,7 +236,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/endeavour.png",
+        "darkTile": false,
+        "source": "https://cdn.prod.website-files.com/69411b50da307126bedceb2b/69411b50da307126bedcebac_Frame%201521%20(2).png",
+        "thirdParty": false
+      }
     },
     {
       "id": "marley-spoon",
@@ -238,7 +275,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/marley-spoon.png",
+        "darkTile": false,
+        "source": "https://marleyspoon.com.au/images/ms/favicon/apple-touch-icon-precomposed.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "ticketmaster",
@@ -271,7 +314,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/ticketmaster.svg",
+        "darkTile": false,
+        "source": "https://upload.wikimedia.org/wikipedia/commons/7/7d/TicketMaster_wordmark.svg",
+        "thirdParty": true
+      }
     },
     {
       "id": "oztix",
@@ -303,7 +352,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/oztix.png",
+        "darkTile": false,
+        "source": "https://studio.oztix.com.au/favicon/256x256.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "crown-melbourne",
@@ -335,7 +390,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/crown-melbourne.svg",
+        "darkTile": false,
+        "source": "https://www.crownmelbourne.com.au/getsydmedia/2044f566-4acf-447e-bd30-880f1b6c3d19/crown_logo_gold.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "crown-sydney",
@@ -367,7 +428,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/crown-sydney.png",
+        "darkTile": false,
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9f/af/4d/9faf4d65-e0e0-bfa5-a2a5-3f4f0e00e5d9/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/512x512bb.png",
+        "thirdParty": true
+      }
     },
     {
       "id": "crown-perth",
@@ -399,7 +466,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/crown-perth.svg",
+        "darkTile": false,
+        "source": "https://www.crownperth.com.au/getsydmedia/92011274-b85a-4a24-8cee-751f8176c459/crown_logo_gold.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "telstra",
@@ -432,7 +505,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/telstra.png",
+        "darkTile": false,
+        "source": "https://www.telstra.com.au/etc/designs/telstra/images/t-logo-theme-brand-refresh-apple-touch.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "tpg-telecom",
@@ -470,7 +549,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/tpg-telecom.png",
+        "darkTile": false,
+        "source": "https://www.tpgtelecom.com.au/themes/custom/tpg/TPG_Telecom_Logo_RGB.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "belong",
@@ -502,7 +587,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/belong.png",
+        "darkTile": false,
+        "source": "https://www.belong.com.au/go/static/android-chrome-512x512.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "uber",
@@ -535,7 +626,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/uber.png",
+        "darkTile": false,
+        "source": "https://www.uber.com/_static/de0e97ed977ad313.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "hoyts",
@@ -567,7 +664,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/hoyts.png",
+        "darkTile": false,
+        "source": "https://www.hoyts.com.au/apple-touch-icon.png?v=lxokNfHwg4b3AbZPKqWGE45LVWdTB8uSeRujNfsxTgY",
+        "thirdParty": false
+      }
     },
     {
       "id": "snug",
@@ -600,7 +703,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/snug.png",
+        "darkTile": false,
+        "source": "https://www.snug.com/wp-content/uploads/2026/10/Snug-Favicon-512-300x300.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "lj-hooker",
@@ -633,7 +742,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/lj-hooker.svg",
+        "darkTile": false,
+        "source": "https://www.ljhooker.com.au/hubfs/raw_assets/public/ljh/images/ljhooker_logo_v1.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "australia-post",
@@ -665,7 +780,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/australia-post.png",
+        "darkTile": false,
+        "source": "https://auspost.com.au/etc.clientlibs/auspost-aemaacs-program/clientlibs/clientlib-site/resources/images/favicons/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "commbank",
@@ -698,7 +819,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/commbank.svg",
+        "darkTile": false,
+        "source": "https://www.commbank.com.au/content/dam/commbank/commBank-logo.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "ing",
@@ -730,7 +857,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/ing.png",
+        "darkTile": false,
+        "source": "https://www.ing.com.au/ico/144.webp",
+        "thirdParty": false
+      }
     },
     {
       "id": "nab",
@@ -763,7 +896,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/nab.png",
+        "darkTile": false,
+        "source": "https://www.nab.com.au/content/dam/nab/images/types/logos/nab-app-logo-283x283.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "anz",
@@ -796,7 +935,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/anz.png",
+        "darkTile": false,
+        "source": "https://www.anz.com.au/apps/settings/wcm/designs/commons/images/appicons/apple-touch-icon-152x152.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "nib",
@@ -828,7 +973,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/nib.png",
+        "darkTile": false,
+        "source": "https://static.nib.com.au/images/nib/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "monash-ivf",
@@ -861,7 +1012,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/monash-ivf.svg",
+        "darkTile": true,
+        "source": "https://monashivf.com/_nuxt/img/group-logo.de5fb08.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "woolworths",
@@ -896,7 +1053,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/woolworths.png",
+        "darkTile": false,
+        "source": "https://www.woolworths.com.au/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "bigw",
@@ -928,7 +1091,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/bigw.svg",
+        "darkTile": false,
+        "source": "https://www.bigw.com.au/ (inline data:image/svg+xml in the page)",
+        "thirdParty": false
+      }
     },
     {
       "id": "jbhifi",
@@ -960,7 +1129,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/jbhifi.png",
+        "darkTile": false,
+        "source": "https://www.jbhifi.com.au/cdn/shop/files/favicon_7cbca4eb-4222-41b7-a8f8-9dc52b7c4a7c_192x192.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "harvey-norman",
@@ -992,7 +1167,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/harvey-norman.png",
+        "darkTile": false,
+        "source": "https://www.harveynormanholdings.com.au/cdn/shop/t/12/assets/apple-touch-icon-hnholdings.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "bunnings",
@@ -1024,7 +1205,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/bunnings.png",
+        "darkTile": false,
+        "source": "https://www.bunnings.com.au/static/images/favicons/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "officeworks",
@@ -1056,7 +1243,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/officeworks.png",
+        "darkTile": false,
+        "source": "https://www.officeworks.com.au/images/common/logos/ow-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "myer",
@@ -1088,7 +1281,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/myer.svg",
+        "darkTile": false,
+        "source": "https://upload.wikimedia.org/wikipedia/commons/2/28/Myer_Logo.svg",
+        "thirdParty": true
+      }
     },
     {
       "id": "david-jones",
@@ -1121,7 +1320,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/david-jones.png",
+        "darkTile": false,
+        "source": "https://www.davidjones.com/manifest/apple-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "the-iconic",
@@ -1153,7 +1358,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/the-iconic.png",
+        "darkTile": false,
+        "source": "https://www.theiconic.com.au/images/raptor/core/the-iconic/favicon-180x180.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "catch",
@@ -1185,7 +1396,8 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": null
     },
     {
       "id": "kogan",
@@ -1218,7 +1430,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/kogan.png",
+        "darkTile": false,
+        "source": "https://www.google.com/s2/favicons?domain=kogan.com&sz=256",
+        "thirdParty": true
+      }
     },
     {
       "id": "chemist-warehouse",
@@ -1251,7 +1469,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/chemist-warehouse.svg",
+        "darkTile": false,
+        "source": "https://www.chemistwarehouse.com.au/favicon.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "priceline",
@@ -1283,7 +1507,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/priceline.png",
+        "darkTile": false,
+        "source": "https://www.priceline.com.au/public/images/android-chrome-192x192.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "flybuys",
@@ -1315,7 +1545,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/flybuys.svg",
+        "darkTile": false,
+        "source": "https://experience.flybuys.com.au/favicon.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "qantas",
@@ -1349,7 +1585,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/qantas.svg",
+        "darkTile": false,
+        "source": "https://www.qantas.com/qf-assets/qcom/favicon.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "jetstar",
@@ -1381,7 +1623,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/jetstar.svg",
+        "darkTile": false,
+        "source": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Jetstar_logo.svg",
+        "thirdParty": true
+      }
     },
     {
       "id": "virgin-australia",
@@ -1414,7 +1662,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/virgin-australia.svg",
+        "darkTile": false,
+        "source": "https://www.virginaustralia.com/content/dam/vaa/icons/favicon.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "webjet",
@@ -1446,7 +1700,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/webjet.png",
+        "darkTile": false,
+        "source": "https://www.webjet.com.au/wj-assets/images/Webjet-au-icon-114x114.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "flight-centre",
@@ -1479,7 +1739,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/flight-centre.png",
+        "darkTile": false,
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/90/ff/96/90ff9647-b255-b972-b4a6-e1abd00fe449/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.png",
+        "thirdParty": true
+      }
     },
     {
       "id": "doordash",
@@ -1511,7 +1777,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/doordash.svg",
+        "darkTile": false,
+        "source": "https://upload.wikimedia.org/wikipedia/commons/6/6a/DoorDash_Logo.svg",
+        "thirdParty": true
+      }
     },
     {
       "id": "menulog",
@@ -1543,7 +1815,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/menulog.svg",
+        "darkTile": false,
+        "source": "https://upload.wikimedia.org/wikipedia/commons/d/d6/ML_Logo_Stacked_RGB.svg",
+        "thirdParty": true
+      }
     },
     {
       "id": "hellofresh",
@@ -1575,7 +1853,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/hellofresh.png",
+        "darkTile": false,
+        "source": "https://media.hellofresh.com/w_256,q_100,c_limit,fl_lossy/hellofresh_website/logo/Hello_Fresh_Lockup.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "ticketek",
@@ -1608,7 +1892,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/ticketek.png",
+        "darkTile": false,
+        "source": "https://www.google.com/s2/favicons?domain=ticketek.com.au&sz=256",
+        "thirdParty": true
+      }
     },
     {
       "id": "optus",
@@ -1640,7 +1930,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/optus.png",
+        "darkTile": false,
+        "source": "https://www.optus.com.au/favicon.ico",
+        "thirdParty": false
+      }
     },
     {
       "id": "canva",
@@ -1672,7 +1968,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/canva.png",
+        "darkTile": false,
+        "source": "https://static.canva.com/domain-assets/canva/static/images/apple-touch-180x180-1.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "afterpay",
@@ -1705,7 +2007,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/afterpay.png",
+        "darkTile": false,
+        "source": "https://www.afterpay.com/favicons/afterpay/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "zip",
@@ -1739,7 +2047,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/zip.svg",
+        "darkTile": false,
+        "source": "https://static.zip.co/icons/favicon.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "westpac",
@@ -1771,7 +2085,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/westpac.svg",
+        "darkTile": false,
+        "source": "https://www.westpac.com.au/blocks/header/header-render.js",
+        "thirdParty": false
+      }
     },
     {
       "id": "st-george",
@@ -1803,7 +2123,8 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": null
     },
     {
       "id": "bendigo-bank",
@@ -1835,7 +2156,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/bendigo-bank.png",
+        "darkTile": false,
+        "source": "https://www.bendigobank.com.au/siteassets/siteassets/header/touch-icon-iphone-retina.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "macquarie",
@@ -1868,7 +2195,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/macquarie.png",
+        "darkTile": false,
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fe/27/13/fe271356-60e5-4c51-7e4f-8226c03ac1e8/macquarie-app-icon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.png",
+        "thirdParty": true
+      }
     },
     {
       "id": "up-bank",
@@ -1900,7 +2233,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/up-bank.png",
+        "darkTile": false,
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dd/8e/0f/dd8e0f49-bb10-b43e-9201-5dc900276e71/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.png",
+        "thirdParty": true
+      }
     },
     {
       "id": "medibank",
@@ -1933,7 +2272,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/medibank.png",
+        "darkTile": false,
+        "source": "https://www.medibank.com.au/apps/retail-commons/clientlibs/gen-clientlib-all/resources/favicon/favicon.ico",
+        "thirdParty": false
+      }
     },
     {
       "id": "bupa",
@@ -1965,7 +2310,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/bupa.png",
+        "darkTile": false,
+        "source": "https://www.bupa.com.au/-/media/dotcom/images/bupa-logos/bupa-apple-touch-icon-precomposed-180x180.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "hcf",
@@ -1997,7 +2348,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/hcf.png",
+        "darkTile": false,
+        "source": "https://www.hcf.com.au/content/dam/hcf/images/placeholder/logo_hcf1.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "aami",
@@ -2029,7 +2386,8 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": null
     },
     {
       "id": "suncorp",
@@ -2061,7 +2419,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/suncorp.png",
+        "darkTile": false,
+        "source": "https://www.suncorp.com.au/content/dam/suncorp/corporate/images/icons/ios/icon-152x152.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "nrma",
@@ -2094,7 +2458,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/nrma.png",
+        "darkTile": false,
+        "source": "https://www.mynrma.com.au/xiPhone.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "racv",
@@ -2126,7 +2496,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/racv.png",
+        "darkTile": false,
+        "source": "https://www.racv.com.au/etc.clientlibs/racvaem/clientlibs/clientlib-base/resources/images/favicons/base-apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "budget-direct",
@@ -2158,7 +2534,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/budget-direct.png",
+        "darkTile": false,
+        "source": "https://www.budgetdirect.com.au/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "youi",
@@ -2190,7 +2572,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/youi.png",
+        "darkTile": false,
+        "source": "https://www.youi.com.au/globalassets/youi-logo-square.png?v=4ab5b1&width=265&height=265",
+        "thirdParty": false
+      }
     },
     {
       "id": "agl",
@@ -2222,7 +2610,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/agl.png",
+        "darkTile": false,
+        "source": "https://www.agl.com.au/etc.clientlibs/aglweb/clientlibs/clientlib-main/resources/apple-touch-icon-180x180.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "origin",
@@ -2254,7 +2648,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/origin.png",
+        "darkTile": false,
+        "source": "https://www.originenergy.com.au/staticod/site/www.originenergy.com.au/wp-content/themes/origin-wordpress-theme/images/favicon/android-chrome-192x192.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "energyaustralia",
@@ -2286,7 +2686,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/energyaustralia.svg",
+        "darkTile": false,
+        "source": "https://www.energyaustralia.com.au/themes/custom/ea/assets/images/EA_logo.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "red-energy",
@@ -2318,7 +2724,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/red-energy.png",
+        "darkTile": false,
+        "source": "https://www.redenergy.com.au/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "aussie-broadband",
@@ -2350,7 +2762,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/aussie-broadband.png",
+        "darkTile": false,
+        "source": "https://www.aussiebroadband.com.au/img/site-icons/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "amaysim",
@@ -2382,7 +2800,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/amaysim.png",
+        "darkTile": false,
+        "source": "https://www.amaysim.com.au/etc.clientlibs/amaysim/clientlibs/clientlib-site/resources/meta/apple-touch-icon-180x180-precomposed.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "boost-mobile",
@@ -2414,7 +2838,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/boost-mobile.png",
+        "darkTile": false,
+        "source": "https://boost.com.au/etc/designs/boost/images/favicon-boost.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "foxtel",
@@ -2448,7 +2878,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/foxtel.svg",
+        "darkTile": false,
+        "source": "https://www.foxtel.com.au/content/dam/foxtel/icons/foxtel-logo-2020.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "stan",
@@ -2480,7 +2916,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/stan.png",
+        "darkTile": false,
+        "source": "https://www.stan.com.au/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "seek",
@@ -2512,7 +2954,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/seek.png",
+        "darkTile": false,
+        "source": "https://www.google.com/s2/favicons?domain=seek.com.au&sz=256",
+        "thirdParty": true
+      }
     },
     {
       "id": "domain",
@@ -2544,7 +2992,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/domain.png",
+        "darkTile": false,
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d7/3a/7a/d73a7a03-3b22-84ae-ad8f-1470f270575f/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.png",
+        "thirdParty": true
+      }
     },
     {
       "id": "rea",
@@ -2576,7 +3030,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/rea.png",
+        "darkTile": false,
+        "source": "https://www.realestate.com.au/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "ray-white",
@@ -2608,7 +3068,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/ray-white.png",
+        "darkTile": false,
+        "source": "https://www.raywhite.com/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "gumtree",
@@ -2640,7 +3106,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/gumtree.png",
+        "darkTile": false,
+        "source": "https://help.gumtree.com.au/resource/1736421773000/gumtreeAUFavicon",
+        "thirdParty": false
+      }
     },
     {
       "id": "carsales",
@@ -2672,7 +3144,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/carsales.svg",
+        "darkTile": false,
+        "source": "https://resource.csnstatic.com/retail/globals/logo/v3/carsales.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "airtasker",
@@ -2704,7 +3182,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/airtasker.png",
+        "darkTile": false,
+        "source": "https://www.google.com/s2/favicons?domain=airtasker.com&sz=256",
+        "thirdParty": true
+      }
     },
     {
       "id": "hipages",
@@ -2736,7 +3220,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/hipages.png",
+        "darkTile": false,
+        "source": "https://hipages.com.au/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "event-cinemas",
@@ -2768,7 +3258,8 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": null
     },
     {
       "id": "dymocks",
@@ -2800,7 +3291,8 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": null
     },
     {
       "id": "booktopia",
@@ -2832,7 +3324,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/booktopia.png",
+        "darkTile": false,
+        "source": "https://www.booktopia.com.au/images/assets/logos/bkt-logo-new.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "rebel",
@@ -2864,7 +3362,8 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": null
     },
     {
       "id": "supercheap-auto",
@@ -2896,7 +3395,8 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": null
     },
     {
       "id": "bcf",
@@ -2928,7 +3428,8 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": null
     },
     {
       "id": "cotton-on",
@@ -2960,7 +3461,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/cotton-on.png",
+        "darkTile": false,
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8e/e0/45/8ee04534-e0b9-bb10-a18d-70e04c0ff9a9/AppIcon-0-0-1x_U007epad-0-1-0-85-220.jpeg/512x512bb.png",
+        "thirdParty": true
+      }
     },
     {
       "id": "country-road",
@@ -2992,7 +3499,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/country-road.svg",
+        "darkTile": false,
+        "source": "https://www.countryroad.com.au/cdn/shop/files/country-road-favicon-wh.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "adore-beauty",
@@ -3024,7 +3537,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/adore-beauty.png",
+        "darkTile": false,
+        "source": "https://apps.apple.com/au/app/adore-beauty-shop-beauty-now/id1516572250",
+        "thirdParty": true
+      }
     },
     {
       "id": "mecca",
@@ -3057,7 +3576,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/mecca.png",
+        "darkTile": false,
+        "source": "https://www.mecca.com/favicon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "petbarn",
@@ -3089,7 +3614,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/petbarn.svg",
+        "darkTile": false,
+        "source": "https://petbarn.directus.app/assets//3f2895eb-1c2a-458b-96ba-008cc44892c5.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "amart",
@@ -3121,7 +3652,8 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": null
     },
     {
       "id": "temple-webster",
@@ -3153,7 +3685,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/temple-webster.png",
+        "darkTile": false,
+        "source": "https://www.google.com/s2/favicons?domain=templeandwebster.com.au&sz=256",
+        "thirdParty": true
+      }
     },
     {
       "id": "linkt",
@@ -3185,7 +3723,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/linkt.svg",
+        "darkTile": false,
+        "source": "https://www.linkt.com.au/content/dam/linkt/common/logo/logo-header-linkt.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "dominos",
@@ -3217,7 +3761,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/dominos.svg",
+        "darkTile": false,
+        "source": "https://www.dominos.com.au/Content/Images/svg/app-icon.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "sportsbet",
@@ -3249,7 +3799,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/sportsbet.png",
+        "darkTile": false,
+        "source": "https://www.sportsbet.com.au/images/apple-touch-icon-9fe95df33384a1501a50996bd2f61281.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "specsavers",
@@ -3281,7 +3837,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/specsavers.svg",
+        "darkTile": false,
+        "source": "https://www.specsavers.com.au/sites/aui/release-26.11/bundles/pageparts/images/page-parts/1/XS_Specsavers_Logo_opt.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "hotdoc",
@@ -3313,7 +3875,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "AU"
+      "region": "AU",
+      "logo": {
+        "file": "logos/hotdoc.png",
+        "darkTile": false,
+        "source": "https://cdn.hotdoc.com.au/bookings/dist/assets/favicons/apple-touch-icon-152x152.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "amazon",
@@ -3346,7 +3914,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/amazon.png",
+        "darkTile": false,
+        "source": "https://www.aboutamazon.com.au/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "ebay",
@@ -3379,7 +3953,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/ebay.png",
+        "darkTile": false,
+        "source": "https://ir.ebaystatic.com/cr/v/c1/chauffeur/pwa-app-icons/v1/icon-512x512.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "paypal",
@@ -3412,7 +3992,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/paypal.png",
+        "darkTile": false,
+        "source": "https://www.paypalobjects.com/marketing/web/icons/monogram/pp258.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "apple",
@@ -3444,7 +4030,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/apple.png",
+        "darkTile": false,
+        "source": "https://www.apple.com/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "microsoft",
@@ -3477,7 +4069,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/microsoft.svg",
+        "darkTile": false,
+        "source": "https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg",
+        "thirdParty": true
+      }
     },
     {
       "id": "netflix",
@@ -3509,7 +4107,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/netflix.png",
+        "darkTile": false,
+        "source": "https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2016.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "spotify",
@@ -3541,7 +4145,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/spotify.png",
+        "darkTile": false,
+        "source": "https://wwwmarketing.scdn.co/img/apple-touch-icon-180x180.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "disney-plus",
@@ -3573,7 +4183,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/disney-plus.png",
+        "darkTile": false,
+        "source": "https://static-assets.bamgrid.com/product/disneyplus/favicons/disPlus-favicon-180x180.7d56f648dc95f591721935193bc827cb.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "meta",
@@ -3608,7 +4224,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/meta.png",
+        "darkTile": false,
+        "source": "https://www.meta.com/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "linkedin",
@@ -3640,7 +4262,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/linkedin.png",
+        "darkTile": false,
+        "source": "https://static.licdn.com/aero-v1/sc/h/al2o9zrvru7aqj8e1x2rzsrca",
+        "thirdParty": false
+      }
     },
     {
       "id": "x",
@@ -3673,7 +4301,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/x.png",
+        "darkTile": false,
+        "source": "https://abs.twimg.com/responsive-web/client-web/icon-ios.77d25eba.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "tiktok",
@@ -3705,7 +4339,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/tiktok.svg",
+        "darkTile": false,
+        "source": "https://sf16-website-login.neutral.ttwstatic.com/obj/tiktok_web_login_static/legal/static/build/_assets/TiktokLogoLight-58f22b524a1e9a80-1ae5bad9f8c80264e68722f37999aa56e2ffd2f2.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "snapchat",
@@ -3737,7 +4377,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/snapchat.png",
+        "darkTile": false,
+        "source": "https://www.snapchat.com/apple-touch-icon-yellow-192.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "pinterest",
@@ -3769,7 +4415,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/pinterest.png",
+        "darkTile": false,
+        "source": "https://s.pinimg.com/webapp/logo_transparent_144x144-3da7a67b.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "reddit",
@@ -3802,7 +4454,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/reddit.png",
+        "darkTile": false,
+        "source": "https://www.redditstatic.com/shreddit/assets/favicon/192x192.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "discord",
@@ -3834,7 +4492,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/discord.svg",
+        "darkTile": false,
+        "source": "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/67ed8194f41d7d8eade32c90_Logo.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "airbnb",
@@ -3867,7 +4531,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/airbnb.png",
+        "darkTile": false,
+        "source": "https://a0.muscache.com/airbnb/static/icons/apple-touch-icon-180x180-bcbe0e3960cd084eb8eaf1353cf3c730.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "booking",
@@ -3899,7 +4569,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/booking.png",
+        "darkTile": false,
+        "source": "https://cf.bstatic.com/static/img/favicon/4a3b40c4059be39cbf1ebaa5f97dbb7d150926b9.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "expedia",
@@ -3934,7 +4610,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/expedia.png",
+        "darkTile": false,
+        "source": "https://apps.apple.com (Expedia, Inc. app icon, artwork 512x512)",
+        "thirdParty": true
+      }
     },
     {
       "id": "agoda",
@@ -3966,7 +4648,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/agoda.svg",
+        "darkTile": false,
+        "source": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Agoda_Logo_2022.svg",
+        "thirdParty": true
+      }
     },
     {
       "id": "tripadvisor",
@@ -3999,7 +4687,8 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": null
     },
     {
       "id": "emirates",
@@ -4031,7 +4720,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/emirates.png",
+        "darkTile": false,
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/47/f0/77/47f0773b-f52a-1a5f-edce-9efe995a1665/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-0-85-220.png/512x512bb.jpg",
+        "thirdParty": true
+      }
     },
     {
       "id": "shein",
@@ -4063,7 +4758,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/shein.png",
+        "darkTile": false,
+        "source": "https://sc.ltwebstatic.com/she_dist/images/touch-icon-ipad-144-47ceee2d97.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "temu",
@@ -4095,7 +4796,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/temu.png",
+        "darkTile": false,
+        "source": "https://www.google.com/s2/favicons?domain=temu.com&sz=256",
+        "thirdParty": true
+      }
     },
     {
       "id": "aliexpress",
@@ -4127,7 +4834,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/aliexpress.png",
+        "darkTile": false,
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b1/3a/75/b13a7585-aff6-006a-ce55-4a8ef83b3181/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.png",
+        "thirdParty": true
+      }
     },
     {
       "id": "asos",
@@ -4159,7 +4872,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/asos.png",
+        "darkTile": false,
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e9/36/28/e9362895-9695-0685-40ab-4c16b5deda3f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.png",
+        "thirdParty": true
+      }
     },
     {
       "id": "zara",
@@ -4191,7 +4910,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/zara.png",
+        "darkTile": false,
+        "source": "https://www.google.com/s2/favicons?domain=zara.com&sz=256",
+        "thirdParty": true
+      }
     },
     {
       "id": "hm",
@@ -4223,7 +4948,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/hm.svg",
+        "darkTile": false,
+        "source": "https://upload.wikimedia.org/wikipedia/commons/5/53/H%26M-Logo.svg",
+        "thirdParty": true
+      }
     },
     {
       "id": "uniqlo",
@@ -4255,7 +4986,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/uniqlo.png",
+        "darkTile": false,
+        "source": "https://www.google.com/s2/favicons?domain=uniqlo.com&sz=256",
+        "thirdParty": true
+      }
     },
     {
       "id": "nike",
@@ -4287,7 +5024,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/nike.png",
+        "darkTile": false,
+        "source": "https://www.nike.com/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "adidas",
@@ -4320,7 +5063,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/adidas.svg",
+        "darkTile": false,
+        "source": "https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg",
+        "thirdParty": true
+      }
     },
     {
       "id": "etsy",
@@ -4352,7 +5101,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/etsy.png",
+        "darkTile": false,
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ff/13/81/ff138191-fe1a-e83a-3f7d-ac72d5fc96fe/BOEAppIcon-0-0-1x_U007epad-0-1-0-0-0-0-GLES2_U002c0-85-220.png/512x512bb.jpg",
+        "thirdParty": true
+      }
     },
     {
       "id": "ikea",
@@ -4385,7 +5140,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/ikea.svg",
+        "darkTile": false,
+        "source": "https://www.ikea.com/global/assets/logos/brand/ikea.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "samsung",
@@ -4417,7 +5178,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/samsung.png",
+        "darkTile": false,
+        "source": "https://www.samsung.com/etc.clientlibs/samsung/clientlibs/consumer/global/clientlib-common/resources/pwa/icon/pwa_icon_192x192.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "dropbox",
@@ -4449,7 +5216,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/dropbox.svg",
+        "darkTile": false,
+        "source": "https://fjord.dropboxstatic.com/warp/conversion/dropbox/warp/icons/Dropbox-logo-nav.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "zoom",
@@ -4481,7 +5254,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/zoom.png",
+        "darkTile": false,
+        "source": "https://www.zoom.com/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "duolingo",
@@ -4513,7 +5292,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/duolingo.png",
+        "darkTile": false,
+        "source": "https://d35aaqx5ub95lt.cloudfront.net/images/duolingo-touch-icon2.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "audible",
@@ -4546,7 +5331,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/audible.png",
+        "darkTile": false,
+        "source": "https://m.media-amazon.com/images/G/01/seo/creative/Audible_Google_Favicon_192px.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "strava",
@@ -4578,7 +5369,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/strava.png",
+        "darkTile": false,
+        "source": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-180x180.png?v=dLlWydWlG8",
+        "thirdParty": false
+      }
     },
     {
       "id": "tinder",
@@ -4611,7 +5408,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/tinder.svg",
+        "darkTile": false,
+        "source": "https://tinder.com/static/build/93c4c638595d3834c44a84ef30cc4a34.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "bumble",
@@ -4643,7 +5446,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/bumble.png",
+        "darkTile": false,
+        "source": "https://bumble.com/bumble-brand-assets/favicon/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "hinge",
@@ -4675,7 +5484,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/hinge.png",
+        "darkTile": false,
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1e/b4/60/1eb46040-2a15-2406-9ef0-f0b035a02db0/AppIcon-0-0-1x_U007emarketing-0-6-0-0-85-220.png/512x512bb.jpg",
+        "thirdParty": true
+      }
     },
     {
       "id": "twitch",
@@ -4707,7 +5522,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/twitch.png",
+        "darkTile": false,
+        "source": "https://www.twitch.tv/apple-touch-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "steam",
@@ -4739,7 +5560,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/steam.png",
+        "darkTile": true,
+        "source": "https://store.fastly.steamstatic.com/public/shared/images/responsive/header_logo.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "playstation",
@@ -4771,7 +5598,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/playstation.svg",
+        "darkTile": false,
+        "source": "https://www.playstation.com/favicon.svg",
+        "thirdParty": false
+      }
     },
     {
       "id": "epic-games",
@@ -4803,7 +5636,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/epic-games.svg",
+        "darkTile": false,
+        "source": "https://upload.wikimedia.org/wikipedia/commons/3/31/Epic_Games_logo.svg",
+        "thirdParty": true
+      }
     },
     {
       "id": "nintendo",
@@ -4835,7 +5674,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/nintendo.png",
+        "darkTile": false,
+        "source": "https://www.nintendo.com/au/apple-icon.png",
+        "thirdParty": false
+      }
     },
     {
       "id": "didi",
@@ -4867,7 +5712,13 @@
         "checkedOn": null,
         "tested": false
       },
-      "region": "global"
+      "region": "global",
+      "logo": {
+        "file": "logos/didi.svg",
+        "darkTile": false,
+        "source": "https://web.didiglobal.com/images/logos/didi-logo.svg",
+        "thirdParty": false
+      }
     }
   ]
 }
