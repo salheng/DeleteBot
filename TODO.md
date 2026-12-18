@@ -105,6 +105,10 @@ Last run: 108 unit tests, 229 browser checks, all passing (`node --test tests/*.
 - [ ] Super Retail Group (rebel, Supercheap Auto, BCF): the privacy email on superretailgroup.com.au/privacy is hidden by Cloudflare; read it in a browser
 - [ ] Lawyer check of the new lines (keeps by law, verification, form wording)
 
+## 11. Smaller fixes found while testing on prod (18 Dec)
+- [ ] DeleteBot folder failed on the live site for a Google Workspace account (generic error). The dialog now shows Gmail's reason and which step failed; fix once we see it
+- [ ] Flaky unit test: "with Gmail-style ids, dates come from the ids once proven" fails about 1 run in 5
+
 ## Waiting on you
 - [ ] Microsoft app registration (Entra) and its client ID for MICROSOFT_CLIENT_ID
 - [ ] Test Outlook accounts: one Outlook.com or Hotmail, one Microsoft 365 work or school

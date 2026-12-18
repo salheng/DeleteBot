@@ -1569,8 +1569,9 @@
     if (S.folder && S.folder.ok) {
       return fileRefs(S.folder.labelId).then(function (n) { if (n === -1) S.folder.refsFiled = -1; note(false); then(); });
     }
-    S.gmail.ensureLabel(FOLDER).then(function (label) {
-      return S.gmail.ensureFilter(plus, label.id).then(function (filter) {
+    var step = function (name) { return function (e) { if (e && !e.step) e.step = name; throw e; }; };
+    S.gmail.ensureLabel(FOLDER).catch(step('label')).then(function (label) {
+      return S.gmail.ensureFilter(plus, label.id).catch(step('filter')).then(function (filter) {
         S.folder = { ok: true, labelId: label.id, labelCreated: label.created, filterCreated: filter.created, plus: plus };
         return fileRefs(label.id).then(function (n) {
           S.folder.refsFiled = n;
@@ -1580,7 +1581,8 @@
       });
     }).catch(function (err) {
       S.folder = { ok: false, error: err && err.message };
-      $('folderAskText').textContent = (err && err.status === 403 ? 'Google didn\u2019t give DeleteBot permission to make the folder. ' : 'Something went wrong making the folder. ') +
+      var said = err && err.step ? ' (Gmail said, making the ' + err.step + ': ' + DB.cleanHeader(err.message + (err.detail ? '. ' + err.detail : '')) + ')' : '';
+      $('folderAskText').textContent = (err && err.status === 403 ? 'Google didn\u2019t give DeleteBot permission to make the folder. ' : 'Something went wrong making the folder' + said + '. ') +
         'You can still send. Replies would go to your inbox instead.';
       folderThen = then;
       $('folderAsk').showModal();

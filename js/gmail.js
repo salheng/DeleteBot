@@ -132,7 +132,10 @@
       if (res.status === 401) throw GmailError('Gmail access has ended', 'auth', 401);
       if (res.status === 403 && /insufficient|scope|PERMISSION/i.test(reason)) throw GmailError('Permission not given', 'scope', 403);
       if (rateLimited) throw GmailError('Gmail is busy (' + this.lastReason + ')', 'rate', res.status);
-      throw GmailError('Gmail error ' + this.lastReason, 'http', res.status);
+      var ge = GmailError('Gmail error ' + this.lastReason, 'http', res.status);
+      // Gmail's own words, for showing on screen. Addresses and times are removed.
+      ge.detail = message.replace(/\S+@\S+/g, '[address]').replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, '[time]').slice(0, 160);
+      throw ge;
     }
   };
 
