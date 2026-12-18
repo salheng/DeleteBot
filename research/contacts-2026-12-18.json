@@ -1,0 +1,689 @@
+{
+ "about": "Privacy contacts researched 18 Dec 2026 for businesses the scan keeps finding outside the main list. status confirmed = address read on the organisation’s own page. heldBack = confirmed but not used yet, with the reason.",
+ "checkedOn": "2026-12-18",
+ "contacts": [
+  {
+   "name": "Hays",
+   "domains": [
+    "hays.com.au"
+   ],
+   "privacyEmail": "privacy@hays.com.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.hays.com.au/PrivacyPolicy",
+   "quote": "Email: privacy@hays.com.au",
+   "status": "confirmed",
+   "note": "Address is Cloudflare-email-protected on the page (shown as '[email protected]' in raw HTML, visible in a browser); decoded from the page's own protection token. Sits in the Privacy Officer contact table under the Australia column (NZ column gives privacy@hays.net.nz). Page says to contact the Privacy Officer for an application form for access requests."
+  },
+  {
+   "name": "Robert Walters",
+   "domains": [
+    "robertwalters.com.au"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.robertwalters.com.au/about-us/legal/our-policies/privacy-policy.html",
+   "quote": "",
+   "status": "unreadable",
+   "note": "Site returned HTTP 403 to automated fetch; not read. Tried robertwalters.com/privacy-policy.html (global policy), the AU trust-centre page and the AU privacy-policy path; all 403."
+  },
+  {
+   "name": "Michael Page",
+   "domains": [
+    "michaelpage.com.au"
+   ],
+   "privacyEmail": "privacyofficer@michaelpage.com.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.michaelpage.com.au/privacy-policy",
+   "quote": "You can contact our Privacy Officer if you would like further information, have comments about this Privacy Policy or any question or complaint on any privacy issue: Contact details: privacyofficer@michaelpage.com.au",
+   "status": "confirmed",
+   "note": "Australian entity (Michael Page International (Australia) Pty Limited). Policy routes access/update/deletion requests to the Privacy Officer."
+  },
+  {
+   "name": "Chandler Macleod",
+   "domains": [
+    "chandlermacleod.com",
+    "rgfstaffing.com.au"
+   ],
+   "privacyEmail": "privacy@rgfstaffing.com.au",
+   "kind": "privacy",
+   "requestFormUrl": "https://www.rgfstaffing.com.au/privacy-request/",
+   "sourceUrl": "https://www.rgfstaffing.com.au/privacy-policy",
+   "quote": "please lodge a privacy request using our Online form below through the Company Website or contact us using the details below. Lodge a privacy request Email privacy@rgfstaffing.com.au",
+   "status": "confirmed",
+   "note": "chandlermacleod.com/privacy 301-redirects to the parent RGF Staffing ANZ policy, which names Chandler Macleod Group Limited as covered. Address is on the parent's domain, not chandlermacleod.com. The policy prefers the online Privacy Request form. Address is Cloudflare-email-protected on the page (shown as '[email protected]' in raw HTML, visible in a browser); decoded from the page's own protection token."
+  },
+  {
+   "name": "Programmed",
+   "domains": [
+    "programmed.com.au"
+   ],
+   "privacyEmail": "privacy@programmed.com.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://programmed.com.au/wp-content/uploads/2022/10/Privacy-Policy.pdf",
+   "quote": "please contact Programmed's Privacy Officer: Privacy Officer Programmed Maintenance Services Ltd 47 Burswood Road Burswood WA 6100 or privacy@programmed.com.au",
+   "status": "confirmed",
+   "note": "Source is a PDF, Doc PRG-RAL-PO-0245 v1.4, issued 03/10/2022 with review date 03/10/2025 (past). Found via search; programmed.com.au/privacy-policy/ redirects to the homepage and I could not find a current link to it, so it may be superseded. The address appears under 'Complaints'; the deletion paragraph just says 'please let us know'.",
+   "heldBack": "Only source is a 2022 PDF past its review date; the policy page now redirects to the homepage."
+  },
+  {
+   "name": "Drake International",
+   "domains": [
+    "drakeintl.com"
+   ],
+   "privacyEmail": "privacy@au.drakeintl.com",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://au.drakeintl.com/media/5usixmsu/drake-privacy-policy.pdf",
+   "quote": "You can make enquiries, requests to access/delete or correct your information, [...] please contact us in writing: Privacy Officer Drake Australia Pty Ltd Suite 2, Level 13 500 Collins Street Melbourne, VIC 3000 Email: privacy@au.drakeintl.com",
+   "status": "confirmed",
+   "note": "PDF, version 2026/01, last updated 11 December 2026. Explicitly covers access/delete/correct requests. Quote elided in the middle with [...]."
+  },
+  {
+   "name": "Hudson",
+   "domains": [
+    "hudson.com"
+   ],
+   "privacyEmail": "privacy@hudson.com",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://au.hudson.com/privacy-policy/",
+   "quote": "To exercise the privacy rights described in Section 12, including requesting access to, correction or deletion of your personal information or withdrawing your consent, please contact privacy@hudson.com",
+   "status": "confirmed",
+   "note": "Address is on hudson.com (group), given on the Australian site; Group Privacy Officer is at 25 Martin Place, Sydney."
+  },
+  {
+   "name": "Randstad",
+   "domains": [
+    "randstad.com.au"
+   ],
+   "privacyEmail": "privacy@randstad.com.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.randstad.com.au/your-privacy-a-candidate/",
+   "quote": "please contact us at privacy@randstad.com.au (or dpo@randstad.com for Randstad Group DPO enquiries).",
+   "status": "confirmed",
+   "note": "Candidate privacy notice. Randstad AU publishes separate notices per audience (candidate, temporary worker, website visitor); only the candidate one was read. dpo@randstad.com is the global group DPO, not the AU contact."
+  },
+  {
+   "name": "Adecco",
+   "domains": [
+    "adecco.com.au"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.adecco.com/en-au/privacy-policy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "adecco.com.au redirects to adecco.com/en-au. The 'Associate & Candidate Privacy Policy' and 'Website Privacy Policy' pages return only navigation without JavaScript; policy body not readable. Search shows Adecco Group AU policy PDFs hosted on a third-party CDN (applyflow.com), which I did not use because it is not Adecco's own domain."
+  },
+  {
+   "name": "Robert Half",
+   "domains": [
+    "roberthalf.com.au",
+    "roberthalf.com"
+   ],
+   "privacyEmail": "privacy@roberthalf.com.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.roberthalf.com/au/en/privacy",
+   "quote": "You are entitled to request access to any Personal Information that we hold about you, and you can do this by contacting us via email: privacy@roberthalf.com.au",
+   "status": "confirmed",
+   "note": "Address is Cloudflare-email-protected on the page (shown as '[email protected]' in raw HTML, visible in a browser); decoded from the page's own protection token. Same address appears three times (access requests, complaints, contact block for Robert Half Australia, 175 Pitt Street Sydney). Notice effective 19 December 2025."
+  },
+  {
+   "name": "ManpowerGroup",
+   "domains": [
+    "manpowergroup.com.au"
+   ],
+   "privacyEmail": "privacy@au.manpowergroup.com",
+   "kind": "privacy",
+   "requestFormUrl": "https://privacy-portal-manpowergroup.my.onetrust.com/webform/1ef6af7e-5375-472f-9219-c7092454fa4f/ec432b1f-00dd-45ab-a673-760c2bc63fc0",
+   "sourceUrl": "https://manpowergroup.com.au/privacy-policy",
+   "quote": "Privacy Officer, ManpowerGroup Level 9, 201 Kent Street, Sydney 2000 or sending an email to us at privacy@au.manpowergroup.com",
+   "status": "confirmed",
+   "note": "Address is Cloudflare-email-protected on the page (shown as '[email protected]' in raw HTML, visible in a browser); decoded from the page's own protection token. Note the address domain is au.manpowergroup.com, not manpowergroup.com.au. The policy points to the OneTrust webform for exercising data rights; the email is given alongside the Privacy Officer's postal address for requesting information."
+  },
+  {
+   "name": "Sharp & Carter",
+   "domains": [
+    "sharpandcarter.com.au"
+   ],
+   "privacyEmail": "privacy@sharpandcarter.com.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.sharpandcarter.com.au/legal_documents/privacy_policy",
+   "quote": "or wish to make a privacy complaint, please contact: Privacy Officer Sharp & Carter Email: privacy@sharpandcarter.com.au",
+   "status": "confirmed",
+   "note": "Policy says deletion requests go through the Privacy Officer. Quote is the tail of a longer sentence in the 'How to Contact Us' section."
+  },
+  {
+   "name": "SEEK",
+   "domains": [
+    "seek.com.au",
+    "seek.com"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://au.seek.com/about/privacy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "Site returned HTTP 403 to automated fetch; not read. Tried au.seek.com/about/privacy and au.seek.com/privacy. Search snippets say contact details are in section 15 and requests in section 13 of the policy; not verified."
+  },
+  {
+   "name": "Indeed",
+   "domains": [
+    "indeed.com"
+   ],
+   "privacyEmail": "privacy-dept@indeed.com",
+   "kind": "privacy",
+   "requestFormUrl": "https://requests.hrtechprivacy.com/create",
+   "sourceUrl": "https://hrtechprivacy.com/brands/indeed",
+   "quote": "You may make a formal request to access (also referred to as the “right to know”) your Personal Data by filling out this Personal Data Request Form or by sending an email to privacy-dept @ indeed.com (remove spaces when sending email)",
+   "status": "confirmed",
+   "note": "Policy lives on hrtechprivacy.com, Indeed's own privacy site, linked from au.indeed.com/legal as the privacy policy. Page writes the address with spaces ('privacy-dept @ indeed.com (remove spaces)'); a Cloudflare-protected link elsewhere on the page decodes to the same address. Global address, not Australia-specific. Policy says to send from the email address associated with the account. The Personal Data Request Form is offered first."
+  },
+  {
+   "name": "GradConnection",
+   "domains": [
+    "gradconnection.com"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://au.gradconnection.com/privacy/",
+   "quote": "",
+   "status": "not-found",
+   "note": "au.gradconnection.com/privacy/ 308-redirects to au.seek.com/graduates; GradConnection appears to have been folded into SEEK, and no GradConnection privacy policy turned up in search. SEEK's own policy was unreadable (403). Treat as SEEK."
+  },
+  {
+   "name": "Employment Hero",
+   "domains": [
+    "employmenthero.com"
+   ],
+   "privacyEmail": "privacy@employmenthero.com",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://employmenthero.com/legals/privacy-policy/standard/",
+   "quote": "You can do this by following the instructions in the communication within the electronic message we send to you, or by contacting us via email at privacy@employmenthero.com .",
+   "status": "confirmed",
+   "note": "General privacy contact for the group (Employment Hero Pty Ltd), used throughout the policy; not labelled Australia-specific. Policy effective 27 November 2026. The twobirds.com DPO / EU representative addresses on the page are for UK/Singapore/EU only. Where an employer supplies the platform, the employer is the controller and Employment Hero is a processor.",
+   "heldBack": "Most of its mail is sent on behalf of other employers, who hold the details. Kept as a platform for now."
+  },
+  {
+   "name": "Upwork",
+   "domains": [
+    "upwork.com"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://privacy.upwork.com/policies?name=privacy-policy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "upwork.com/legal/privacy returned 403; the Privacy Center page it has moved to is JavaScript-only (only the title 'Privacy Center' was returned). Search snippets mention privacyrequests@upwork.com and an online form; not verified on the page, so not recorded."
+  },
+  {
+   "name": "Fiverr",
+   "domains": [
+    "fiverr.com"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.fiverr.com/legal-portal/legal-terms/privacy-policy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "Site returned HTTP 403 to automated fetch; not read. Help-centre 'Data and privacy' article also 403. Search snippets mention DPO@fiverr.com from an old investor document (EU/UK context); not verified, not recorded."
+  },
+  {
+   "name": "EY",
+   "domains": [
+    "ey.com"
+   ],
+   "privacyEmail": "oceania.rm.dlp@au.ey.com",
+   "kind": "privacy",
+   "requestFormUrl": "https://www.ey.com/en_au/functional/forms/form-snippets/contact/marketo-contact-us-form-no-request-type?recipient=us&id=1o4iJRIYKN7T6q2as5mFHZWBipSEvH6fBtpDrEAT%2F2M%3D",
+   "sourceUrl": "https://www.ey.com/en_au/legal-and-privacy/australian-privacy-statement-supplement",
+   "quote": "If you have a query or wish to exercise your rights, please email oceania.rm.dlp@au.ey.com. Your query will be directed to our Australian Privacy Officer.",
+   "status": "confirmed",
+   "note": "From the EY Australia Privacy Statement Supplement. Unusual mailbox name but it is the address the page gives. The form URL was reported by the page reader for the 'data protection team' / 'global privacy leader' links on the main en_au privacy statement and was not independently re-checked; prefer the email."
+  },
+  {
+   "name": "Accenture Australia",
+   "domains": [
+    "accenture.com"
+   ],
+   "privacyEmail": "dataprivacyofficer@accenture.com",
+   "kind": "privacy",
+   "requestFormUrl": "https://www.accenture.com/us-en/careers/life-at-accenture/form-candidate-data-rights",
+   "sourceUrl": "https://www.accenture.com/au-en/support/privacy-policy",
+   "quote": "[Contact us](mailto:dataprivacyofficer@accenture.com)",
+   "status": "confirmed",
+   "note": "Lower confidence: the address is never shown as visible text, only as the mailto target of 'Contact us' / 'Data Privacy Officer' links, and I could only see it through the page reader (the raw HTML is JavaScript-rendered). Global Data Privacy Officer (Accenture Limited, Dublin), no Australia-specific address. The form URL is for job applicants (access/rectification/erasure) and is a us-en page; also seen only via the page reader.",
+   "heldBack": "Address seen only as a link target, never as text, and it is the global office in Dublin. Needs a look in a browser."
+  },
+  {
+   "name": "Capgemini",
+   "domains": [
+    "capgemini.com"
+   ],
+   "privacyEmail": "privacy.au@capgemini.com",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.capgemini.com/au-en/privacy-notice/",
+   "quote": "submit your request for updates, corrections and/or deletions by sending an email to the following address: privacy.au@capgemini.com.",
+   "status": "confirmed",
+   "note": "Australia-specific address; also written 'Privacy.au@capgemini.com' on the page. The page embeds a 'Get in touch' form with a DPO selector but gives no separate form URL."
+  },
+  {
+   "name": "Toll Group",
+   "domains": [
+    "tollgroup.com"
+   ],
+   "privacyEmail": "privacy@tollgroup.com",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://cms.tollgroup.com/sites/default/files/2026-07/Privacy%20Policy.pdf",
+   "quote": "Data Protection Officer - Australia Toll Group Level 6, 380 St Kilda Road Melbourne VIC 3004 Australia privacy@tollgroup.com",
+   "status": "confirmed",
+   "note": "From Attachment A of the 'Toll Group Privacy Policy 2026' PDF (effective 1 July 2026), linked from https://www.tollgroup.com/privacy-policy, which itself has no email. Same address for the Global, Australia and EU DPO. Oddly, the public PDF carries an 'Internal / STRICTLY CONFIDENTIAL' footer."
+  },
+  {
+   "name": "Orica",
+   "domains": [
+    "orica.com"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.orica.com/en/privacy-policy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "Site returned HTTP 403 to automated fetch; not read. Tried /privacy and /en/privacy-policy. Search snippets say section 11 lists a Data Protection Officer email and a privacy notification form; address not visible, not recorded."
+  },
+  {
+   "name": "TechnologyOne",
+   "domains": [
+    "technologyonecorp.com"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://technologyonecorp.com/privacy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "Site returned HTTP 403 to automated fetch; not read. technology1.com/privacy-policy also 403. Search snippets from the company's own notifiable-data-breaches page mention privacy@technologyonecorp.com for reporting breaches; not verified on the page, not recorded."
+  },
+  {
+   "name": "JB Hi-Fi",
+   "domains": [
+    "jbhifi.com.au"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.jbhifi.com.au/pages/help-and-support/360052938974",
+   "quote": "",
+   "status": "unreadable",
+   "note": "jbhifi.com.au/pages/privacy-policy redirects via support.jbhifi.com.au to a help-and-support page that is JavaScript-only (returned only 'Your browser version is unsupported')."
+  },
+  {
+   "name": "Metro Trains Melbourne",
+   "domains": [
+    "metrotrains.com.au"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.metrotrains.com.au/privacy/",
+   "quote": "contact the Metro department that collected your information in the first instance or write to Metro's Privacy Officer",
+   "status": "not-found",
+   "note": "Privacy policy page was read and gives no email and no form: only phone 1800 800 007 and post (Privacy Officer, Metro Trains Melbourne Pty Ltd, GPO Box 1880, Melbourne VIC 3001). Quote is as returned by the page reader."
+  },
+  {
+   "name": "Deakin University",
+   "domains": [
+    "deakin.edu.au"
+   ],
+   "privacyEmail": "privacy@deakin.edu.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://engage.deakin.edu.au/privacy-collection-statement",
+   "quote": "You may contact the University's Privacy Officer at privacy@deakin.edu.au",
+   "status": "confirmed",
+   "note": "Main privacy page https://www.deakin.edu.au/footer/privacy returned HTTP 403; address was read on Deakin's own Advancement collection statement (engage.deakin.edu.au) instead. Worth a human glance at the main page."
+  },
+  {
+   "name": "RMIT University",
+   "domains": [
+    "rmit.edu.au"
+   ],
+   "privacyEmail": "privacy@rmit.edu.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.rmit.edu.au/utilities/privacy",
+   "quote": "The RMIT Privacy Office via email privacy@rmit.edu.au",
+   "status": "confirmed",
+   "note": "Same page lists europe@rmit.edu.au for RMIT Europe (Spain) only; do not use for Australia."
+  },
+  {
+   "name": "Australian Catholic University",
+   "domains": [
+    "acu.edu.au"
+   ],
+   "privacyEmail": "privacy@acu.edu.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://policy.acu.edu.au/document/view.php?id=190",
+   "quote": "E: privacy@acu.edu.au",
+   "status": "confirmed",
+   "note": "From the Contact Details block (clause 44) of ACU's Privacy Policy in its policy library. www.acu.edu.au pages returned HTTP 403."
+  },
+  {
+   "name": "Southern Cross University",
+   "domains": [
+    "scu.edu.au"
+   ],
+   "privacyEmail": "privacy@scu.edu.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.scu.edu.au/privacy",
+   "quote": "please contact the Privacy Officer by emailing privacy@scu.edu.au or calling 02 6620 3841.",
+   "status": "confirmed",
+   "note": "Quote is the tail of a longer sentence about access requests."
+  },
+  {
+   "name": "Edith Cowan University",
+   "domains": [
+    "ecu.edu.au"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.ecu.edu.au/supplemental/privacy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "Page returned HTTP 403. Search snippet suggests the page shows a link labelled 'Privacy@ECU' rather than a written-out address; not verified, nothing recorded."
+  },
+  {
+   "name": "Torrens University Australia",
+   "domains": [
+    "torrens.edu.au"
+   ],
+   "privacyEmail": "privacy@torrens.edu.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://torrens.blackboard.com/bbcswebdav/xid-42449915_1",
+   "quote": "For all other enquiries: please contact the Torrens University Privacy Officers at privacy@torrens.edu.au",
+   "status": "confirmed",
+   "note": "Source is the Privacy Policy PDF (v8.0, effective 08 December 2026) hosted on Torrens' Blackboard and linked from https://torrens.edu.au/privacy. Policy explicitly lists a right to request deletion (s5.12). Students are also asked to attach a 'Request for Access to Personal Information' form for record access. studentservices@torrens.edu.au is for simple student detail changes only."
+  },
+  {
+   "name": "Victoria University",
+   "domains": [
+    "vu.edu.au"
+   ],
+   "privacyEmail": "privacy.officer@vu.edu.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://vu.edu.au/privacy",
+   "quote": "You may also contact our Privacy Officer at privacy.officer@vu.edu.au for any privacy-related query or concern.",
+   "status": "confirmed",
+   "note": "Melbourne, Australia. Do not confuse with Victoria University of Wellington (NZ)."
+  },
+  {
+   "name": "Flinders University",
+   "domains": [
+    "flinders.edu.au"
+   ],
+   "privacyEmail": "privacy@flinders.edu.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.flinders.edu.au/alumni/contact-us/privacy-collection-notice",
+   "quote": "view our Privacy Policy or contact privacy@flinders.edu.au.",
+   "status": "confirmed",
+   "note": "Seen on the alumni privacy collection notice. The website privacy statement at https://www.flinders.edu.au/privacy only gives digitalpresence@flinders.edu.au (web team), which should not be used."
+  },
+  {
+   "name": "Australian Institute of Business",
+   "domains": [
+    "aib.edu.au"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.aib.edu.au/privacy-policy/",
+   "quote": "",
+   "status": "unreadable",
+   "note": "www.aib.edu.au returned HTTP 403. Search only surfaced copies of the Privacy Policy and Procedure PDF on staging/test subdomains, which were not used."
+  },
+  {
+   "name": "American Express Australia",
+   "domains": [
+    "americanexpress.com",
+    "aexp.com"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.americanexpress.com/au/about-us/disclosures/card-member-privacy-statement/",
+   "quote": "please contact us via chat or call us on 1300 132 639.",
+   "status": "not-found",
+   "note": "No privacy email is published. Online Privacy Statement and Card Member Privacy Statement both give only chat, phone (1300 132 639) and post: The Privacy Officer, American Express Australia Limited, GPO Box 1582, Sydney, NSW 2001. The only email on the pages is info@afca.org.au (external complaints body, not Amex). Last ~12k characters of the Card Member statement were not read."
+  },
+  {
+   "name": "Betashares",
+   "domains": [
+    "betashares.com.au"
+   ],
+   "privacyEmail": "support@betashares.com.au",
+   "kind": "general",
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.betashares.com.au/files/regulatory/privacy/privacy-collection-statement.pdf",
+   "quote": "wish to access or correct the personal information we hold about you, please contact Customer Support via: ... Email: support@betashares.com.au or super@betashares.com.au",
+   "status": "confirmed",
+   "note": "This is the Customer Support address, but the Privacy Collection Statement (last updated November 2026) names it as the contact for privacy questions and access/correction. super@betashares.com.au is the superannuation equivalent. The HTML privacy policy pages mask their emails (shown as '[email protected]'), so they could not be read; no dedicated Privacy Officer address was seen."
+  },
+  {
+   "name": "Harmoney",
+   "domains": [
+    "harmoney.com.au"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.harmoney.com.au/legal/privacy-policy",
+   "quote": "by contacting our Privacy Officer on 1300 042 766 or at [email protected]",
+   "status": "unreadable",
+   "note": "Policy (version AU-2026-1) does give a Privacy Officer email in clause 24(a), but every address on the page is email-protected and arrives masked as '[email protected]'. Needs a person to open the page in a browser. Phone 1300 042 766."
+  },
+  {
+   "name": "MoneyMe",
+   "domains": [
+    "moneyme.com.au"
+   ],
+   "privacyEmail": "privacy@moneyme.com.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.moneyme.com.au/privacy-policy",
+   "quote": "please lodge a complaint addressed to our Privacy Officer at privacy@moneyme.com.au.",
+   "status": "confirmed",
+   "note": "Same address is given for corrections and further information. info@afca.org.au on the page is the external complaints body."
+  },
+  {
+   "name": "PointsBet",
+   "domains": [
+    "pointsbet.com.au"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://pointsbet.com.au/privacy-policy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "Page is JavaScript-rendered; fetch returned only the logo. URL was a likely path, not confirmed by search. Third-party sites list support@pointsbet.com but that was not seen on PointsBet's own site and is not recorded."
+  },
+  {
+   "name": "Menulog",
+   "domains": [
+    "menulog.com.au"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.menulog.com.au/privacy-policy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "Page returned HTTP 403. IMPORTANT: Uber's Australian collection notice (dated 10 December 2025) says Menulog is no longer operating in Australia and that Uber Eats received some Menulog customer data, so any Menulog address may be unmonitored. Parent is Just Eat Takeaway."
+  },
+  {
+   "name": "Trip.com",
+   "domains": [
+    "trip.com"
+   ],
+   "privacyEmail": "en_dataprotection@trip.com",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://au.trip.com/contents/service-guideline/privacy-policy.html",
+   "quote": "please contact our Data Protection Officer at en_dataprotection@trip.com",
+   "status": "confirmed",
+   "note": "Global Data Protection Officer address shown on the Australian site; controller is Trip.com Travel Singapore Pte. Ltd. No Australia-specific address. Other group pages list different addresses (pr@trip.com, sg_dataprotection@trip.com) which were not used."
+  },
+  {
+   "name": "Choice Hotels",
+   "domains": [
+    "choicehotels.com"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.choicehotels.com/en-au/legal/privacy-policy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "Page returned HTTP 403. Search snippets mention privacyinquiry@choicehotels.com on a US (Washington state) notice and a postal Privacy Officer address in Scottsdale, Arizona; neither was verified on the en-au page, so nothing recorded."
+  },
+  {
+   "name": "Wotif",
+   "domains": [
+    "wotif.com"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.wotif.com/legal/privacy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "HTTP 429 (rate limited) on three attempts across /privacy and /legal/privacy. Wotif is part of Expedia Group; search snippet says the statement points to a 'Contact Us' section for personal data requests, likely a form."
+  },
+  {
+   "name": "Audi Australia",
+   "domains": [
+    "audi.com.au"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.audi.com.au/en/privacy-policy/",
+   "quote": "",
+   "status": "unreadable",
+   "note": "Page returned HTTP 403. Operating entity is Volkswagen Group Australia Pty Ltd. A search snippet from an AUDI AG (Italian-language) notice lists privacyofficer@audi.com.au, but it was not seen on the Australian policy page, so it is not recorded. Good candidate for a manual check."
+  },
+  {
+   "name": "Amtrak",
+   "domains": [
+    "amtrak.com"
+   ],
+   "privacyEmail": "Privacy@amtrak.com",
+   "kind": "privacy",
+   "requestFormUrl": "https://amtrak-privacy.my.onetrust.com/webform/9a34d212-2016-4fec-9d18-a76974b1e933/cdabae28-2091-43bc-9a4b-dc31f2b75702",
+   "sourceUrl": "https://www.amtrak.com/planning-booking/policies/privacy-policy.html",
+   "quote": "contact us via email at Privacy@amtrak.com",
+   "status": "confirmed",
+   "note": "US company, no Australian contact or Australian rights section. The Privacy Rights Request Webform is described for residents of certain US states and the EU/EEA; an Australian request may be declined. niedermeier@cyberprivacy.legal on the page is the EU representative only."
+  },
+  {
+   "name": "realestate.com.au (REA Group)",
+   "domains": [
+    "realestate.com.au"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.realestate.com.au/legal/privacy-policy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "HTTP 429 (rate limited) on three attempts. Same policy would cover Ignite, REA's rental application product."
+  },
+  {
+   "name": "Domain",
+   "domains": [
+    "domain.com.au"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.domain.com.au/group/privacy-policy/",
+   "quote": "",
+   "status": "unreadable",
+   "note": "Page returned HTTP 403. Search snippet confirms the policy has a 'How to contact us' section naming a Privacy Officer, but the address was not visible."
+  },
+  {
+   "name": "2Apply",
+   "domains": [
+    "2apply.com.au",
+    "inspectrealestate.com.au"
+   ],
+   "privacyEmail": "privacy@reapit.com.au",
+   "kind": "privacy",
+   "requestFormUrl": null,
+   "sourceUrl": "https://app.inspectrealestate.com.au/Legal/Legal.aspx?type=privacy&logo=true&title=true",
+   "quote": "you can contact us at privacy@reapit.com.au",
+   "status": "confirmed",
+   "note": "Address is on the parent's domain: the policy linked from the 2apply.com.au footer is issued by Reapit Agentbox Trading Pty Ltd / the Reapit Group in ANZ (InspectRealEstate's owner). Policy gives this address for access, updates and complaints; it does not describe a deletion request route. Context: the Privacy Commissioner made a determination against IRE Pty Ltd over 2Apply in April 2026."
+  },
+  {
+   "name": "Ignite / tApp rental applications",
+   "domains": [],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.tapp.com.au/",
+   "quote": "",
+   "status": "not-found",
+   "note": "tapp.com.au is not the rental platform: it redirects to a Biogen multiple sclerosis resource page. No tApp privacy policy was found by search. Ignite is REA Group's product (see realestate.com.au entry). Treat tApp as unresolved; its real domain needs confirming before any address is used."
+  },
+  {
+   "name": "Certsy (now SEEK Pass)",
+   "domains": [
+    "certsy.com",
+    "seekpass.co"
+   ],
+   "privacyEmail": null,
+   "kind": null,
+   "requestFormUrl": null,
+   "sourceUrl": "https://seekpass.co/au/privacy-policy",
+   "quote": "",
+   "status": "unreadable",
+   "note": "certsy.com/au/privacy-policy redirects to seekpass.co; Certsy Pty Ltd was renamed SEEK Pass Pty Ltd (owned by SEEK). The 'Personal Information Requests' and 'Contact Us' sections are collapsed and did not load, so no address was seen. The page links a general contact form, https://help.seekpass.co/hc/en-us/requests/new, which is not labelled as a privacy request form."
+  },
+  {
+   "name": "Ticket Fairy",
+   "domains": [
+    "ticketfairy.com"
+   ],
+   "privacyEmail": "support@ticketfairy.com",
+   "kind": "general",
+   "requestFormUrl": null,
+   "sourceUrl": "https://www.ticketfairy.com/privacy",
+   "quote": "To request deletion of your data, please contact us at support@ticketfairy.com.",
+   "status": "confirmed",
+   "note": "General support address, but the privacy page names it specifically for deletion requests. US company (The Ticket Fairy, Inc.); full policy is hosted on iubenda and was not read."
+  }
+ ]
+}

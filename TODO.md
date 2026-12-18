@@ -116,6 +116,20 @@ Last run: 108 unit tests, 229 browser checks, all passing (`node --test tests/*.
 - [ ] Lawyer or privacy group to read the wording before public launch (brief, section 6)
 - [ ] First real replies: note what companies ask for in playbook.usuallyAsksFor
 
+## 13. Address checks before sending (18 Dec)
+The first real run sent 180 emails; about 48 went to addresses nobody reads (no-reply, tracking codes, other companies' software, two personal Gmail boxes).
+- [x] `DBFind.contactFor`: every found business is ready, check (shown with the reason, never selected for the person) or blocked
+- [x] Blocks no-reply anywhere in the name, tracking and relay addresses, placeholder domains, and about 60 platform domains (recruiting, survey, mailing, booking software)
+- [x] Check, not selected: staff addresses not written to in 2 years, bulk-only senders, mail-sending hosts, government, personal mailboxes
+- [x] Same business under two web addresses is offered once
+- [x] At most 25 emails per run (`MAX_EMAILS_PER_RUN`)
+- [x] `data/contacts.json`: 26 privacy contacts read on the organisations' own pages (recruiters, universities, lenders). Built by `tools/build-contacts.js` from `research/contacts-2026-12-18.json`
+- [ ] 19 of the 52 researched pages block automated reading and need a look in a browser; 3 are held back (reasons in the research file)
+- [ ] Past bounces: search the mailbox for delivery failures before sending, and read new ones in Check my replies
+- [ ] Platform rows: name the real business ("Wesfarmers, via LiveHire") and look it up
+- [ ] Businesses that only take a web form: show the form link on the row
+- [ ] Open directory (datarequests.org, CC0, 3,090 companies) is Europe-focused: 4 of 179 organisations in the run. Useful as leads for hand-checks, not for sending
+
 ## Waiting on you
 - [ ] Microsoft app registration (Entra) and its client ID for MICROSOFT_CLIENT_ID
 - [ ] Test Outlook accounts: one Outlook.com or Hotmail, one Microsoft 365 work or school

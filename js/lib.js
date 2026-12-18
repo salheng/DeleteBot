@@ -309,7 +309,9 @@
     return RULES.map(function (r) { return { id: r.id, on: false, choice: r.choice, years: r.years || 0 }; });
   }
   function ruleExempt(row) {
-    return !!(row.manual || (row.company && row.company.sensitive) || row.group === 'safe' || row.group === 'notsure');
+    // A rule never selects a business whose address we wouldn't select ourselves.
+    var doubtful = row.contact && row.contact.status !== 'ready' && !row.addressEdited;
+    return !!(row.manual || doubtful || (row.company && row.company.sensitive) || row.group === 'safe' || row.group === 'notsure');
   }
   // The rule that decides this row, or null.
   function ruleFor(row, rules, now) {

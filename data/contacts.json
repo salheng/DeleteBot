@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "about": "Privacy contacts for businesses outside the main company list. Every address was read on the business's own page (sourceUrl) on checkedOn. Never guessed.",
+    "updated": "2026-12-18"
+  },
+  "contacts": [
+    {
+      "name": "2Apply",
+      "domains": [
+        "2apply.com.au",
+        "inspectrealestate.com.au"
+      ],
+      "privacyEmail": "privacy@reapit.com.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://app.inspectrealestate.com.au/Legal/Legal.aspx?type=privacy&logo=true&title=true",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Amtrak",
+      "domains": [
+        "amtrak.com"
+      ],
+      "privacyEmail": "Privacy@amtrak.com",
+      "requestFormUrl": "https://amtrak-privacy.my.onetrust.com/webform/9a34d212-2016-4fec-9d18-a76974b1e933/cdabae28-2091-43bc-9a4b-dc31f2b75702",
+      "sourceUrl": "https://www.amtrak.com/planning-booking/policies/privacy-policy.html",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Australian Catholic University",
+      "domains": [
+        "acu.edu.au"
+      ],
+      "privacyEmail": "privacy@acu.edu.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://policy.acu.edu.au/document/view.php?id=190",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Betashares",
+      "domains": [
+        "betashares.com.au"
+      ],
+      "privacyEmail": "support@betashares.com.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://www.betashares.com.au/files/regulatory/privacy/privacy-collection-statement.pdf",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Capgemini",
+      "domains": [
+        "capgemini.com"
+      ],
+      "privacyEmail": "privacy.au@capgemini.com",
+      "requestFormUrl": null,
+      "sourceUrl": "https://www.capgemini.com/au-en/privacy-notice/",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Chandler Macleod",
+      "domains": [
+        "chandlermacleod.com",
+        "rgfstaffing.com.au"
+      ],
+      "privacyEmail": "privacy@rgfstaffing.com.au",
+      "requestFormUrl": "https://www.rgfstaffing.com.au/privacy-request/",
+      "sourceUrl": "https://www.rgfstaffing.com.au/privacy-policy",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Deakin University",
+      "domains": [
+        "deakin.edu.au"
+      ],
+      "privacyEmail": "privacy@deakin.edu.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://engage.deakin.edu.au/privacy-collection-statement",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Drake International",
+      "domains": [
+        "drakeintl.com"
+      ],
+      "privacyEmail": "privacy@au.drakeintl.com",
+      "requestFormUrl": null,
+      "sourceUrl": "https://au.drakeintl.com/media/5usixmsu/drake-privacy-policy.pdf",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "EY",
+      "domains": [
+        "ey.com"
+      ],
+      "privacyEmail": "oceania.rm.dlp@au.ey.com",
+      "requestFormUrl": "https://www.ey.com/en_au/functional/forms/form-snippets/contact/marketo-contact-us-form-no-request-type?recipient=us&id=1o4iJRIYKN7T6q2as5mFHZWBipSEvH6fBtpDrEAT%2F2M%3D",
+      "sourceUrl": "https://www.ey.com/en_au/legal-and-privacy/australian-privacy-statement-supplement",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Flinders University",
+      "domains": [
+        "flinders.edu.au"
+      ],
+      "privacyEmail": "privacy@flinders.edu.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://www.flinders.edu.au/alumni/contact-us/privacy-collection-notice",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Hays",
+      "domains": [
+        "hays.com.au"
+      ],
+      "privacyEmail": "privacy@hays.com.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://www.hays.com.au/PrivacyPolicy",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Hudson",
+      "domains": [
+        "hudson.com"
+      ],
+      "privacyEmail": "privacy@hudson.com",
+      "requestFormUrl": null,
+      "sourceUrl": "https://au.hudson.com/privacy-policy/",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Indeed",
+      "domains": [
+        "indeed.com"
+      ],
+      "privacyEmail": "privacy-dept@indeed.com",
+      "requestFormUrl": "https://requests.hrtechprivacy.com/create",
+      "sourceUrl": "https://hrtechprivacy.com/brands/indeed",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "ManpowerGroup",
+      "domains": [
+        "manpowergroup.com.au"
+      ],
+      "privacyEmail": "privacy@au.manpowergroup.com",
+      "requestFormUrl": "https://privacy-portal-manpowergroup.my.onetrust.com/webform/1ef6af7e-5375-472f-9219-c7092454fa4f/ec432b1f-00dd-45ab-a673-760c2bc63fc0",
+      "sourceUrl": "https://manpowergroup.com.au/privacy-policy",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Michael Page",
+      "domains": [
+        "michaelpage.com.au"
+      ],
+      "privacyEmail": "privacyofficer@michaelpage.com.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://www.michaelpage.com.au/privacy-policy",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "MoneyMe",
+      "domains": [
+        "moneyme.com.au"
+      ],
+      "privacyEmail": "privacy@moneyme.com.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://www.moneyme.com.au/privacy-policy",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Randstad",
+      "domains": [
+        "randstad.com.au"
+      ],
+      "privacyEmail": "privacy@randstad.com.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://www.randstad.com.au/your-privacy-a-candidate/",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "RMIT University",
+      "domains": [
+        "rmit.edu.au"
+      ],
+      "privacyEmail": "privacy@rmit.edu.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://www.rmit.edu.au/utilities/privacy",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Robert Half",
+      "domains": [
+        "roberthalf.com.au",
+        "roberthalf.com"
+      ],
+      "privacyEmail": "privacy@roberthalf.com.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://www.roberthalf.com/au/en/privacy",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Sharp & Carter",
+      "domains": [
+        "sharpandcarter.com.au"
+      ],
+      "privacyEmail": "privacy@sharpandcarter.com.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://www.sharpandcarter.com.au/legal_documents/privacy_policy",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Southern Cross University",
+      "domains": [
+        "scu.edu.au"
+      ],
+      "privacyEmail": "privacy@scu.edu.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://www.scu.edu.au/privacy",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Ticket Fairy",
+      "domains": [
+        "ticketfairy.com"
+      ],
+      "privacyEmail": "support@ticketfairy.com",
+      "requestFormUrl": null,
+      "sourceUrl": "https://www.ticketfairy.com/privacy",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Toll Group",
+      "domains": [
+        "tollgroup.com"
+      ],
+      "privacyEmail": "privacy@tollgroup.com",
+      "requestFormUrl": null,
+      "sourceUrl": "https://cms.tollgroup.com/sites/default/files/2026-07/Privacy%20Policy.pdf",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Torrens University Australia",
+      "domains": [
+        "torrens.edu.au"
+      ],
+      "privacyEmail": "privacy@torrens.edu.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://torrens.blackboard.com/bbcswebdav/xid-42449915_1",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Trip.com",
+      "domains": [
+        "trip.com"
+      ],
+      "privacyEmail": "en_dataprotection@trip.com",
+      "requestFormUrl": null,
+      "sourceUrl": "https://au.trip.com/contents/service-guideline/privacy-policy.html",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    },
+    {
+      "name": "Victoria University",
+      "domains": [
+        "vu.edu.au"
+      ],
+      "privacyEmail": "privacy.officer@vu.edu.au",
+      "requestFormUrl": null,
+      "sourceUrl": "https://vu.edu.au/privacy",
+      "checkedOn": "2026-12-18",
+      "note": ""
+    }
+  ]
+}

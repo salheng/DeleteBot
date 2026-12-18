@@ -107,3 +107,22 @@ test('the first scan step covers 100 Australian and 50 global companies', () => 
   assert.equal(list.filter(c => c.region === 'global').length, 50);
   assert.equal(list.length, 150);
 });
+
+test('contacts.json: every contact has an address, its own source page, a checked date, and domains used once', () => {
+  const contacts = require('../data/contacts.json').contacts;
+  const main = {};
+  list.forEach(c => (c.domains || []).forEach(d => { main[DB.baseDomain(d)] = c.id; }));
+  const seen = {};
+  assert.ok(contacts.length >= 20);
+  for (const c of contacts) {
+    assert.ok(c.name && DB.isEmail(c.privacyEmail), c.name);
+    assert.match(c.sourceUrl, /^https:\/\//, c.name);
+    assert.match(c.checkedOn, /^\d{4}-\d\d-\d\d$/, c.name);
+    assert.ok(c.domains.length, c.name);
+    for (const d of c.domains) {
+      assert.equal(d, DB.baseDomain(d), d);
+      assert.ok(!seen[d], 'domain twice: ' + d); seen[d] = true;
+      assert.ok(!main[d], d + ' is already in the main company list as ' + main[d]);
+    }
+  }
+});

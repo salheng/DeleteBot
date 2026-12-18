@@ -18,6 +18,7 @@
   var LABELS_SCOPE = 'https://www.googleapis.com/auth/gmail.labels';
   var SETTINGS_SCOPE = 'https://www.googleapis.com/auth/gmail.settings.basic';
   var FOLDER = 'DeleteBot';
+  var MAX_RUN = CFG.MAX_EMAILS_PER_RUN || 25;
   var CHOICES = [['strip', 'Strip it back'], ['delete', 'Delete everything'], ['skip', 'Skip']];
   var STATE_TEXT = { keep: 'they keep it', gone: 'you ask them to delete it', maybe: 'they may have to keep it by law' };
   var GROUPS = [
@@ -242,6 +243,11 @@
       if (!r.ok) throw new Error('list');
       return r.json();
     }).then(function (j) { return j.companies; });
+  // Privacy contacts for businesses outside the main list, each taken from the business's own page. Fine to go without.
+  S.contactDir = {};
+  if (!DEMO) fetch('data/contacts.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { contacts: [] }; }).then(function (j) {
+    (j.contacts || []).forEach(function (c) { (c.domains || []).forEach(function (d) { S.contactDir[DB.baseDomain(d)] = c; }); });
+  }).catch(function () {});
   dataReady.then(function (list) { S.companies = list; }, function () {
     problem("We couldn't load the company list", 'Check your connection and reload the page.', '', 'Back');
   });
@@ -1004,17 +1010,32 @@
       var j = DBFind.judge(s, now);
       if (j.kind === 'person') { S.people++; return; }
       if (j.kind === 'newsletter') { S.others.push(DBFind.displayName(s)); return; }
-      var name = DBFind.displayName(s), addr = DBFind.pickAddress(s);
+      // Where to write, and whether it's worth writing there at all. Only 'ready' addresses are selected for the person.
+      var ct = DBFind.contactFor(s, now, S.contactDir);
+      var name = ct.known || DBFind.displayName(s);
+      var pick = ct.status === 'ready' ? j.choice : null;
       var company = { id: 'x:' + k, name: name, type: j.type ? j.type.label : 'Not sure what this is', domains: s.shared ? [] : [s.domain],
-        privacyEmail: addr, requestFormUrl: null, sensitive: j.group === 'C', synthetic: true, warning: '' };
-      rows.push({ id: company.id, company: company, forgotten: true, sender: s, judged: j, group: j.kind === 'notsure' ? 'notsure' : 'forgotten',
-        choice: j.choice, pick: j.choice, docs: j.docs, first: s.first, last: s.last || 0, count: S.counts[k] || s.reads, reason: j.reason,
+        privacyEmail: ct.email, requestFormUrl: null, sensitive: j.group === 'C', synthetic: true, warning: '' };
+      rows.push({ id: company.id, company: company, forgotten: true, sender: s, judged: j, contact: ct, group: j.kind === 'notsure' ? 'notsure' : 'forgotten',
+        choice: pick, pick: pick, docs: j.docs, first: s.first, last: s.last || 0, count: S.counts[k] || s.reads, reason: j.reason,
         info: { scanned: true }, evidence: DBFind.evidence(s),
         meta: [company.type, plural(S.counts[k] || s.reads, 'email', 'emails'), 'latest ' + when(s.last)].join(' \u00b7 ') });
+    });
+    // The same business under two web addresses gets one request, not two.
+    var dup = DBFind.duplicates(rows.filter(function (r) { return r.forgotten && !r.sender.shared; }).map(function (r) {
+      return { key: r.id, domain: r.sender.domain, contact: r.contact, last: r.last };
+    }));
+    rows.forEach(function (r) {
+      if (!dup[r.id]) return;
+      var keep = rows.filter(function (x) { return x.id === dup[r.id]; })[0];
+      r.contact = { status: 'check', email: r.contact.email, grade: r.contact.grade, duplicate: true,
+        reason: 'Looks like the same business as another one on your list (' + keep.company.name + '). One request is enough.' };
+      r.choice = r.pick = null;
     });
     // Keep what the person already changed.
     rows.forEach(function (r) {
       var p = prev[r.id];
+      if (p && !p.manual && !p.addressEdited && r.contact && r.contact.status !== 'ready') p = null; // no longer safe to select for them
       if (p) { r.choice = p.choice; r.manual = p.manual; r.rule = p.rule; if (p.addressEdited) { r.company.privacyEmail = p.company.privacyEmail; r.addressEdited = true; } }
     });
     rows.sort(function (a, b) {
@@ -1296,9 +1317,11 @@
     row.querySelector('.hold').replaceWith(holdNode(factsFor(r), r.choice));
     var reason = '', addr = '';
     if (r.forgotten) {
+      var ct = r.addressEdited ? null : r.contact;
       reason = r.choice === r.pick && !r.rule ? (r.reason || '') : '';
-      if (r.choice && r.choice !== 'skip') addr = c.privacyEmail ? 'Sends to ' + c.privacyEmail + '. Found in your emails, so it may be out of date.' :
-        'We didn\u2019t find an address to write to. Add one under Read the email, or we won\u2019t send it.';
+      if (ct && ct.status !== 'ready' && (!r.choice || r.choice === 'skip')) reason = (ct.status === 'blocked' ? 'We can\u2019t email them. ' : 'Not selected. ') + ct.reason;
+      if (r.choice && r.choice !== 'skip') addr = !c.privacyEmail ? (ct && ct.status === 'blocked' ? ct.reason + ' ' : 'We didn\u2019t find an address to write to. ') + 'Add an address under Read the email, or we won\u2019t send it.' :
+        'Sends to ' + c.privacyEmail + '. ' + (!ct ? 'You typed this address.' : ct.grade === 'P' ? ct.reason : ct.status === 'check' ? 'Check it first. ' + ct.reason : 'Found in your emails, so it may be out of date.');
       else if (r.choice === 'skip' && r.choice !== r.pick) reason = "We won't email them.";
     } else {
       reason = r.choice === 'skip' && r.group !== 'safe' ? "We won't email them." : (c.warning || '');
@@ -1432,6 +1455,8 @@
     if (needAddr) sum.appendChild(el('li', null, el('strong', { text: 'Not sent: no address yet' }), el('span', { text: needAddr + '. Add an address under Read the email to include them.' })));
     if (S.mode === 'gmail') renderShare($('confShare')); else clear($('confShare'));
     if (S.scanning) $('confErr').textContent = 'The scan is still running. Sending now stops it, so anything found later won\u2019t be included.';
+    // A burst of requests from one mailbox, with bounces coming back, is what mail providers limit accounts for.
+    S.overCap = S.mode === 'gmail' && !DEMO && nEmail > MAX_RUN ? nEmail : 0;
     $('tag').checked = S.tagOn;
     S.dryRun = S.mode === 'gmail' && !DEMO && !CFG.SENDING_ENABLED;
     $('confExtras').hidden = S.mode !== 'gmail';
@@ -1439,6 +1464,7 @@
     $('sumOnRow').hidden = $('checkinQ').hidden = MS();
     if (MS()) { S.sumOn = false; S.checkin = 'no'; }
     if (!S.scanning) $('confErr').textContent = '';
+    if (S.overCap) $('confErr').textContent = 'That\u2019s ' + S.overCap + ' emails. We send up to ' + MAX_RUN + ' in one go, so your mailbox isn\u2019t flagged for sending too many at once. Go back and choose the ' + MAX_RUN + ' that matter most. You can come back for the rest.';
     paintWho();
     $('sumOn').checked = S.sumOn;
     document.querySelectorAll('input[name=checkin]').forEach(function (i) { i.checked = S.checkin === i.value; });
@@ -1455,6 +1481,7 @@
           CO() + ' will ask you to allow sending. DeleteBot sends one at a time from your address, then disconnects.';
       $('confSend').textContent = S.dryRun ? 'Show what would be sent' : 'Send ' + plural(nEmail, 'email', 'emails');
     }
+    $('confSend').disabled = !!S.overCap;
     $('confirm').showModal();
   };
   $('tag').addEventListener('change', function () { S.tagOn = $('tag').checked; });
@@ -1487,6 +1514,7 @@
 
   $('confSend').onclick = function () {
     if (S.queue) return;
+    if (S.overCap) return;
     if (S.mode === 'gmail' && needShareChoice($('confShare'))) {
       $('confErr').textContent = 'Please answer “Help make DeleteBot better?” first.';
       return;

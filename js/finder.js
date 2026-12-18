@@ -99,8 +99,79 @@
 
   var NOREPLY = /^(no-?reply|do-?not-?reply|donotreply|noreply-.*|.*-noreply|mailer-daemon|postmaster|bounces?([+.-].*)?|notifications?|notify|alerts?|newsletters?|news|marketing|promo(tions)?|updates|automated|system|auto-?confirm|nobody)$/i;
   var ROLE = /^(info|admin|office|enquiries|enquiry|inquiries|hello|contact|reception|privacy|rentals|leasing|property(management)?|pm|accounts|hr|careers|recruitment|jobs|bookings|reservations|frontdesk|team|mail|sales|support|service|customerservice|help|general|studio|clinic|practice)$/i;
-  function isNoReply(email) { return NOREPLY.test(String(email || '').split('@')[0]); }
-  function isRole(email) { return ROLE.test(String(email || '').split('@')[0].replace(/[._-]/g, '')); }
+  // Anywhere in the name, not only the whole name: "au_htl_noreply", "noreplysf", "footlocker+autoreply".
+  var DEAD_LOCAL = /no.?reply|do.?not.?reply|auto.?reply|autoresponder|bounce|mailer.?daemon|postmaster|spamproc|unsubscribe|^abuse$/i;
+  var PLACEHOLDER = ['invalidemail.com', 'example.com', 'example.org', 'example.net', 'invalid.invalid', 'localhost', 'test.com'];
+  function isNoReply(email) {
+    var parts = String(email || '').toLowerCase().split('@'), local = parts[0], host = parts[1] || '';
+    return NOREPLY.test(local) || DEAD_LOCAL.test(local) || /(^|\.)fbl\./.test(host) || PLACEHOLDER.indexOf(DB.baseDomain(host)) !== -1;
+  }
+  var ROLE_MORE = /^(consultants?|recruiters?|applications?|hiring|contactus|customersupport|customercare|customers|connect|talent|resumes|admissions|enrolments|enquire|feedback|members|membership|people|peopleandculture|legal|compliance|dpo|dataprotection|.*privacy.*)$/i;
+  function isRole(email) {
+    var l = String(email || '').split('@')[0].replace(/[._-]/g, '');
+    return ROLE.test(l) || ROLE_MORE.test(l);
+  }
+  function isPrivacyAddress(email) { return /privacy|dataprotection|^dpo$/i.test(String(email || '').split('@')[0]); }
+
+  /*
+   * An address a computer made for one email: a tracking code, a relay or a ticket number.
+   * "reply-fec51770706d037f-272_html-49146308@...", "82d5aeae-ef03-45cd-857f-...@", "recruitment-627@", "ticketbooth+l23w24@".
+   * Nobody reads these, and many stop working within days.
+   */
+  function isMachine(email) {
+    var local = String(email || '').split('@')[0].toLowerCase();
+    if (!local) return false;
+    if (local.indexOf('+') !== -1 || local.length > 40) return true;
+    if (/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-/.test(local)) return true;
+    if ((local.match(/\d/g) || []).length >= 6) return true;
+    return local.split(/[._-]/).some(function (seg) {
+      var d = (seg.match(/\d/g) || []).length;
+      return /^\d{3,}$/.test(seg) || (seg.length >= 10 && d >= 2 && seg.length - d >= 3);
+    });
+  }
+
+  /*
+   * Software other businesses use to email you. The business that holds your details is their customer
+   * (Wesfarmers, not LiveHire), so a request sent to these addresses reaches nobody who can act on it.
+   * Keys are base domains, or longer host endings where only part of a company's mail is a platform.
+   */
+  var PLATFORMS = {
+    'pageuppeople.com': ['PageUp', 'recruiting'], 'smartrecruiters.com': ['SmartRecruiters', 'recruiting'], 'smartrecruiters.app': ['SmartRecruiters', 'recruiting'],
+    'livehire.com': ['LiveHire', 'recruiting'], 'icims.com': ['iCIMS', 'recruiting'], 'applytojob.com': ['JazzHR', 'recruiting'], 'recruitee.com': ['Recruitee', 'recruiting'],
+    'yello.co': ['Yello', 'recruiting'], 'indeedemail.com': ['Indeed', 'recruiting'], 'idibu.com': ['idibu', 'recruiting'], 'martianlogic.com': ['Martian Logic', 'recruiting'],
+    'myrecruitmentplus.com': ['MyRecruitment+', 'recruiting'], 'turborecruit.com.au': ['TurboRecruit', 'recruiting'], 'cvreceived.com': ['', 'recruiting'],
+    'nga.net.au': ['NGA.NET', 'recruiting'], 'myworkday.com': ['Workday', 'recruiting'], 'myworkdayjobs.com': ['Workday', 'recruiting'],
+    'greenhouse.io': ['Greenhouse', 'recruiting'], 'greenhouse-mail.io': ['Greenhouse', 'recruiting'], 'lever.co': ['Lever', 'recruiting'], 'jobvite.com': ['Jobvite', 'recruiting'],
+    'successfactors.com': ['SAP SuccessFactors', 'recruiting'], 'successfactors.eu': ['SAP SuccessFactors', 'recruiting'], 'taleo.net': ['Taleo', 'recruiting'],
+    'workable.com': ['Workable', 'recruiting'], 'workablemail.com': ['Workable', 'recruiting'], 'teamtailor.com': ['Teamtailor', 'recruiting'], 'breezy.hr': ['Breezy', 'recruiting'],
+    'jobadder.com': ['JobAdder', 'recruiting'], 'bamboohr.com': ['BambooHR', 'recruiting'], 'expr3ss.com': ['Expr3ss!', 'recruiting'],
+    'cloud.oracle.com': ['Oracle Cloud', 'recruiting'], 'atsmail.employmenthero.com': ['Employment Hero', 'recruiting'],
+    'preceda.com.au': ['Preceda', 'payroll'], 'tanda.co': ['Tanda', 'payroll'],
+    'vcita.com': ['vcita', 'booking'], 'gymdesk.com': ['Gymdesk', 'booking'], 'sevenrooms.com': ['SevenRooms', 'booking'], 'eventsairmail.com': ['EventsAir', 'booking'], 'events2email.com': ['', 'booking'],
+    'marusurvey.com': ['Maru', 'survey'], 'inguest.com': ['InGuest', 'survey'], 'surveymonkeyuser.com': ['SurveyMonkey', 'survey'], 'qualtrics-survey.com': ['Qualtrics', 'survey'], 'qemailserver.com': ['Qualtrics', 'survey'],
+    'en25.com': ['Oracle Eloqua', 'mailing'], 'rnmk.com': ['', 'mailing'], 'mcsv.net': ['Mailchimp', 'mailing'], 'rsgsv.net': ['Mailchimp', 'mailing'], 'mailchimpapp.net': ['Mailchimp', 'mailing'],
+    'sendgrid.net': ['SendGrid', 'mailing'], 'amazonses.com': ['Amazon SES', 'mailing'], 'mailgun.org': ['Mailgun', 'mailing'], 'createsend.com': ['Campaign Monitor', 'mailing'],
+    'cmail19.com': ['Campaign Monitor', 'mailing'], 'cmail20.com': ['Campaign Monitor', 'mailing'], 'klaviyomail.com': ['Klaviyo', 'mailing'], 'hubspotemail.net': ['HubSpot', 'mailing'],
+    'sparkpostmail.com': ['SparkPost', 'mailing'], 'mandrillapp.com': ['Mandrill', 'mailing'], 'exacttarget.com': ['Salesforce Marketing Cloud', 'mailing'],
+    'proxyvote.com': ['ProxyVote', 'voting']
+  };
+  var PLATFORM_KIND = { recruiting: 'recruiting software', payroll: 'payroll or roster software', booking: 'booking software', survey: 'a survey service', mailing: 'a mailing service', voting: 'a shareholder voting service' };
+  // { name, kind, words } or null. host: anything after the @.
+  function platformOf(host) {
+    host = String(host || '').toLowerCase();
+    var hit = PLATFORMS[DB.baseDomain(host)];
+    if (!hit) Object.keys(PLATFORMS).forEach(function (k) { if (!hit && (host === k || host.slice(-k.length - 1) === '.' + k)) hit = PLATFORMS[k]; });
+    return hit ? { name: hit[0], kind: hit[1], words: PLATFORM_KIND[hit[1]] } : null;
+  }
+
+  // "email.hays.com", "news.torrens.edu.au": hosts set up to send mail, not to receive it.
+  var MAILHOST = /^(e|em|email|e-mail|emails|mail|mailer|m|news|newsletter|campaigns?|announce|message|messages|reply|return|notify|mkt|marketing|comms|go|click|t|mailsd|nextstep)\d*$/;
+  function isMailHost(host) {
+    host = String(host || '').toLowerCase();
+    var base = DB.baseDomain(host);
+    if (host === base) return false;
+    return host.slice(0, -base.length - 1).split('.').some(function (l) { return MAILHOST.test(l); });
+  }
 
   var DOC_RULES = [
     ['ID copies', /licen[cs]e|passport|\bid\b|identification|medicare|birth.?cert|proof.?of.?(id|identity)|photo.?id|selfie/i],
@@ -131,7 +202,8 @@
       s.reads++;
       if (k.name) s.names[k.name] = (s.names[k.name] || 0) + 1;
       var a = s.addresses[k.email] || (s.addresses[k.email] = { received: 0, sentTo: 0, replyTo: 0 });
-      if (rec.sent) { a.sentTo++; s.lastSent = Math.max(s.lastSent, rec.date || 0); } else a.received++;
+      if (rec.sent) { a.sentTo++; s.lastSent = Math.max(s.lastSent, rec.date || 0); } else { a.received++; if (rec.listUnsubscribe) a.bulk = (a.bulk || 0) + 1; }
+      if (rec.date) a.last = Math.max(a.last || 0, rec.date);
       // Other addresses at the same business on this email (Cc, Reply-To): real addresses they use.
       [['from', 'received'], ['to', rec.sent ? 'sentTo' : 'received'], ['cc', rec.sent ? 'sentTo' : 'received'], ['replyTo', 'replyTo']].forEach(function (f) {
         parseList(rec[f[0]]).forEach(function (r) {
@@ -450,6 +522,92 @@
     return pool.sort(function (a, b) { return score(b) - score(a); })[0];
   }
 
+  /*
+   * Can we write to this business, and where? Runs before anything is offered for sending.
+   *   ready   : an address a person reads. Offered as usual.
+   *   check   : might work. Shown with the reason and never selected for the person.
+   *   blocked : can't work (no-reply, tracking address, another company's software). Never sent.
+   * grade: P = privacy contact confirmed on their own page (data/contacts.json), A = the person wrote to it,
+   *        B = it sent ordinary (not bulk) mail, C = it only ever sent bulk mail.
+   * dir: { baseDomain: { name, privacyEmail, requestFormUrl } } from data/contacts.json. Optional.
+   */
+  var STALE = 2 * YEAR;
+  function contactFor(s, now, dir) {
+    now = now || Date.now();
+    function out(status, email, grade, reason, more) {
+      var o = { status: status, email: email || '', grade: grade || '', reason: reason };
+      Object.keys(more || {}).forEach(function (k) { o[k] = more[k]; });
+      return o;
+    }
+    if (!s) return out('blocked', '', '', 'No address found.');
+    var known = dir && !s.shared ? dir[s.key] : null;
+    if (known && known.privacyEmail && DB.isEmail(known.privacyEmail)) {
+      return out('ready', known.privacyEmail, 'P', 'Their privacy address, from their own privacy page.', { known: known.name || '' });
+    }
+    var form = known && known.requestFormUrl ? known.requestFormUrl : '';
+    var all = Object.keys(s.addresses || {}).filter(function (a) { return DB.isEmail(a); });
+
+    if (s.shared) {
+      var px = s.addresses[s.key];
+      if (px && px.sentTo > 0 && !isNoReply(s.key)) return out('check', s.key, 'A', 'A personal mailbox, not a business address. Only send if you know who reads it.');
+      return out('blocked', '', '', 'A personal mailbox you never wrote to.');
+    }
+    var plat = platformOf(s.domain) || (all.length && all.every(function (a) { return platformOf(a.split('@')[1]); }) ? platformOf(all[0].split('@')[1]) : null);
+    if (plat) {
+      return out('blocked', '', '', 'This came from ' + (plat.name ? plat.name + ', ' : '') + plat.words + ' that another business used to email you. ' +
+        'The business itself holds your details, so write to them instead.', { platform: plat.name || plat.words });
+    }
+    var live = all.filter(function (a) { return !isNoReply(a) && !isMachine(a) && !platformOf(a.split('@')[1]); });
+    if (!live.length) {
+      return out('blocked', '', '', form ? 'They take privacy requests through a web form, not by email.' :
+        all.length ? 'They only wrote from automatic addresses that nobody reads.' : 'No address found.', form ? { form: form } : null);
+    }
+    function gradeOf(a) {
+      var x = s.addresses[a];
+      if (x.sentTo > 0) return 'A';
+      return x.received - (x.bulk || 0) > 0 || (x.replyTo > 0 && !s.unsub) ? 'B' : 'C';
+    }
+    function score(a) {
+      var x = s.addresses[a];
+      return (isPrivacyAddress(a) ? 400 : 0) + 'CBA'.indexOf(gradeOf(a)) * 100 + (isRole(a) ? 60 : 0) + (isMailHost(a.split('@')[1]) ? -80 : 0) +
+        Math.min(x.sentTo, 20) + Math.min(x.received, 10) / 10;
+    }
+    var best = live.slice().sort(function (a, b) { return score(b) - score(a) || (a < b ? -1 : 1); })[0];
+    var g = gradeOf(best), x = s.addresses[best], seen = x.last || s.last || 0;
+    var more = { seen: seen };
+    if (form) more.form = form;
+    if (/\.gov(\.au)?$/.test(s.domain)) return out('check', best, g, 'A government agency. They handle privacy requests through their own process.', more);
+    if (isPrivacyAddress(best)) return out('ready', best, g, 'Their privacy address, as it appeared in your emails.', more);
+    if (g === 'C') return out('check', best, g, 'This address only ever sent you bulk mail, so a reply to it may not be read.', more);
+    if (isMailHost(best.split('@')[1]) && g !== 'A') return out('check', best, g, 'This address is set up for sending mail, so a reply to it may not be read.', more);
+    if (isRole(best)) return out('ready', best, g, g === 'A' ? 'A shared mailbox you have written to.' : 'A shared mailbox at this business.', more);
+    if (g === 'A' && seen && now - seen < STALE) return out('ready', best, g, 'An address you have written to.', more);
+    return out('check', best, g, 'Not a general or privacy mailbox' + (seen ? ', last seen in ' + year(seen) : '') + '. The person may have left, or it may not reach the right team.', more);
+  }
+
+  /*
+   * The same business under two web addresses (hays.com and hays.co.jp, primerecruit.com.au and .net.au).
+   * items: [{ key, domain, contact, last }]. Returns { key: keeperKey } for every item that isn't the one to keep.
+   */
+  function duplicates(items) {
+    var groups = {}, outMap = {};
+    var rank = { ready: 2, check: 1, blocked: 0 };
+    items.forEach(function (it) {
+      var label = DB.baseDomain(String(it.domain || '').toLowerCase()).split('.')[0];
+      if (label.length < 4) return;
+      (groups[label] = groups[label] || []).push(it);
+    });
+    Object.keys(groups).forEach(function (label) {
+      var g = groups[label];
+      if (g.length < 2) return;
+      g.sort(function (a, b) {
+        return (rank[b.contact.status] - rank[a.contact.status]) || ('CBAP'.indexOf(b.contact.grade || 'C') - 'CBAP'.indexOf(a.contact.grade || 'C')) || ((b.last || 0) - (a.last || 0));
+      });
+      g.slice(1).forEach(function (it) { outMap[it.key] = g[0].key; });
+    });
+    return outMap;
+  }
+
   /* ---------- Email wording for forgotten businesses ---------- */
   // LAWYER CHECK NEEDED. Polite requests only. No claim that anyone is breaking the law.
 
@@ -579,7 +737,7 @@
     SHARED: SHARED, isShared: isShared, parseList: parseList, senderKey: senderKey, partyKeys: partyKeys, queryFor: queryFor, hostsOf: hostsOf, isBulk: isBulk,
     isNoReply: isNoReply, isRole: isRole, docsIn: docsIn, addRecord: addRecord, displayName: displayName, nameFromDomain: nameFromDomain,
     TYPES: TYPES, TYPE_BY_ID: TYPE_BY_ID, typeOf: typeOf, statusOf: statusOf, personLike: personLike, judge: judge,
-    evidence: evidence, findLine: findLine, pickAddress: pickAddress, draftForgotten: draftForgotten, period: period,
+    evidence: evidence, findLine: findLine, pickAddress: pickAddress, contactFor: contactFor, duplicates: duplicates, isMachine: isMachine, platformOf: platformOf, isMailHost: isMailHost, isPrivacyAddress: isPrivacyAddress, draftForgotten: draftForgotten, period: period,
     breachIndex: breachIndex, breachFor: breachFor, tile: tile, SIGNALS: SIGNALS, STATE_REASON: STATE_REASON
   };
 });
