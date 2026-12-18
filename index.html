@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>DeleteBot</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/styles.css?v=f06ed5a5">
+<link rel="stylesheet" href="css/styles.css?v=ca09cfc5">
 <script src="js/config.js?v=cc872f8f" defer></script>
 <script src="js/lib.js?v=038d09f9" defer></script>
 <script src="js/finder.js?v=a89a8124" defer></script>
@@ -18,37 +18,39 @@
 <script src="js/mslogin.js?v=c00f76c5" defer></script>
 <script src="js/demo.js?v=4fdd840b" defer></script>
 <script src="js/service.js?v=2597e766" defer></script>
-<script src="js/app.js?v=69aa55b8" defer></script>
+<script src="js/app.js?v=a37867ee" defer></script>
 <script src="js/visit2.js?v=fa16b718" defer></script>
 </head>
-<body>
+<body data-screen="start">
 <p class="demo" id="demoBar" hidden>Demo with made-up people and companies. Gmail isn't connected and nothing gets sent. <a href="./" class="link">Leave the demo</a></p>
 <p class="warnbar" id="testBar" hidden></p>
 <div class="conn" id="conn" hidden><div class="wrap">
   <span id="connText">Gmail connected</span>
   <button class="link" id="disconnect">Disconnect Gmail</button>
 </div></div>
-<header class="wrap"><div class="logo"><a href="./">Delete<span>Bot</span></a></div></header>
+<header class="top"><div class="wrap">
+  <div class="logo"><a href="./">Delete<span>Bot</span></a></div>
+  <nav class="topnav" aria-label="Shortcuts">
+    <span class="navitem" id="checkWrap"><button class="btn alt sm" id="checkReplies">Check my replies</button><button class="info" type="button" aria-label="More about: checking your replies" aria-expanded="false" aria-controls="checkNote">i</button><span class="tip" id="checkNote" role="note" hidden>Back to see who wrote back? Gmail only for now. Google will ask for access to your email. We only look for your DeleteBot requests and their replies, then remove our access.</span></span>
+  </nav>
+</div></header>
 
 <main>
   <section id="start">
-    <div class="wrap hero">
-      <div>
-        <h1 tabindex="-1">Your data.<br>Your call.</h1>
-        <p class="lede">See which companies have your details, then choose what they keep. DeleteBot writes the emails and you send them from your own Gmail or Outlook.</p>
+    <div class="herowrap"><div class="wrap hero">
+      <div class="pitch">
+        <h1 tabindex="-1">Your data.<br><mark>Your call.</mark></h1>
+        <p class="lede">Find every company holding your details. Tell them what to delete. Free, with no account.</p>
         <div class="startbtns">
-          <button class="btn" id="connect">Connect Gmail</button>
-          <button class="btn" id="connectMs">Connect Outlook</button>
-          <button class="btn alt" id="checkReplies">Check my replies</button>
+          <button class="btn big" id="connectEmail" aria-haspopup="dialog">Connect your email</button>
+          <a class="navlink" href="?demo" id="demoLink">Try the demo</a>
         </div>
-        <p class="note">No account needed. We look through your whole mailbox, including old emails and Sent mail, in this browser. Your emails never reach us. Access is temporary and ends when you're done.</p>
-        <p class="note" id="msNote">Outlook works for Outlook.com, Hotmail, Live and most work or school Microsoft 365 accounts.</p>
-        <p class="note" id="checkNote">Back to check replies? Gmail only for now. Google will ask for access to your email. We only look for your DeleteBot requests and their replies, then remove our access.</p>
         <p class="err" id="connectErr" role="alert"></p>
-        <div class="alt-start">
-          <button class="link" id="manual">Use Yahoo, iCloud or something else? Pick companies yourself</button>
-          <a class="link" href="?demo" id="demoLink">Try the demo</a>
-        </div>
+        <ul class="trust">
+          <li><span>Stays in your browser</span><button class="info" type="button" aria-label="More about: stays in your browser" aria-expanded="false" aria-controls="tipBrowser">i</button><span class="tip" id="tipBrowser" role="note" hidden>We look through your whole mailbox, including old emails and Sent mail, right here in this browser tab. Your emails never reach us.</span></li>
+          <li><span>Access ends when you're done</span><button class="info" type="button" aria-label="More about: access ends when you are done" aria-expanded="false" aria-controls="tipAccess">i</button><span class="tip" id="tipAccess" role="note" hidden>Access is temporary. We remove it when you finish, and you can disconnect at any time.</span></li>
+          <li><span>No AI reads your mail</span><button class="info" type="button" aria-label="More about: no AI reads your mail" aria-expanded="false" aria-controls="tipAi">i</button><span class="tip" id="tipAi" role="note" hidden>Just simple rules that match each sender to a company. The steps are further down this page.</span></li>
+        </ul>
       </div>
       <div class="sheet">
         <h2>What a shop might hold on you</h2>
@@ -56,20 +58,29 @@
         <fieldset class="seg" id="heroSeg"><legend class="vh">Try a choice</legend></fieldset>
       </div>
     </div>
-    <div class="wrap steps">
-      <div><h3>We look</h3><p>DeleteBot finds the companies in your inbox, including old guest checkouts.</p></div>
-      <div><h3>You choose</h3><p>Strip it back, delete everything, or skip. You can read and edit every email.</p></div>
-      <div><h3>We're gone</h3><p>The emails go from your address, replies come to you, and our access ends.</p></div>
+    <div class="ticker" id="ticker" hidden>
+      <p class="wrap tickerlabel"><b id="tickerCount"></b> companies on our list. We find others too.</p>
+      <div class="tickerview" aria-hidden="true"><ul class="track" id="tickerTrack"></ul></div>
+    </div></div>
+    <div class="wrap band">
+      <h2 class="sec">Three steps</h2>
+      <div class="steps">
+        <div><span class="num">1</span><h3>We look</h3><p>We find the companies in your inbox, even old guest checkouts.</p></div>
+        <div><span class="num">2</span><h3>You choose</h3><p>Strip it back, delete everything, or skip.</p></div>
+        <div><span class="num">3</span><h3>We're gone</h3><p>Emails go from your address. Then our access ends.</p></div>
+      </div>
     </div>
-    <div class="wrap how" id="how">
-      <h2>How we check your emails</h2>
-      <p class="lede">It all happens in this browser tab. Your emails never reach us, and no AI reads your mail. Just simple rules. (The only things that pass through our system are listed under <a href="#who">what we keep</a>.)</p>
+    <div class="wrap band how" id="how">
+      <div>
+        <h2 class="sec">How we check your emails</h2>
+        <p class="lede">All in this browser tab. Simple rules, no AI. <a href="#keep">What we keep</a></p>
+      </div>
       <ol>
-        <li id="howSearch"><h3>We search for the companies on our list</h3><p>For each company, we ask Gmail or Outlook for its emails and look at who sent them, who they were to, the subject, the date and whether there's an unsubscribe link. Email from people, like friends on Gmail or Outlook, is ignored.</p></li>
-        <li><h3>We match the sender</h3><p>Each sender's web address is checked against our list, so email.coles.com.au counts as Coles. We go through your whole mailbox, one sender at a time, so we also find companies we don't know yet.</p></li>
-        <li><h3>We sort them</h3><p>Order emails, welcome and password emails and recent messages tell us if you still use an account, stopped years ago, or probably checked out as a guest. Banks, insurers and health are skipped unless you change it.</p></li>
-        <li id="howBodies"><h3>We open a few, to find your member number</h3><p>Only for companies we can contact, and never banks, insurers or health. Up to two emails each. If we find two different numbers, we show none. The text is dropped as soon as we've looked.</p></li>
-        <li><h3>You check everything</h3><p>Solid yellow means we saw it in your inbox. Dashed means a company like this probably has it, but we didn't see it. Nothing is sent until you've read the list and pressed Send.</p></li>
+        <li id="howSearch"><h3>We search for companies on our list</h3><button class="info" type="button" aria-label="More about: how we search" aria-expanded="false" aria-controls="tipHow1">i</button><p class="tip" id="tipHow1" role="note" hidden>For each company, we ask Gmail or Outlook for its emails and look at who sent them, who they were to, the subject, the date and whether there's an unsubscribe link. Email from people, like friends on Gmail or Outlook, is ignored.</p></li>
+        <li><h3>We match the sender</h3><button class="info" type="button" aria-label="More about: how we match the sender" aria-expanded="false" aria-controls="tipHow2">i</button><p class="tip" id="tipHow2" role="note" hidden>Each sender's web address is checked against our list, so email.coles.com.au counts as Coles. We go through your whole mailbox, one sender at a time, so we also find companies we don't know yet.</p></li>
+        <li><h3>We sort them</h3><button class="info" type="button" aria-label="More about: how we sort them" aria-expanded="false" aria-controls="tipHow3">i</button><p class="tip" id="tipHow3" role="note" hidden>Order emails, welcome and password emails and recent messages tell us if you still use an account, stopped years ago, or probably checked out as a guest. Banks, insurers and health are skipped unless you change it.</p></li>
+        <li id="howBodies"><h3>We open a few, to find your member number</h3><button class="info" type="button" aria-label="More about: which emails we open" aria-expanded="false" aria-controls="tipHow4">i</button><p class="tip" id="tipHow4" role="note" hidden>Only for companies we can contact, and never banks, insurers or health. Up to two emails each. If we find two different numbers, we show none. The text is dropped as soon as we've looked.</p></li>
+        <li><h3>You check everything</h3><button class="info" type="button" aria-label="More about: what you check" aria-expanded="false" aria-controls="tipHow5">i</button><p class="tip" id="tipHow5" role="note" hidden>Solid yellow means we saw it in your inbox. Dashed means a company like this probably has it, but we didn't see it. Nothing is sent until you've read the list and pressed Send.</p></li>
       </ol>
     </div>
   </section>
@@ -77,13 +88,13 @@
   <section id="pick" hidden>
     <div class="wrap pick">
       <h1 class="small" tabindex="-1">Pick the companies</h1>
-      <p class="lede">Works with any email. Choose who to ask, and DeleteBot writes the emails. You send them yourself, from your own email.</p>
+      <p class="lede">Works with any email. Tick who to ask. We write the emails, you send them.</p>
       <div class="signas">
         <div class="field"><label for="pName">Your full name</label><input id="pName" autocomplete="name" maxlength="80"></div>
         <div class="field"><label for="pEmail">The email address they know you by</label><input id="pEmail" type="email" autocomplete="email" maxlength="120"></div>
         <div class="field"><label for="pVia">Send them with</label><select id="pVia"></select></div>
       </div>
-      <p class="note">These stay on this page. Nothing is saved, and they're gone when you close it.</p>
+      <p class="note fact"><span>Nothing is saved</span><button class="info" type="button" aria-label="More about: nothing is saved" aria-expanded="false" aria-controls="tipPick">i</button><span class="tip" id="tipPick" role="note" hidden>Your name and email stay on this page. Nothing is saved, and they're gone when you close it.</span></p>
       <div class="field search"><label for="pSearch">Search companies</label><input id="pSearch" type="search" autocomplete="off"><small id="pCount" aria-live="polite"></small></div>
       <div class="rows plist" id="plist"></div>
     </div>
@@ -160,9 +171,9 @@
         <div class="summarybox" id="summaryBox" hidden></div>
         <div class="finishbox" id="finishBox" hidden></div>
         <div class="next">
-          <div><h3 id="watchHead">Watch your DeleteBot folder</h3><p id="watchText">Replies come straight to you. Allow about 30 days. When you're ready, come back and press Check my replies.</p></div>
-          <div><h3>Don't send extra ID</h3><p>If a company wants proof it's you, offer the least you can, like replying from the same email address.</p></div>
-          <div><h3>If they say no</h3><p>Ask what they're keeping and why. You can complain to the privacy regulator, the <a href="https://www.oaic.gov.au/privacy/privacy-complaints" rel="noreferrer" target="_blank">OAIC</a>, if they ignore you.</p></div>
+          <div><h3 id="watchHead">Watch your DeleteBot folder</h3><button class="info" type="button" aria-label="More about: watching for replies" aria-expanded="false" aria-controls="watchText">i</button><p class="tip" id="watchText" role="note" hidden>Replies come straight to you. Allow about 30 days. When you're ready, come back and press Check my replies.</p></div>
+          <div><h3>Don't send extra ID</h3><button class="info" type="button" aria-label="More about: extra ID" aria-expanded="false" aria-controls="tipId">i</button><p class="tip" id="tipId" role="note" hidden>If a company wants proof it's you, offer the least you can, like replying from the same email address.</p></div>
+          <div><h3>If they say no, push back</h3><button class="info" type="button" aria-label="More about: if they say no" aria-expanded="false" aria-controls="tipNo">i</button><p class="tip" id="tipNo" role="note" hidden>Ask what they're keeping and why. You can complain to the privacy regulator, the <a href="https://www.oaic.gov.au/privacy/privacy-complaints" rel="noreferrer" target="_blank">OAIC</a>, if they ignore you.</p></div>
         </div>
         <div class="replies">
           <h2>If they write back</h2>
@@ -193,7 +204,7 @@
       <div id="checkShare"></div>
       <div id="checkGroups"></div>
       <p class="err" id="checkErr" role="alert"></p>
-      <label class="check small" id="sum2Label"><input type="checkbox" id="sum2On" checked><span>Email me an updated summary after we remove our access. Your list passes through our system to do that. We don’t keep it.</span></label>
+      <div class="check small" id="sum2Label"><input type="checkbox" id="sum2On" checked><label for="sum2On">Email me an updated summary</label><button class="info" type="button" aria-label="More about: the updated summary" aria-expanded="false" aria-controls="tipSum2">i</button><span class="tip" id="tipSum2" role="note" hidden>We send it after we remove our access. Your list passes through our system to do that. We don’t keep it.</span></div>
       <div class="acts" id="checkActs" hidden>
         <button class="btn alt" id="checkFinish">Finish without sending</button>
         <button class="btn" id="sendAll">Send all</button>
@@ -220,26 +231,50 @@
   </section>
 </main>
 
-<footer class="wrap" id="who">
-  <div>
-    <h2>Who made this and how it's paid for</h2>
-    <p>DeleteBot is made by SyncPay, an Australian payments and fraud company. It's free. There are no ads, and it isn't paid for by selling or sharing your data. We have no server that sees your emails.</p>
-    <h2 class="mt" id="keep">What we keep</h2>
-    <p>Your emails, the companies we find and your Gmail or Outlook access never reach us. There are three exceptions, and each is your choice:</p>
-    <ul class="keeplist">
-      <li><strong>Your summary email.</strong> To email you a list of who you asked, the company list passes through our system to be sent. We don't keep it or log it.</li>
-      <li><strong>Check-in reminders.</strong> If you say yes, we keep your email address, the date, which reminders have gone out and a random unsubscribe code. All of it is deleted after the 30-day reminder, or straight away if you unsubscribe.</li>
-      <li><strong>Shared replies.</strong> If you say yes, companies' replies also come to our team. We read them by hand to improve the requests, note only the lesson, and permanently delete them within 7 days.</li>
-    </ul>
-    <p class="mt">DeleteBot asks companies to delete your data. It can't make them, and some records must be kept by law. Less on file means less to leak.</p>
+<footer id="who"><div class="wrap">
+  <div class="fcols">
+    <div>
+      <h2>Free. No ads. No data sold.<button class="info" type="button" aria-label="More about: who made this and how it is paid for" aria-expanded="false" aria-controls="tipWho">i</button></h2>
+      <p class="tip" id="tipWho" role="note" hidden>DeleteBot is made by SyncPay, an Australian payments and fraud company. It's free. There are no ads, and it isn't paid for by selling or sharing your data. We have no server that sees your emails.</p>
+      <p>Made by SyncPay in Australia.</p>
+    </div>
+    <div>
+      <h2 id="keep">We keep nothing, unless you say yes<button class="info" type="button" aria-label="More about: what we keep" aria-expanded="false" aria-controls="tipKeep">i</button></h2>
+      <p class="tip" id="tipKeep" role="note" hidden>Your emails, the companies we find and your Gmail or Outlook access never reach us. There are three exceptions, and each is your choice.</p>
+      <ul class="keeplist">
+        <li><span>Your summary email</span><button class="info" type="button" aria-label="More about: your summary email" aria-expanded="false" aria-controls="tipK1">i</button><span class="tip" id="tipK1" role="note" hidden>To email you a list of who you asked, the company list passes through our system to be sent. We don't keep it or log it.</span></li>
+        <li><span>Check-in reminders</span><button class="info" type="button" aria-label="More about: check-in reminders" aria-expanded="false" aria-controls="tipK2">i</button><span class="tip" id="tipK2" role="note" hidden>If you say yes, we keep your email address, the date, which reminders have gone out and a random unsubscribe code. All of it is deleted after the 30-day reminder, or straight away if you unsubscribe.</span></li>
+        <li><span>Shared replies</span><button class="info" type="button" aria-label="More about: shared replies" aria-expanded="false" aria-controls="tipK3">i</button><span class="tip" id="tipK3" role="note" hidden>If you say yes, companies' replies also come to our team. We read them by hand to improve the requests, note only the lesson, and permanently delete them within 7 days.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>We ask. We can't force.<button class="info" type="button" aria-label="More about: what DeleteBot can and cannot do" aria-expanded="false" aria-controls="tipAsk">i</button></h2>
+      <p class="tip" id="tipAsk" role="note" hidden>DeleteBot asks companies to delete your data. It can't make them, and some records must be kept by law. Less on file means less to leak.</p>
+      <p>Less on file means less to leak.</p>
+    </div>
   </div>
-  <ul>
+  <ul class="flinks">
     <li><a href="privacy.html">Privacy policy</a></li>
     <li><a href="terms.html">Terms</a></li>
     <li><a href="https://myaccount.google.com/permissions" rel="noreferrer" target="_blank">Check your Google permissions</a></li>
     <li><a href="https://www.oaic.gov.au/privacy/your-privacy-rights" rel="noreferrer" target="_blank">Your privacy rights (OAIC)</a></li>
   </ul>
-</footer>
+</div></footer>
+
+<dialog id="connectDlg" aria-labelledby="connectTitle"><div class="dlg">
+  <div class="dlghead"><h2 id="connectTitle">Connect your email</h2><button class="x" type="button" id="connectClose" aria-label="Close">&times;</button></div>
+  <p class="provlabel">We find the companies for you<button class="info" type="button" aria-label="More about: connecting Gmail or Outlook" aria-expanded="false" aria-controls="tipAuto">i</button><span class="tip" id="tipAuto" role="note" hidden>You sign in with Google or Microsoft and we look through your mailbox in this browser. No account needed. Your emails never reach us, and access ends when you're done.</span></p>
+  <div class="provs">
+    <button class="prov" type="button" id="connect"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#fff" stroke="#d93025" stroke-width="2"/><path d="M3.5 7.5l8.5 6.5 8.5-6.5" fill="none" stroke="#d93025" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="pt"><strong>Gmail</strong><small>Google accounts</small></span></button>
+    <button class="prov" type="button" id="connectMs"><span class="pi pi-o" aria-hidden="true">O</span><span class="pt"><strong>Outlook</strong><small id="msNote">Outlook.com, Hotmail, Live, Microsoft 365</small></span></button>
+  </div>
+  <p class="provlabel">You pick the companies<button class="info" type="button" aria-label="More about: picking companies yourself" aria-expanded="false" aria-controls="tipPickMode">i</button><span class="tip" id="tipPickMode" role="note" hidden>No sign-in. You tick companies on our list, we write the emails, and you send them from your own email.</span></p>
+  <div class="provs">
+    <button class="prov" type="button" id="viaYahoo" data-via="yahoo"><span class="pi pi-y" aria-hidden="true">Y!</span><span class="pt"><strong>Yahoo Mail</strong></span></button>
+    <button class="prov" type="button" id="viaIcloud" data-via="app"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 18.5a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.6a4.5 4.5 0 0 1 .5 8.9z" fill="#e8f1ff" stroke="#3b82f6" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="pt"><strong>iCloud Mail</strong></span></button>
+    <button class="prov" type="button" id="manual"><span class="pi pi-a" aria-hidden="true">@</span><span class="pt"><strong>Something else</strong><small>Any other email</small></span></button>
+  </div>
+</div></dialog>
 
 <dialog id="mail" aria-labelledby="mailTitle"><div class="dlg">
   <h2 id="mailTitle"></h2><p class="to" id="mailTo"></p>
