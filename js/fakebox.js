@@ -144,7 +144,7 @@
       return res(200, lb);
     }
     if (/^settings\/filters/.test(path)) {
-      if (method === 'GET') return res(200, this.filters.length ? { filter: this.filters } : {});
+      if (method === 'GET') return this.filters.length ? res(200, { filter: this.filters }) : res(204, null); // like Gmail: no body when there are none
       var f = Object.assign({ id: 'filter' + (this.filters.length + 1) }, JSON.parse(body));
       this.filters.push(f);
       return res(200, f);

@@ -106,7 +106,7 @@ Last run: 108 unit tests, 229 browser checks, all passing (`node --test tests/*.
 - [ ] Lawyer check of the new lines (keeps by law, verification, form wording)
 
 ## 11. Smaller fixes found while testing on prod (18 Dec)
-- [ ] DeleteBot folder failed on the live site for a Google Workspace account (generic error). The dialog now shows Gmail's reason and which step failed; fix once we see it
+- [x] DeleteBot folder failed on the live site: Gmail answers the filter list with 204 and no body when an account has no filters yet, and we read that as an error. Fixed; the pretend Gmail in the tests now does the same. The dialog also shows Gmail's reason and the step
 - [ ] Flaky unit test: "with Gmail-style ids, dates come from the ids once proven" fails about 1 run in 5
 
 ## Waiting on you

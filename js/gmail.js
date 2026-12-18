@@ -429,7 +429,7 @@
   GmailClient.prototype.ensureLabel = async function (name) {
     var find = async () => {
       var r = await this.call('labels?fields=labels(id,name)', { method: 'GET' });
-      return (r.labels || []).filter(function (l) { return String(l.name).toLowerCase() === name.toLowerCase(); })[0];
+      return ((r && r.labels) || []).filter(function (l) { return String(l.name).toLowerCase() === name.toLowerCase(); })[0];
     };
     var found = await find();
     if (found) return { id: found.id, created: false };
@@ -444,9 +444,10 @@
   };
 
   // Moves mail sent to the +deletebot address into the label, skipping the inbox. Needs gmail.settings.basic.
+  // Gmail answers the filter list with 204 and no body when there are no filters yet, so an empty reply means none.
   GmailClient.prototype.ensureFilter = async function (to, labelId) {
     var r = await this.call('settings/filters', { method: 'GET' });
-    var existing = (r.filter || []).filter(function (f) {
+    var existing = ((r && r.filter) || []).filter(function (f) {
       var c = f.criteria || {}, a = f.action || {};
       return String(c.to || '').toLowerCase() === to.toLowerCase() &&
         (a.addLabelIds || []).indexOf(labelId) !== -1 && (a.removeLabelIds || []).indexOf('INBOX') !== -1;
@@ -460,7 +461,7 @@
   // Same, for a Gmail search (used to file replies by their [DB-XXXXX] reference). Reuses an identical filter.
   GmailClient.prototype.ensureQueryFilter = async function (query, labelId) {
     var r = await this.call('settings/filters', { method: 'GET' });
-    var existing = (r.filter || []).filter(function (f) {
+    var existing = ((r && r.filter) || []).filter(function (f) {
       var c = f.criteria || {}, a = f.action || {};
       return c.query === query && (a.addLabelIds || []).indexOf(labelId) !== -1 && (a.removeLabelIds || []).indexOf('INBOX') !== -1;
     })[0];

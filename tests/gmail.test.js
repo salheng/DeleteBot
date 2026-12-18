@@ -187,6 +187,17 @@ test('ensureQueryFilter reuses an identical search filter or creates one that sk
   assert.deepEqual(posted, { criteria: { query: q }, action: { addLabelIds: ['L1'], removeLabelIds: ['INBOX'] } });
 });
 
+test('no filters yet: Gmail answers 204 with no body, and both filters are still made', async () => {
+  const posted = [];
+  const g = new GmailClient({ getToken: () => 'T', rate: 1000, fetch: async (url, init) => {
+    if (init.method === 'POST') { posted.push(JSON.parse(init.body)); return res(200, { id: 'F' + posted.length }); }
+    return { ok: true, status: 204, headers: { get: () => null }, json: async () => { throw new SyntaxError('Unexpected end of JSON input'); } };
+  } });
+  assert.deepEqual(await g.ensureFilter('alex+deletebot@gmail.com', 'L1'), { id: 'F1', created: true });
+  assert.deepEqual(await g.ensureQueryFilter('subject:("DB-7K2Q9")', 'L1'), { id: 'F2', created: true });
+  assert.equal(posted.length, 2);
+});
+
 test('read returns headers in order, text and the Message-ID', async () => {
   const g = new GmailClient({ getToken: () => 'T', rate: 1000, fetch: async () => res(200, { id: 'r1', threadId: 't1', internalDate: '5', payload: {
     mimeType: 'text/plain', headers: [{ name: 'Authentication-Results', value: 'mx.google.com; dkim=pass' }, { name: 'Message-ID', value: '<a@b.com>' }, { name: 'Subject', value: 'Re: x [DB-7K2Q9]' }],
