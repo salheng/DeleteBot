@@ -499,14 +499,32 @@
   var MSGID_RE = /^<[^<>\s@]+@[^<>\s@]+>$/;
   /*
    * Test setting: where every email goes instead of the company. null means the setting is off.
-   * 'self' means the signed-in address, so a test never needs a personal address in config.js.
+   * 'self' means the signed-in address, so a test never needs a personal address in config.js. It uses the
+   * +deletebot form, so test emails land in the DeleteBot folder the way real replies do.
    * If 'self' is set but the address isn't known yet, this returns '', which buildMime refuses: never the company.
    */
   function testRecipient(setting, userEmail) {
     var v = String(setting || '').trim();
     if (!v) return null;
-    if (v.toLowerCase() === 'self') return isEmail(userEmail) ? cleanHeader(userEmail) : '';
+    if (v.toLowerCase() === 'self') return isEmail(userEmail) ? plusAddress(userEmail) : '';
     return v;
+  }
+
+  /*
+   * Gmail searches for a filter that files replies by their reference, for companies that answer the From
+   * address and ignore Reply-To. Our subjects end in [DB-XXXXX] and most replies keep the subject.
+   * Only well-formed references go in, at most 25 per filter so each search stays short.
+   */
+  var REFS_PER_FILTER = 25;
+  function refFilterQueries(refs) {
+    var seen = {}, list = [];
+    (refs || []).forEach(function (r) {
+      var m = String(r || '').match(REF_RE);
+      if (m && m[1] === r && !seen[r]) { seen[r] = true; list.push('"' + r + '"'); }
+    });
+    var out = [];
+    for (var i = 0; i < list.length; i += REFS_PER_FILTER) out.push('subject:(' + list.slice(i, i + REFS_PER_FILTER).join(' OR ') + ')');
+    return out;
   }
 
   function buildMime(to, subject, body, opts) {
@@ -825,7 +843,7 @@
     findMemberNumber: findMemberNumber, hasSavedCardHint: hasSavedCardHint, htmlToText: htmlToText, luhn: luhn,
     classify: classify, RULES: RULES, RULE_YEARS: RULE_YEARS, newRules: newRules, ruleFor: ruleFor, applyRules: applyRules, ruleExempt: ruleExempt, DEFAULT_CHOICE: DEFAULT_CHOICE,
     factsFor: factsFor, factState: factState,
-    draft: draft, withTag: withTag, subjectFor: subjectFor, TAG_LINE: TAG_LINE, playbookLines: playbookLines, VERIFY_TEXT: VERIFY_TEXT, testRecipient: testRecipient,
+    draft: draft, withTag: withTag, subjectFor: subjectFor, TAG_LINE: TAG_LINE, playbookLines: playbookLines, VERIFY_TEXT: VERIFY_TEXT, testRecipient: testRecipient, refFilterQueries: refFilterQueries,
     buildMime: buildMime, rawForGmail: rawForGmail, b64url: b64url, mailtoHref: mailtoHref,
     PROVIDERS: PROVIDERS, providerFor: providerFor, composeHref: composeHref,
     SendQueue: SendQueue, choiceFromSubject: choiceFromSubject,

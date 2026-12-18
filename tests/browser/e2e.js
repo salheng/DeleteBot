@@ -510,6 +510,10 @@ async function storageEmpty(page) {
     check(sent.every(r => /^Reply-To: alex\+deletebot@example\.com, review@ours\.example\r?$/m.test(r)), 'share yes: Reply-To has both addresses');
     const refs = sent.map(r => (r.match(/\[(DB-[A-Z0-9]{5})\]/) || [])[1]);
     check(refs.every(Boolean) && new Set(refs).size === refs.length, 'each request has its own reference');
+    const refFilters = box.filters.filter(x => x.criteria.query);
+    const filed = refFilters.map(x => x.criteria.query).join(' ');
+    check(refFilters.length >= 1 && refs.every(r => filed.includes('"' + r + '"')), 'every reference is in a filter, for replies that ignore Reply-To');
+    check(refFilters.every(x => x.action.addLabelIds[0] === box.labels.find(l => l.name === 'DeleteBot').id && x.action.removeLabelIds[0] === 'INBOX'), 'reference filters file into DeleteBot and skip the inbox');
     check(sent.some(r => /Subject: Privacy request: please delete my personal information \[DB-/.test(r)), 'forgotten businesses get their own subject');
     check(!sent.some(r => /licence|payslip|passport/i.test(r.split('\n').filter(l => /^(Subject|To):/.test(l)).join(''))), 'no document names in headers');
     check(await page.isHidden('#retry'), 'no retry offered when all sent');

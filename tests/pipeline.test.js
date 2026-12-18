@@ -317,12 +317,25 @@ test('test recipient: off when empty, a fixed address, or self = the signed-in a
   assert.equal(DB.testRecipient('', 'alex@example.com'), null);
   assert.equal(DB.testRecipient('  ', 'alex@example.com'), null);
   assert.equal(DB.testRecipient('tester@example.com', 'alex@example.com'), 'tester@example.com');
-  assert.equal(DB.testRecipient('self', 'alex@example.com'), 'alex@example.com');
-  assert.equal(DB.testRecipient(' SELF ', 'alex@example.com'), 'alex@example.com');
+  assert.equal(DB.testRecipient('self', 'alex@example.com'), 'alex+deletebot@example.com', 'lands in the DeleteBot folder like a reply');
+  assert.equal(DB.testRecipient(' SELF ', 'alex+shop@example.com'), 'alex+deletebot@example.com');
 });
 
 test('test recipient: self before sign-in is empty and can never be sent, so nothing falls through to a company', () => {
   assert.equal(DB.testRecipient('self', ''), '');
   assert.equal(DB.testRecipient('self', 'not an address\r\nBcc: x@evil.com'), '');
   assert.throws(() => DB.buildMime(DB.testRecipient('self', ''), 'Subject', 'Body'), /Not a valid recipient/);
+});
+
+/* ---------- filing replies that ignore Reply-To ---------- */
+
+test('reference filters: one Gmail search per 25 references, well-formed refs only, no duplicates', () => {
+  assert.deepEqual(DB.refFilterQueries([]), []);
+  assert.deepEqual(DB.refFilterQueries(['DB-7K2Q9', 'DB-7K2Q9', 'DB-AB3CD']), ['subject:("DB-7K2Q9" OR "DB-AB3CD")']);
+  assert.deepEqual(DB.refFilterQueries(['DB-7K2Q9") OR from:(*', 'DB-1O0IL', 'nope', 'DB-7K2Q9X']), [], 'injection, look-alike letters and junk are dropped');
+  const refs = Array.from({ length: 30 }, () => DB.makeRef(n => crypto.randomBytes(n)));
+  const q = DB.refFilterQueries(refs);
+  assert.equal(q.length, 2);
+  assert.equal((q[0].match(/"DB-/g) || []).length, 25);
+  assert.ok(q.every(x => x.length < 500));
 });

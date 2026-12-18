@@ -454,6 +454,19 @@
     return { id: made.id, created: true };
   };
 
+  // Same, for a Gmail search (used to file replies by their [DB-XXXXX] reference). Reuses an identical filter.
+  GmailClient.prototype.ensureQueryFilter = async function (query, labelId) {
+    var r = await this.call('settings/filters', { method: 'GET' });
+    var existing = (r.filter || []).filter(function (f) {
+      var c = f.criteria || {}, a = f.action || {};
+      return c.query === query && (a.addLabelIds || []).indexOf(labelId) !== -1 && (a.removeLabelIds || []).indexOf('INBOX') !== -1;
+    })[0];
+    if (existing) return { id: existing.id, created: false };
+    var made = await this.call('settings/filters', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ criteria: { query: query }, action: { addLabelIds: [labelId], removeLabelIds: ['INBOX'] } }) });
+    return { id: made.id, created: true };
+  };
+
   function header(headers, name) {
     name = name.toLowerCase();
     for (var i = 0; i < (headers || []).length; i++) if (String(headers[i].name).toLowerCase() === name) return String(headers[i].value || '');

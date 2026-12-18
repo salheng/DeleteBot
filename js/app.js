@@ -1544,19 +1544,39 @@
     show('send');
 
     if (S.dryRun || DEMO || !items.length) { S.folder = S.dryRun ? { dry: true } : DEMO ? { demo: true } : null; runQueue(); }
-    else withSendPermission(function () { setupFolder(runQueue); });
+    else withSendPermission(function () { setupFolder(items.map(function (e) { return e.key; }), runQueue); });
   }
 
-  // Makes (or reuses) the DeleteBot label and filter. If that fails, asks before sending.
-  function setupFolder(then) {
+  /*
+   * Makes (or reuses) the DeleteBot label and two kinds of filter: one for mail sent to the +deletebot address
+   * (our Reply-To), and one per batch of references, for companies that answer the From address instead.
+   * If the label or the first filter fails, asks before sending. A reference filter failing doesn't stop sending.
+   */
+  function setupFolder(refs, then) {
     if (LIMITED || MS()) { S.folder = { limited: true }; return then(); }
-    if (S.folder && S.folder.ok) return then();
     var plus = DB.plusAddress(S.user.email);
+    var fileRefs = function (labelId) {
+      var queries = DB.refFilterQueries(refs);
+      return queries.reduce(function (p, q) {
+        return p.then(function (n) { return S.gmail.ensureQueryFilter(q, labelId).then(function () { return n + 1; }); });
+      }, Promise.resolve(0)).catch(function () { return -1; });
+    };
+    var note = function (made) {
+      if (!$('folderNote')) return;
+      $('folderNote').textContent = (made ? 'Set up' : 'Found') + ' your ' + FOLDER + ' folder. Replies will skip your inbox' +
+        (S.folder.refsFiled === -1 ? ', if they go to ' + plus + '.' : ', including replies to your usual address that keep our reference in the subject.');
+    };
+    if (S.folder && S.folder.ok) {
+      return fileRefs(S.folder.labelId).then(function (n) { if (n === -1) S.folder.refsFiled = -1; note(false); then(); });
+    }
     S.gmail.ensureLabel(FOLDER).then(function (label) {
       return S.gmail.ensureFilter(plus, label.id).then(function (filter) {
-        S.folder = { ok: true, labelCreated: label.created, filterCreated: filter.created, plus: plus };
-        if ($('folderNote')) $('folderNote').textContent = (label.created || filter.created ? 'Set up' : 'Found') + ' your ' + FOLDER + ' folder. Replies to ' + plus + ' will skip your inbox.';
-        then();
+        S.folder = { ok: true, labelId: label.id, labelCreated: label.created, filterCreated: filter.created, plus: plus };
+        return fileRefs(label.id).then(function (n) {
+          S.folder.refsFiled = n;
+          note(label.created || filter.created || n > 0);
+          then();
+        });
       });
     }).catch(function (err) {
       S.folder = { ok: false, error: err && err.message };
@@ -1657,7 +1677,8 @@
   $('retry').onclick = function () {
     if (!S.queue || S.queue.running) return;
     var needToken = !S.dryRun && !DEMO;
-    if (needToken) withSendPermission(function () { setupFolder(runQueue); }); else runQueue();
+    var refs = S.queue.items.map(function (e) { return e.key; });
+    if (needToken) withSendPermission(function () { setupFolder(refs, runQueue); }); else runQueue();
   };
 
   function sendRow(e) {
@@ -1833,7 +1854,9 @@
     if (f.demo) { box.append(el('p', { text: 'In the real thing, replies would go to a DeleteBot folder in your Gmail and skip your inbox.' })); return; }
     if (!f.ok) { box.append(el('p', { text: 'We couldn\u2019t make your DeleteBot folder, so replies will come to your inbox.' })); return; }
     box.append(el('p', null, el('strong', { text: 'Replies skip your inbox. ' }), 'Check your DeleteBot folder, because some companies set a deadline to confirm.'),
-      el('p', { text: 'The filter keeps working after we remove our access. To remove it: in Gmail, open Settings, then See all settings, then Filters and blocked addresses, and delete the filter for ' + plus + '.' }));
+      el('p', { text: (f.refsFiled > 0 ? 'Replies to your usual address go there too, if they keep the reference (like DB-7K2Q9) in the subject. ' : '') +
+        'The filters keep working after we remove our access. To remove them: in Gmail, open Settings, then See all settings, then Filters and blocked addresses, and delete the filter for ' + plus +
+        (f.refsFiled > 0 ? ' and the ones for your DB- references.' : '.') }));
   }
 
   /*

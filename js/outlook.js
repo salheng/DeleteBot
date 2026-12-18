@@ -433,6 +433,7 @@
   // No DeleteBot folder on Outlook yet. The app checks provider before asking for one.
   OutlookClient.prototype.ensureLabel = function () { return Promise.reject(OError('Not available on Outlook', 'unsupported')); };
   OutlookClient.prototype.ensureFilter = function () { return Promise.reject(OError('Not available on Outlook', 'unsupported')); };
+  OutlookClient.prototype.ensureQueryFilter = function () { return Promise.reject(OError('Not available on Outlook', 'unsupported')); };
 
   // Graph takes the same MIME message Gmail does, as standard base64 rather than base64url.
   function urlToStd(raw) {

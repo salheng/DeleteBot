@@ -173,6 +173,20 @@ test('ensureFilter reuses a matching filter or creates one that skips the inbox'
   assert.deepEqual(posted, { criteria: { to: 'alex+deletebot@gmail.com' }, action: { addLabelIds: ['L1'], removeLabelIds: ['INBOX'] } });
 });
 
+test('ensureQueryFilter reuses an identical search filter or creates one that skips the inbox', async () => {
+  let posted = null;
+  const mk = existing => new GmailClient({ getToken: () => 'T', rate: 1000, fetch: async (url, init) => {
+    if (init.method === 'POST') { posted = JSON.parse(init.body); return res(200, { id: 'F3' }); }
+    return res(200, { filter: existing });
+  } });
+  const q = 'subject:("DB-7K2Q9")';
+  const same = [{ id: 'F1', criteria: { query: q }, action: { addLabelIds: ['L1'], removeLabelIds: ['INBOX'] } }];
+  assert.deepEqual(await mk(same).ensureQueryFilter(q, 'L1'), { id: 'F1', created: false });
+  assert.equal(posted, null);
+  assert.deepEqual(await mk([]).ensureQueryFilter(q, 'L1'), { id: 'F3', created: true });
+  assert.deepEqual(posted, { criteria: { query: q }, action: { addLabelIds: ['L1'], removeLabelIds: ['INBOX'] } });
+});
+
 test('read returns headers in order, text and the Message-ID', async () => {
   const g = new GmailClient({ getToken: () => 'T', rate: 1000, fetch: async () => res(200, { id: 'r1', threadId: 't1', internalDate: '5', payload: {
     mimeType: 'text/plain', headers: [{ name: 'Authentication-Results', value: 'mx.google.com; dkim=pass' }, { name: 'Message-ID', value: '<a@b.com>' }, { name: 'Subject', value: 'Re: x [DB-7K2Q9]' }],
