@@ -364,8 +364,6 @@
     this.controller = new AbortController();
     var signal = this.controller.signal, self = this;
     var messages = [], estimates = {}, done = 0;
-    var qs = 'format=metadata&' + HEADERS.map(function (h) { return 'metadataHeaders=' + encodeURIComponent(h); }).join('&') +
-      '&fields=id,threadId,internalDate,payload/headers';
     var list = companies.filter(function (c) { return (c.domains || []).length; });
     var next = 0;
     // Only a few emails per company: the newest, the oldest, and the newest account and order emails.
@@ -384,8 +382,8 @@
       ]);
       if (main.ids.length > picks.length) picks.push(main.ids[main.ids.length - 1]);
       extra.forEach(function (r) { r.ids.forEach(function (m) { if (!picks.some(function (x) { return x.id === m.id; })) picks.push(m); }); });
-      var recs = await Promise.all(picks.map(function (m) { return self.call('messages/' + encodeURIComponent(m.id) + '?' + qs, { method: 'GET' }, signal); }));
-      recs.forEach(function (m) { var rec = toHeaderRecord(m); messages.push(rec); if (onRecord) onRecord(rec); });
+      var recs = await Promise.all(picks.map(function (m) { return self.headerRecord(m.id, signal); }));
+      recs.forEach(function (rec) { messages.push(rec); if (onRecord) onRecord(rec); });
     }
     async function worker() {
       while (next < list.length) {
@@ -399,6 +397,14 @@
     for (var w = 0; w < Math.min(this.concurrency, list.length); w++) workers.push(worker());
     await Promise.all(workers);
     return { messages: messages, estimates: estimates };
+  };
+
+  // Headers of one email as a short record: { id, from, to, subject, date, listUnsubscribe }.
+  // Shared scan code calls this, so the Outlook client can answer it its own way.
+  GmailClient.prototype.headerRecord = async function (id, signal) {
+    var qs = 'format=metadata&' + HEADERS.map(function (h) { return 'metadataHeaders=' + encodeURIComponent(h); }).join('&') +
+      '&fields=id,threadId,internalDate,payload/headers';
+    return toHeaderRecord(await this.call('messages/' + encodeURIComponent(id) + '?' + qs, { method: 'GET' }, signal));
   };
 
   // Full message: headers in message order, plain text, thread. For replies, our Sent mail and the summary.

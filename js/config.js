@@ -6,13 +6,22 @@ window.DELETEBOT_CONFIG = Object.freeze({
   // Authorised JavaScript origin must include http://localhost:8080
   GOOGLE_CLIENT_ID: '407528760650-d1o0gqhore6ear4ob8bobconr9dodkfm.apps.googleusercontent.com',
 
-  // Keep this false. With it off, the whole journey runs and shows what
-  // would have been sent, but nothing is sent. Turn it on yourself.
-  SENDING_ENABLED: false,
+  // >>> Paste your Microsoft app's "Application (client) ID" here, for Outlook. <<<
+  // Register it in Microsoft Entra: "Accounts in any organizational directory and personal
+  // Microsoft accounts", platform "Single-page application", redirect URI
+  // http://localhost:8080/ms-done.html. Delegated permissions: User.Read, Mail.Read, Mail.Send.
+  MICROSOFT_CLIENT_ID: '',
+  // Most Outlook emails to list (newest first). Listing is cheap: 1,000 per request.
+  MAX_OUTLOOK_MESSAGES: 1000000,
 
-  // For testing with sending on: if set, EVERY email goes to this address
-  // instead of the company. Use an address you control.
-  TEST_RECIPIENT: '',
+  // With it off, the whole journey runs and shows what would have been sent,
+  // but nothing is sent. ON FOR TESTING (18 Dec 2026): keep TEST_RECIPIENT set while it's on.
+  SENDING_ENABLED: true,
+
+  // For testing with sending on: if set, EVERY email goes here instead of the company.
+  // 'self' = the address you sign in with (Gmail or Outlook), so no personal address lives in this file.
+  // Set it to '' only when you mean to email the real companies.
+  TEST_RECIPIENT: 'self',
 
   // Limited mode: Gmail's "metadata" permission only. DeleteBot reads senders, subjects
   // and dates, never what's inside, and can't search. So: full scan only, no member

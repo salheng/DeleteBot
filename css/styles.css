@@ -156,6 +156,7 @@ header.wrap{display:flex;justify-content:space-between;align-items:center;gap:16
 .field label{font-weight:700}
 .field small{color:var(--soft);font-size:14px}
 .field input{border:1px solid #8a938f;border-radius:8px;padding:11px 12px;min-height:48px;background:var(--sheet);width:100%}
+.field select{border:1px solid #8a938f;border-radius:8px;padding:11px 12px;min-height:48px;background:var(--sheet);width:100%;font:inherit;color:inherit}
 .err{color:#a1260d;font-weight:650;font-size:14px}
 .signas{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin-top:24px}
 .signas .field{margin-top:0;flex:1 1 260px}
@@ -183,6 +184,7 @@ header.wrap{display:flex;justify-content:space-between;align-items:center;gap:16
 .status.ok{background:var(--keep);padding:1px 6px;border-radius:2px}
 .status.bad{color:#a1260d}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;grid-column:1/-1}
+.btnrow .applink{align-self:center;font-size:14px;padding:6px 2px;color:inherit}
 .btn.sm{min-height:44px;padding:8px 14px;font-size:15px}
 .preview{grid-column:1/-1}
 .preview summary{cursor:pointer;font-weight:650;font-size:14px}

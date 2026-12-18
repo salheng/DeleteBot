@@ -55,6 +55,7 @@
     if (A.LIMITED) { $('connectErr').textContent = 'Checking replies needs full read access, which this build doesn’t ask for.'; return; }
     S = A.fresh();
     S.mode = 'check';
+    S.provider = 'google'; // Check my replies is Gmail only for now
     A.resetShare();
     V = { requests: [], source: '', fakeIgnored: 0, followSent: {}, queue: null, sendClient: null, bounces: 0 };
     if (DEMO) { S.gmail = A.newClient('second'); return run(); }
@@ -469,7 +470,8 @@
     if (A.needShareChoice($('checkShare'))) { $('checkErr').textContent = 'Please answer “Help make DeleteBot better?” first.'; return; }
     var items = list.map(function (req) {
       var t = req.resend ? { threadId: '', inReplyTo: '', references: '' } : threadInfo(req);
-      var to = CFG.TEST_RECIPIENT && !DEMO ? CFG.TEST_RECIPIENT : req.resend ? req.newAddress : req.company.privacyEmail;
+      var test = DEMO ? null : DB.testRecipient(CFG.TEST_RECIPIENT, S.user.email);
+      var to = test !== null ? test : req.resend ? req.newAddress : req.company.privacyEmail;
       var subject = req.resend ? DB.cleanHeader(req.sent.subject) : DB.reSubject(req.sent ? req.sent.subject : DB.subjectFor(req.ask === 'strip' ? 'strip' : 'delete', req.ask === 'guest', req.ref, !!req.company.synthetic));
       return { key: req.ref + ':followup:' + new Date().toISOString().slice(0, 10), req: req, to: to, subject: subject, body: req.follow,
         thread: t, replyTo: DB.replyToList(S.user.email, A.shareAddress()) };
@@ -593,7 +595,8 @@
       btn.disabled = skip.disabled = true;
       var go = function () {
         var q = new DB.SendQueue(missed.map(function (x) {
-          return { key: 'fwd:' + x.msg.id, to: CFG.TEST_RECIPIENT && !DEMO ? CFG.TEST_RECIPIENT : review, subject: 'Fwd: ' + DB.cleanHeader(x.msg.subject), body: forwardBody(x) };
+          var test = DEMO ? null : DB.testRecipient(CFG.TEST_RECIPIENT, S.user.email);
+          return { key: 'fwd:' + x.msg.id, to: test !== null ? test : review, subject: 'Fwd: ' + DB.cleanHeader(x.msg.subject), body: forwardBody(x) };
         }), function (it) {
           if (S.dryRun) return Promise.resolve();
           return S.gmail.send(DB.rawForGmail(it.to, it.subject, it.body));

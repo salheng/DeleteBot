@@ -27,7 +27,9 @@
 
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 
-  var EMAIL_RE = /^[^\s@<>()"',;:\\]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+  // The part before @: letters, digits and . _ + - and a few rarer safe marks. Never ? & = # % / ' or spaces,
+  // which could add a Cc or change a mailto: link.
+  var EMAIL_RE = /^[A-Za-z0-9._+!*^`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
   function isEmail(s) { return EMAIL_RE.test(String(s || '')); }
 
   /* ---------- Senders and domains ---------- */
@@ -429,14 +431,40 @@
     else if (opts.guest) open = who + '\n\nPlease tell me what personal information you hold about me, then delete everything you aren\u2019t legally required to keep, including:';
     else open = who + '\n\nPlease close my account and delete all personal information you aren\u2019t legally required to keep, including:';
 
-    var extra = (opts.extraLines || []).map(cleanLine).filter(Boolean);
+    var pb = (company && company.playbook) || {};
+    var extra = playbookLines(company, pb).concat(opts.extraLines || pb.extraLines || []).map(cleanLine).filter(Boolean);
     var greeting = 'Hi ' + (company ? company.name : 'there') + ' privacy team,';
     return greeting + '\n\n' + open + '\n' + ask.join('\n') +
       (extra.length ? '\n\n' + extra.join('\n\n') : '') +
       '\n\nPlease also stop sending me marketing, and stop sharing my information with third parties for marketing.' +
-      '\n\nIf you have any questions, please ask them all in one reply. If this isn\u2019t enough to find my ' + (opts.guest ? 'details' : 'account') + ', please tell me what you need.' +
+      '\n\nIf you have any questions, please ask them all in one reply. If this isn\u2019t enough to find my ' + (opts.guest ? 'details' : 'account') + ', please tell me what you need. ' +
+      VERIFY_TEXT[VERIFY_TEXT[pb.verify] ? pb.verify : 'email'] +
       '\n\nWhen it\u2019s done, please confirm what you deleted, what you kept, why you kept it and when it will be deleted.' +
       '\n\nThanks,\n' + name;
+  }
+
+  /*
+   * One go: lines built from the company's playbook in data/companies.json, taken from its own privacy policy.
+   *   alsoCovers: loyalty programs and sub-brands that share the same customer record (never sister companies on our list)
+   *   keepsByLaw: what the policy says it must keep by law, so they can keep only that
+   *   a company with both an email and a form is asked to treat the email as the form request
+   */
+  var VERIFY_TEXT = {
+    email: 'If you need to confirm it\u2019s me, please send a code or link to this email address rather than asking for ID documents.',
+    'sign in': 'If you need to confirm it\u2019s me, I can sign in to my account, or you can send a code or link to this email address.',
+    phone: 'If you need to call me to confirm it\u2019s me, please email first so I know the call is really from you.'
+  };
+
+  function listJoin(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+  function playbookLines(company, pb) {
+    var out = [];
+    var also = (pb.alsoCovers || []).map(cleanLine).filter(Boolean).slice(0, 5);
+    if (also.length) out.push('Please include any details you hold for me through ' + listJoin(also) + '.');
+    var law = cleanLine(pb.keepsByLaw);
+    if (law) out.push('I understand you may need to keep some ' + law + '. Please keep only what the law requires, and delete the rest.');
+    if (company && company.privacyEmail && company.requestFormUrl) out.push('If you usually take these requests through your online form, please treat this email as that request.');
+    return out;
   }
 
   function cleanLine(s) { return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim(); }
@@ -469,6 +497,18 @@
    * opts.replyTo: list of addresses; opts.inReplyTo / opts.references: Message-IDs, to stay in a thread.
    */
   var MSGID_RE = /^<[^<>\s@]+@[^<>\s@]+>$/;
+  /*
+   * Test setting: where every email goes instead of the company. null means the setting is off.
+   * 'self' means the signed-in address, so a test never needs a personal address in config.js.
+   * If 'self' is set but the address isn't known yet, this returns '', which buildMime refuses: never the company.
+   */
+  function testRecipient(setting, userEmail) {
+    var v = String(setting || '').trim();
+    if (!v) return null;
+    if (v.toLowerCase() === 'self') return isEmail(userEmail) ? cleanHeader(userEmail) : '';
+    return v;
+  }
+
   function buildMime(to, subject, body, opts) {
     opts = opts || {};
     to = cleanHeader(to);
@@ -707,8 +747,35 @@
   }
 
   function mailtoHref(to, subject, body) {
-    if (!isEmail(to)) return '';
+    if (!isEmail(to) || /[?&=#%\s]/.test(to)) return '';
     return 'mailto:' + to + '?subject=' + encodeURIComponent(cleanHeader(subject)) + '&body=' + encodeURIComponent(body);
+  }
+
+  /* ---------- Email providers (for people who pick companies themselves) ---------- */
+
+  // A guess from the address. People can change it. Work addresses on Microsoft 365 or Google
+  // Workspace can't be told apart from the domain, so those are 'app' (their own email app).
+  var PROVIDERS = {
+    gmail: { name: 'Gmail', open: 'Open in Gmail' },
+    outlook: { name: 'Outlook.com or Hotmail', open: 'Open in Outlook' },
+    yahoo: { name: 'Yahoo Mail', open: 'Open in Yahoo Mail' },
+    app: { name: 'My email app (iCloud, Apple Mail, Outlook app, others)', open: 'Open in email app' }
+  };
+  function providerFor(email) {
+    var d = String(email || '').toLowerCase().split('@')[1] || '';
+    if (/^(gmail|googlemail)\.com$/.test(d)) return 'gmail';
+    if (/^(outlook|hotmail|live|msn|passport)\.(com|com\.au|co\.uk|net|[a-z]{2})$/.test(d)) return 'outlook';
+    if (/^(yahoo\.(com|com\.au|co\.uk|[a-z]{2})|ymail\.com|rocketmail\.com|aol\.com)$/.test(d)) return d === 'aol.com' ? 'app' : 'yahoo';
+    return 'app';
+  }
+  // Link that opens a new email, filled in, in the person's webmail. Only ever a link they press.
+  function composeHref(provider, to, subject, body) {
+    if (!isEmail(to)) return '';
+    var su = encodeURIComponent(cleanHeader(subject)), b = encodeURIComponent(body), t = encodeURIComponent(to);
+    if (provider === 'gmail') return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + t + '&su=' + su + '&body=' + b;
+    if (provider === 'outlook') return 'https://outlook.live.com/mail/0/deeplink/compose?to=' + t + '&subject=' + su + '&body=' + b;
+    if (provider === 'yahoo') return 'https://compose.mail.yahoo.com/?to=' + t + '&subject=' + su + '&body=' + b;
+    return mailtoHref(to, subject, body);
   }
 
   /*
@@ -758,8 +825,9 @@
     findMemberNumber: findMemberNumber, hasSavedCardHint: hasSavedCardHint, htmlToText: htmlToText, luhn: luhn,
     classify: classify, RULES: RULES, RULE_YEARS: RULE_YEARS, newRules: newRules, ruleFor: ruleFor, applyRules: applyRules, ruleExempt: ruleExempt, DEFAULT_CHOICE: DEFAULT_CHOICE,
     factsFor: factsFor, factState: factState,
-    draft: draft, withTag: withTag, subjectFor: subjectFor, TAG_LINE: TAG_LINE,
+    draft: draft, withTag: withTag, subjectFor: subjectFor, TAG_LINE: TAG_LINE, playbookLines: playbookLines, VERIFY_TEXT: VERIFY_TEXT, testRecipient: testRecipient,
     buildMime: buildMime, rawForGmail: rawForGmail, b64url: b64url, mailtoHref: mailtoHref,
+    PROVIDERS: PROVIDERS, providerFor: providerFor, composeHref: composeHref,
     SendQueue: SendQueue, choiceFromSubject: choiceFromSubject,
     makeRef: makeRef, refIn: refIn, plusAddress: plusAddress, replyToList: replyToList, topFive: topFive,
     formatSummary: formatSummary, parseSummary: parseSummary, trustedSummary: trustedSummary, SUMMARY_SUBJECT: SUMMARY_SUBJECT,

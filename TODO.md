@@ -77,7 +77,37 @@ Last run: 108 unit tests, 229 browser checks, all passing (`node --test tests/*.
 ## 8. Seeding script
 - [ ] Loads made-up emails into a test Gmail with gmail.insert (written, not run)
 
+## 9. Other email providers
+- [x] Outlook scan through Microsoft Graph, in the browser: Microsoft sign-in in a pop-up (code + PKCE, no secret, no refresh token), token in memory only
+- [x] Permissions: User.Read and Mail.Read at sign-in, Mail.Send only when the person presses Send
+- [x] Lists the mailbox once (1,000 per request) and answers the scan's searches from that list; unsubscribe header checked once per sending address; attachment names only for sent emails with attachments; a few full emails per company for member numbers
+- [x] Sending through Graph, with the same no-double-sending queue
+- [x] Microsoft can't revoke tokens: the page drops its copy, says it runs out on its own (within 90 minutes) and links to account.microsoft.com/privacy/app-access and myapplications.microsoft.com
+- [x] Yahoo, iCloud and others: no scan (IMAP-only, would need a relay server that sees email content). The picker has "Send them with": Gmail, Outlook.com, Yahoo Mail or My email app, guessed from the address
+- [x] Unit tests (tests/outlook.test.js) and browser checks (tests/browser/outlook-e2e.js) with a pretend Graph
+- [ ] Outlook DeleteBot folder: make it with mail folders and an inbox rule
+- [ ] Summary and check-ins on Outlook: the service needs a Microsoft ID token path (it only checks Google's now)
+- [ ] Check my replies on Outlook: the summary trust check relies on Gmail's Authentication-Results header
+- [ ] Test on a real Outlook.com mailbox and a real Microsoft 365 work or school mailbox
+- [ ] Microsoft publisher verification
+
+## 10. One-go emails from each company's own policy (18 Dec)
+- [x] Read all 150 privacy policies with an automated reader: 70 read, 80 blocked (403/429/bot checks/JS-only). Record: research/policies-2026-12-18.json
+- [x] 15 new confirmed contacts (Woolworths, Zip, Gumtree, Linkt, Red Energy, MECCA, Macquarie, Up, IKEA, Dropbox, Netflix, Strava, Airbnb, Snapchat, PlayStation) and 9 request forms (LinkedIn, Snapchat, Pinterest, Disney+, Dropbox, Tinder, Hinge, Steam, PlayStation): 51 of 150 could then be contacted (was 30)
+- [x] Playbook per company: linked programs on the same record (never sister companies on our list), what it says it keeps by law, how it confirms identity
+- [x] Email adds: linked programs, "keep only what the law requires", treat this email as your form request (email + form companies), confirm it's me by a code or link to this address, not ID documents
+- [x] 5 delete-it-yourself links (Spotify, Dropbox, Strava, Snapchat, LinkedIn), not tried by us, so the site says "may be faster"
+- [x] Tests: 7 new unit tests (every email under 2,000 characters as a mail link, no em dashes, no ID words)
+- [x] Second pass: Ray White, Nintendo, Nike addresses; BIG W and Boost Mobile from their group policies; carsales and Microsoft forms; Snug, Australia Post, ING confirmed word for word. 57 of 150 can now be contacted
+- [x] CommBank: myprivacyrequest@cba.com.au is for UK and EEA residents only, so it was removed. CommBank now shows as "no contact yet"
+- [ ] Check by hand in a browser (sites refuse automated readers): about 65 companies, listed in research/policies-2026-12-18.json ("blocked": true, not in round2)
+- [ ] One look each to confirm (address seen only in a summary, past the reader's limit): Cotton On, Country Road, Aussie Broadband, Spotify, Discord, Pinterest, Zoom, Samsung, Bumble, Canva, Booking.com (round2.stillSummaryOnly)
+- [ ] Super Retail Group (rebel, Supercheap Auto, BCF): the privacy email on superretailgroup.com.au/privacy is hidden by Cloudflare; read it in a browser
+- [ ] Lawyer check of the new lines (keeps by law, verification, form wording)
+
 ## Waiting on you
+- [ ] Microsoft app registration (Entra) and its client ID for MICROSOFT_CLIENT_ID
+- [ ] Test Outlook accounts: one Outlook.com or Hotmail, one Microsoft 365 work or school
 - [ ] Review address, domain, sending address, DNS, test Gmail accounts
 - [ ] Approve costs: Amazon SES (about US$0.10 per 1,000 emails), Cloudflare (likely free; paid plan US$5/month)
 - [ ] Time a scan on a real inbox

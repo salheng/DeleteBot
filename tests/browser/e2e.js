@@ -194,8 +194,8 @@ async function storageEmpty(page) {
     await page.fill('#m-kmart', 'KM 9988');
     await page.fill('#pSearch', 'uber');
     await page.check('#p-uber');
-    await page.fill('#pSearch', 'woolworths');
-    check(await page.$eval('#p-woolworths', i => i.disabled), 'no-contact company cannot be picked');
+    await page.fill('#pSearch', 'officeworks');
+    check(await page.$eval('#p-officeworks', i => i.disabled), 'no-contact company cannot be picked');
     await page.screenshot({ path: SHOTS + '/5-pick-phone.png', fullPage: true });
     await page.click('#pickNext');
     await page.waitForSelector('#review:not([hidden])');

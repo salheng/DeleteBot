@@ -65,10 +65,17 @@
       edits: {}, tagOn: true, queue: null, sentKeys: {}, manualDone: {}, refs: {}, estimates: {},
       folder: null, sumOn: true, checkin: null, summaryResult: null,
       token: null, tokenExpires: 0, gmail: null, scanning: false, revoked: null, dryRun: false,
+      provider: S && S.provider || 'google',
       rules: DB.newRules()
     };
   }
   fresh();
+
+  // Which mailbox is connected. Gmail and Outlook share every screen; these words change.
+  function MS() { return S.provider === 'microsoft'; }
+  function MAIL() { return MS() ? 'Outlook' : 'Gmail'; }
+  function CO() { return MS() ? 'Microsoft' : 'Google'; }
+  function SENT_BOX() { return MS() ? 'Sent Items' : 'Sent'; }
 
   /* ---------- Screens ---------- */
 
@@ -218,7 +225,8 @@
   }
   if (CFG.TEST_RECIPIENT && !DEMO) {
     $('testBar').hidden = false;
-    $('testBar').textContent = 'Test setting on: every email goes to ' + CFG.TEST_RECIPIENT + ', not to the companies.';
+    $('testBar').textContent = 'Test setting on: every email goes to ' +
+      (String(CFG.TEST_RECIPIENT).trim().toLowerCase() === 'self' ? 'the address you sign in with' : CFG.TEST_RECIPIENT) + ', not to the companies.';
   }
 
   /* ---------- Company list ---------- */
@@ -265,8 +273,44 @@
 
   var readClient = null, sendClient = null, onSendGranted = null;
 
+  // One sign-in at a time. Each gets a number; an answer from one that is no longer current is ignored
+  // and its key thrown away. The buttons that start a sign-in are off while one is open.
+  var signSeq = 0, signing = 0, signSafety = null, gReadId = 0, gSendId = 0;
+  function beginSignIn(safetyMs) {
+    var id = ++signSeq;
+    signing = id;
+    clearTimeout(signSafety);
+    // In case a sign-in window never answers, the buttons come back after a while.
+    signSafety = setTimeout(function () { if (signing === id) { signing = 0; paintSigning(); } }, safetyMs);
+    paintSigning();
+    return id;
+  }
+  // true if this sign-in is still the current one.
+  function finishSignIn(id) {
+    if (signing === id) { signing = 0; clearTimeout(signSafety); paintSigning(); }
+    return id === signSeq;
+  }
+  function paintSigning() {
+    var on = !!signing;
+    $('connect').disabled = on; $('connectMs').disabled = on; $('confSend').disabled = on;
+    $('retry').disabled = on || !!(S.queue && S.queue.running);
+  }
+  // Gets rid of a key we won't use: Google's is cancelled; Microsoft can't cancel one, so we just forget it.
+  function dropToken(provider, t) {
+    if (!t || provider === 'microsoft' || DEMO) return;
+    try { google.accounts.oauth2.revoke(t, function () {}); } catch (e) { /* it runs out on its own */ }
+  }
+  // Takes a new key. A key held for the other provider is dropped first, so it can never be sent to the wrong one.
+  function takeToken(provider, t, expiresIn) {
+    if (S.token && S.provider !== provider) dropToken(S.provider, S.token);
+    S.provider = provider;
+    S.token = t;
+    S.tokenExpires = Date.now() + (expiresIn || 3600) * 1000;
+  }
+
   function tokenError(where) {
     return function (err) {
+      if (!finishSignIn(where === 'read' ? gReadId : gSendId)) return;
       var t = err && err.type;
       var msg = t === 'popup_failed_to_open' ? 'Your browser blocked the Google window. Allow pop-ups for this page and try again.' :
         t === 'popup_closed' ? 'The Google window closed before you finished. Nothing was shared.' :
@@ -279,7 +323,7 @@
   function connectGmail() {
     $('connectErr').textContent = '';
     resetShare();
-    if (DEMO) { startScan(); return; }
+    if (DEMO) { S.provider = 'google'; startScan(); return; }
     if (!CFG.GOOGLE_CLIENT_ID) {
       $('connectErr').textContent = "This copy of DeleteBot isn't set up for Gmail yet (there's no Google client ID in js/config.js). You can still pick companies yourself.";
       return;
@@ -294,27 +338,67 @@
         client_id: CFG.GOOGLE_CLIENT_ID,
         scope: READ_SCOPE,
         callback: function (resp) {
+          if (!finishSignIn(gReadId)) { dropToken('google', resp.access_token); return; }
           if (resp.error) { $('connectErr').textContent = "Google didn't give access, so nothing was read."; return; }
           if (!google.accounts.oauth2.hasGrantedAllScopes(resp, READ_SCOPE)) {
-            S.token = resp.access_token; revoke();
+            dropToken('google', resp.access_token);
             problem('DeleteBot needs to read your email', "You didn't tick the box that lets DeleteBot read your email, so it can't look for companies. Nothing was read.", 'If you try again, tick the box that lets DeleteBot view your email. Or pick companies yourself.');
             return;
           }
-          S.token = resp.access_token;
-          S.tokenExpires = Date.now() + (resp.expires_in || 3600) * 1000;
+          takeToken('google', resp.access_token, resp.expires_in);
           if (BENCH) runBench(); else startScan();
         },
         error_callback: tokenError('read')
       });
     }
+    gReadId = beginSignIn(3 * 60000);
     readClient.requestAccessToken();
   }
-  $('connect').onclick = connectGmail;
+  $('connect').onclick = function () { if (!signing) connectGmail(); };
+
+  /* ---------- Microsoft sign-in (Outlook.com, Hotmail, Live, Microsoft 365). Token in memory only. ---------- */
+
+  var MS_READ = 'User.Read Mail.Read';
+  var MS_SEND = 'User.Read Mail.Read Mail.Send';
+  function msError(err, where) {
+    var t = err && err.type;
+    var msg = t === 'popup_blocked' ? 'Your browser blocked the Microsoft window. Allow pop-ups for this page and try again.' :
+      t === 'popup_closed' ? 'The Microsoft window closed before you finished. Nothing was shared.' :
+      t === 'denied' ? (where === 'read' ? "You didn't allow access, so nothing was read." : "You didn't allow sending, so nothing was sent.") :
+      t === 'admin' ? 'Your work or school account needs an administrator to approve DeleteBot first. You can pick companies yourself instead.' :
+      t === 'timeout' ? 'The Microsoft window was open too long. Try again.' :
+      "Microsoft sign-in didn't work. Try again.";
+    return msg;
+  }
+  function connectOutlook() {
+    $('connectErr').textContent = '';
+    resetShare();
+    if (DEMO) { S.provider = 'google'; startScan(); return; }
+    if (!CFG.MICROSOFT_CLIENT_ID) {
+      $('connectErr').textContent = "This copy of DeleteBot isn't set up for Outlook yet (there's no Microsoft client ID in js/config.js). You can still pick companies yourself.";
+      return;
+    }
+    var id = beginSignIn(11 * 60000);
+    window.MsLogin.signIn({ clientId: CFG.MICROSOFT_CLIENT_ID, scopes: MS_READ, selectAccount: true }).then(function (t) {
+      if (!finishSignIn(id)) return; // an older sign-in: its key is simply forgotten
+      if (!window.MsLogin.hasScope(t.scope, 'Mail.Read')) {
+        problem('DeleteBot needs to read your email', "Microsoft didn't give permission to read your email, so we couldn't look for companies. Nothing was read.", 'If you try again, allow DeleteBot to read your email. Or pick companies yourself.');
+        return;
+      }
+      takeToken('microsoft', t.accessToken, t.expiresIn);
+      startScan();
+    }, function (err) {
+      if (!finishSignIn(id) || (err && err.type === 'busy')) return;
+      $('connectErr').textContent = msError(err, 'read');
+    });
+  }
+  $('connectMs').onclick = function () { if (!signing) connectOutlook(); };
 
   function setConn() {
     var on = !!S.token || (DEMO && S.mode === 'gmail' && S.revoked == null);
     $('conn').hidden = !on;
-    $('connText').textContent = on ? (DEMO ? 'Demo inbox connected' : 'Gmail connected') + (S.user.email ? ': ' + S.user.email : '') : '';
+    $('connText').textContent = on ? (DEMO ? 'Demo inbox connected' : MAIL() + ' connected') + (S.user.email ? ': ' + S.user.email : '') : '';
+    $('disconnect').textContent = 'Disconnect ' + (DEMO ? 'Gmail' : MAIL());
   }
 
   // Revokes the token. cb(true) only when Google confirms it.
@@ -325,6 +409,8 @@
     S.token = null; setConn();
     if (!t) return cb(null);
     var expired = Date.now() > S.tokenExpires;
+    // Microsoft gives apps no way to cancel an access token. We drop our copy; it runs out on its own.
+    if (MS()) { S.revoked = false; S.msDropped = true; return cb(false, expired); }
     var done = false;
     var timer = setTimeout(function () { if (!done) { done = true; S.revoked = false; cb(false, expired); } }, 10000);
     try {
@@ -347,6 +433,7 @@
   // Last try if the page is closed while connected.
   window.addEventListener('pagehide', function () {
     if (!S.token) return;
+    if (MS()) { S.token = null; return; }
     try {
       fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', mode: 'no-cors', keepalive: true,
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'token=' + encodeURIComponent(S.token) });
@@ -358,6 +445,7 @@
     if (S.gmail && S.scanning) S.gmail.stop();
     revoke(function (ok) {
       flash(ok ? 'Gmail disconnected. DeleteBot can no longer read or send your email.' :
+        MS() ? 'Outlook disconnected. We deleted our access key from this page. Microsoft doesn\u2019t let apps cancel it early, so it runs out on its own within 90 minutes. To remove DeleteBot now, see your Microsoft account\u2019s app permissions.' :
         "We couldn't confirm Gmail was disconnected. Remove DeleteBot at myaccount.google.com/permissions to be sure.");
       if (!$('scan').hidden) show('start');
       if (!$('send').hidden) setSendButtons();
@@ -368,6 +456,7 @@
 
   function newClient(which) {
     if (DEMO) return DEMO.gmail(which);
+    if (MS()) return new window.OutlookClient({ getToken: function () { return S.token; }, concurrency: 4, max: CFG.MAX_OUTLOOK_MESSAGES || 1e6 });
     return new window.GmailClient({ getToken: function () { return S.token; }, concurrency: CFG.CONCURRENCY || 8, rate: CFG.REQUESTS_PER_SECOND || 35, headersOnly: LIMITED });
   }
 
@@ -482,7 +571,7 @@
     }).then(function (p) {
       S.user.email = String(p.emailAddress || '').toLowerCase();
       setConn();
-      if (LIMITED) {
+      if (LIMITED && !MS()) {
         return S.gmail.scanHeaders(CFG.MAX_MESSAGES || 10000, function (pr) {
           S.scan.total = pr.listed; S.scan.accounted = pr.read;
           liveProgress();
@@ -498,6 +587,7 @@
       $('liveSub').textContent = firstStep;
       S.scan.known = known.length;
       S.doneCo = {};
+      if (MS()) S.gmail.onListed = function (n) { $('liveSub').textContent = 'Listing your emails: ' + n.toLocaleString('en-AU'); };
       return S.gmail.scanCompanies(known, CFG.PER_COMPANY || 6, function (pr) {
         $('liveSub').textContent = firstStep + ': ' + pr.done + ' of ' + pr.total;
         setBar(pr.done / pr.total * 0.1);
@@ -675,10 +765,10 @@
       text = n ? 'That’s everyone we found. Let’s clean it up.' : 'We checked every email and didn’t find any businesses.';
     } else {
       $('liveSub').textContent = checked + ' checked';
-      var why = sc.stopped ? 'You stopped the scan' : sc.error && sc.error.code === 'rate' ? 'Gmail asked us to stop' : sc.error && sc.error.code === 'auth' ? 'Google ended our access' :
-        sc.error && sc.error.code === 'network' ? 'We lost touch with Gmail' : sc.error ? 'Something went wrong' : 'We reached our limit';
+      var why = sc.stopped ? 'You stopped the scan' : sc.error && sc.error.code === 'rate' ? MAIL() + ' asked us to stop' : sc.error && sc.error.code === 'auth' ? CO() + ' ended our access' :
+        sc.error && sc.error.code === 'network' ? 'We lost touch with ' + MAIL() : sc.error ? 'Something went wrong' : 'We reached our limit';
       text = why + ' after checking ' + checked + '. This list isn’t complete.' +
-        (sc.error && !sc.stopped ? ' (Gmail said: ' + String(sc.error.message || 'unknown error').slice(0, 120) + ')' : '');
+        (sc.error && !sc.stopped ? ' (' + MAIL() + ' said: ' + String(sc.error.message || 'unknown error').slice(0, 120) + ')' : '');
     }
     $('findLine').textContent = '';
     $('liveDoneText').textContent = text;
@@ -713,10 +803,10 @@
       'Message id times matched real dates: ' + ((r.idCheck || {}).ok || 0) + ' of ' + ((r.idCheck || {}).n || 0) + ' checked',
       'Searches that missed the email that led to them: ' + (r.notCovered || 0),
       'Emails skipped as unreadable: ' + (r.skipped || 0),
-      'Times Gmail asked us to slow down: ' + (st.slowdowns || 0) + (st.slowdowns ? ' (' + Object.keys(st.reasons || {}).map(function (k) { return k + ' x' + st.reasons[k]; }).join(', ') + ')' : ''),
+      'Times ' + MAIL() + ' asked us to slow down: ' + (st.slowdowns || 0) + (st.slowdowns ? ' (' + Object.keys(st.reasons || {}).map(function (k) { return k + ' x' + st.reasons[k]; }).join(', ') + ')' : ''),
       'Slowest speed: ' + Math.round(st.slowestRate || 0) + ' requests a second, speed at the end: ' + Math.round((S.gmail && S.gmail.rate) || 0),
-      'Time spent paused for Gmail: ' + Math.round((st.pausedMs || 0) / 1000) + ' s, timed waits Gmail asked for: ' + (st.penalties || 0),
-      'Gmail\u2019s message: ' + (st.message || 'none'),
+      'Time spent paused for ' + MAIL() + ': ' + Math.round((st.pausedMs || 0) / 1000) + ' s, timed waits Gmail asked for: ' + (st.penalties || 0),
+      MAIL() + '\u2019s message: ' + (st.message || 'none'),
       'Requests per second allowed: ' + (CFG.REQUESTS_PER_SECOND || 35) + ', readers at once: ' + (CFG.CONCURRENCY || 8)
     ].join('\n');
   }
@@ -814,11 +904,11 @@
 
   function scanProblem(err) {
     var code = err && err.code;
-    if (code === 'auth') problem('Gmail access ended', 'Google stopped our access before the scan finished. This happens if access expires or you removed it.', 'Nothing was saved. Try again, or pick companies yourself.');
-    else if (code === 'scope') problem('DeleteBot needs to read your email', "Google didn't give permission to read your email, so we couldn't look for companies.", 'If you try again, tick the box that lets DeleteBot view your email.');
-    else if (code === 'rate') problem('Gmail is busy', 'Gmail asked us to slow down and kept saying no, even after we slowed right down. Wait a few minutes and try again.', "We've disconnected Gmail. Nothing was saved. (Gmail said: " + err.message.replace(/^Gmail is busy \(|\)$/g, '') + ')');
-    else if (code === 'network') problem('Connection problem', "We lost touch with Gmail part way through. Check your connection and try again.", "We've disconnected Gmail. Nothing was saved.");
-    else problem('Something went wrong', "The scan stopped because of an error. We've disconnected Gmail and nothing was saved.", 'Try again, or pick companies yourself. (' + ((err && err.message) || 'unknown error') + ')');
+    if (code === 'auth') problem(MAIL() + ' access ended', CO() + ' stopped our access before the scan finished. This happens if access expires or you removed it.', 'Nothing was saved. Try again, or pick companies yourself.');
+    else if (code === 'scope') problem('DeleteBot needs to read your email', CO() + " didn't give permission to read your email, so we couldn't look for companies.", 'If you try again, tick the box that lets DeleteBot view your email.');
+    else if (code === 'rate') problem(MAIL() + ' is busy', MAIL() + ' asked us to slow down and kept saying no, even after we slowed right down. Wait a few minutes and try again.', "We've disconnected " + MAIL() + ". Nothing was saved. (" + MAIL() + " said: " + err.message.replace(/^(Gmail|Outlook) is busy \(|\)$/g, '') + ')');
+    else if (code === 'network') problem('Connection problem', "We lost touch with " + MAIL() + " part way through. Check your connection and try again.", "We've disconnected " + MAIL() + ". Nothing was saved.");
+    else problem('Something went wrong', "The scan stopped because of an error. We've disconnected " + MAIL() + " and nothing was saved.", 'Try again, or pick companies yourself. (' + ((err && err.message) || 'unknown error') + ')');
   }
 
   function when(ts) {
@@ -944,11 +1034,28 @@
   function startManual() {
     fresh();
     S.mode = 'manual';
+    S.provider = 'google'; // the picker's words and summary are the Gmail ones; a failed Outlook try mustn't change them
     $('pName').value = ''; $('pEmail').value = ''; $('pSearch').value = '';
+    S.sendVia = 'app'; S.viaChosen = false; paintVia();
     dataReady.then(renderPick);
     show('pick');
   }
   $('manual').onclick = startManual;
+
+  // Which webmail opens each email. Guessed from the address until the person picks one.
+  function paintVia() {
+    var sel = clear($('pVia'));
+    Object.keys(DB.PROVIDERS).forEach(function (k) {
+      sel.appendChild(el('option', { value: k, text: DB.PROVIDERS[k].name, selected: k === S.sendVia }));
+    });
+    sel.value = S.sendVia;
+  }
+  $('pEmail').addEventListener('input', function () {
+    if (S.viaChosen) return;
+    S.sendVia = DB.providerFor(DB.cleanHeader($('pEmail').value));
+    $('pVia').value = S.sendVia;
+  });
+  $('pVia').addEventListener('change', function () { S.sendVia = $('pVia').value; S.viaChosen = true; });
   $('pickBack').onclick = function () { show('start'); };
 
   function renderPick() {
@@ -1223,9 +1330,14 @@
     return S.refs[r.id];
   }
   function subjectFor(r) { return DB.subjectFor(r.choice, r.group === 'guest', refFor(r), !!r.forgotten); }
-  function replyTo() { return S.mode === 'gmail' ? DB.replyToList(S.user.email, shareAddress()) : []; }
+  function replyTo() {
+    if (S.mode !== 'gmail') return [];
+    if (MS()) { var share = shareAddress(); return share && DB.isEmail(share) ? [S.user.email, share] : []; }
+    return DB.replyToList(S.user.email, shareAddress());
+  }
   function recipient(r) {
-    if (S.mode === 'gmail' && CFG.TEST_RECIPIENT && !DEMO) return CFG.TEST_RECIPIENT;
+    var test = DEMO ? null : DB.testRecipient(CFG.TEST_RECIPIENT, S.user.email);
+    if (S.mode === 'gmail' && test !== null) return test;
     return r.company.privacyEmail;
   }
   function toLine(r) {
@@ -1305,6 +1417,9 @@
     $('tag').checked = S.tagOn;
     S.dryRun = S.mode === 'gmail' && !DEMO && !CFG.SENDING_ENABLED;
     $('confExtras').hidden = S.mode !== 'gmail';
+    // The summary and check-ins confirm the address with a Google sign-in, so they're Gmail only for now.
+    $('sumOnRow').hidden = $('checkinQ').hidden = MS();
+    if (MS()) { S.sumOn = false; S.checkin = 'no'; }
     if (!S.scanning) $('confErr').textContent = '';
     paintWho();
     $('sumOn').checked = S.sumOn;
@@ -1316,10 +1431,10 @@
       $('confNote').textContent = "Next you'll send each one from your own email app, or paste it into the company's form.";
       $('confSend').textContent = 'Get them ready';
     } else {
-      $('confTitle').textContent = 'Send ' + plural(nEmail, 'email', 'emails') + ' from your Gmail?';
+      $('confTitle').textContent = 'Send ' + plural(nEmail, 'email', 'emails') + ' from your ' + MAIL() + '?';
       $('confNote').textContent = DEMO ? 'This is the demo, so nothing is really sent.' :
-        S.dryRun ? "Sending is switched off in this build. You'll see exactly what would have been sent, and nothing leaves your Gmail." :
-          'Google will ask you to allow sending. DeleteBot sends one at a time from your address, then disconnects.';
+        S.dryRun ? "Sending is switched off in this build. You'll see exactly what would have been sent, and nothing leaves your " + MAIL() + "." :
+          CO() + ' will ask you to allow sending. DeleteBot sends one at a time from your address, then disconnects.';
       $('confSend').textContent = S.dryRun ? 'Show what would be sent' : 'Send ' + plural(nEmail, 'email', 'emails');
     }
     $('confirm').showModal();
@@ -1400,12 +1515,12 @@
       return { key: refFor(r), companyId: r.id, row: r, to: recipient(r), subject: subjectFor(r), body: finalBody(r), replyTo: replyTo() };
     });
     S.queue = new DB.SendQueue(items, sendOne);
-    if (!LIMITED && items.length) box.appendChild(el('p', { class: 'note', id: 'folderNote', text: S.dryRun ?
+    if (!LIMITED && !MS() && items.length) box.appendChild(el('p', { class: 'note', id: 'folderNote', text: S.dryRun ?
       'Sending is off, so we didn\u2019t touch your Gmail. When it\u2019s on, we first make a Gmail label called ' + FOLDER + ' and a filter that moves email sent to ' + DB.plusAddress(S.user.email) + ' into it, skipping your inbox.' :
       'First we set up your ' + FOLDER + ' folder in Gmail, so replies skip your inbox.' }));
     S.queue.items.forEach(function (e) { box.appendChild(sendRow(e)); });
     formRows.forEach(function (r) { box.appendChild(manualRow(r)); });
-    $('sendTitle').textContent = S.dryRun ? 'What would be sent' : DEMO ? 'Sending (demo)' : 'Sending from your Gmail';
+    $('sendTitle').textContent = S.dryRun ? 'What would be sent' : DEMO ? 'Sending (demo)' : 'Sending from your ' + MAIL();
     $('sendLede').textContent = S.dryRun ? 'Sending is switched off in this build. Each email below shows exactly what would have gone. Nothing was sent.' :
       'One at a time. Keep this page open until it finishes.';
     show('send');
@@ -1416,7 +1531,7 @@
 
   // Makes (or reuses) the DeleteBot label and filter. If that fails, asks before sending.
   function setupFolder(then) {
-    if (LIMITED) { S.folder = { limited: true }; return then(); }
+    if (LIMITED || MS()) { S.folder = { limited: true }; return then(); }
     if (S.folder && S.folder.ok) return then();
     var plus = DB.plusAddress(S.user.email);
     S.gmail.ensureLabel(FOLDER).then(function (label) {
@@ -1453,6 +1568,25 @@
   // Asks Google for send permission. Must run straight from a button press.
   function withSendPermission(then) {
     if (DEMO || S.dryRun) return then();
+    if (signing) return;
+    if (MS()) {
+      var id = beginSignIn(11 * 60000);
+      window.MsLogin.signIn({ clientId: CFG.MICROSOFT_CLIENT_ID, scopes: MS_SEND, loginHint: S.user.email }).then(function (t) {
+        if (!finishSignIn(id) || !MS()) return;
+        if (!window.MsLogin.hasScope(t.scope, 'Mail.Send')) {
+          $('sendErr').textContent = "You didn't allow sending, so nothing was sent. Press Try again to allow it, or Finish to stop.";
+          setSendButtons(true);
+          return;
+        }
+        takeToken('microsoft', t.accessToken, t.expiresIn);
+        setConn();
+        then();
+      }, function (err) {
+        if (!finishSignIn(id) || (err && err.type === 'busy')) return;
+        $('sendErr').textContent = msError(err, 'send'); setSendButtons(true);
+      });
+      return;
+    }
     if (!(window.google && google.accounts && google.accounts.oauth2)) { $('sendErr').textContent = "Google's sign-in isn't loaded. Check your connection and try again."; setSendButtons(); return; }
     onSendGranted = then;
     if (!sendClient) {
@@ -1460,14 +1594,14 @@
         client_id: CFG.GOOGLE_CLIENT_ID, scope: LIMITED ? SEND_SCOPE : [SEND_SCOPE, LABELS_SCOPE, SETTINGS_SCOPE].join(' '), include_granted_scopes: true,
         hint: S.user.email || undefined,
         callback: function (resp) {
+          if (!finishSignIn(gSendId) || MS()) { dropToken('google', resp.access_token); return; }
           if (resp.error || !google.accounts.oauth2.hasGrantedAllScopes(resp, SEND_SCOPE)) {
-            if (resp.access_token) S.token = resp.access_token;
+            if (resp.access_token) takeToken('google', resp.access_token, resp.expires_in);
             $('sendErr').textContent = "You didn't allow sending, so nothing was sent. Press Try again to allow it, or Finish to stop.";
             setSendButtons(true);
             return;
           }
-          S.token = resp.access_token;
-          S.tokenExpires = Date.now() + (resp.expires_in || 3600) * 1000;
+          takeToken('google', resp.access_token, resp.expires_in);
           setConn();
           var fn = onSendGranted; onSendGranted = null;
           if (fn) fn();
@@ -1475,6 +1609,7 @@
         error_callback: tokenError('send')
       });
     }
+    gSendId = beginSignIn(3 * 60000);
     sendClient.requestAccessToken();
   }
 
@@ -1497,7 +1632,7 @@
     var running = S.queue && S.queue.running;
     var c = S.queue ? S.queue.counts() : { failed: 0 };
     $('retry').hidden = !(c.failed || permissionFailed);
-    $('retry').disabled = !!running;
+    $('retry').disabled = !!running || !!signing;
     $('retry').textContent = permissionFailed && !c.failed ? 'Try again' : 'Try the failed ones again';
     $('toDone').disabled = !!running;
   }
@@ -1533,8 +1668,13 @@
     var c = r.company, subject = subjectFor(r), body = finalBody(r), idn = 'done-' + r.id;
     var acts = el('div', { class: 'btnrow' });
     if (c.privacyEmail) {
-      var href = DB.mailtoHref(c.privacyEmail, subject, body);
-      acts.appendChild(el('a', { class: 'btn sm', href: href, text: 'Open in email app' }));
+      var via = S.mode === 'manual' && DB.PROVIDERS[S.sendVia] ? S.sendVia : 'app';
+      var href = DB.composeHref(via, c.privacyEmail, subject, body);
+      // Webmail opens in a new tab; the email app link stays a plain mailto.
+      acts.appendChild(el('a', via === 'app' ? { class: 'btn sm', href: href, text: DB.PROVIDERS.app.open } :
+        { class: 'btn sm', href: href, target: '_blank', rel: 'noreferrer', text: DB.PROVIDERS[via].open }));
+      // Webmail compose links aren't documented and have dropped the address or text before, so offer the email app too.
+      if (via !== 'app') acts.appendChild(el('a', { class: 'applink', href: DB.composeHref('app', c.privacyEmail, subject, body), text: 'Or open in email app' }));
       acts.appendChild(copyBtn('Copy address', c.privacyEmail));
       acts.appendChild(copyBtn('Copy subject', subject));
     } else {
@@ -1625,7 +1765,7 @@
       $('doneLede').textContent = n ? 'Replies will come to your email.' : "You haven't ticked any as sent. Go back and send them, or start again.";
     } else {
       $('doneTitle').textContent = plural(n, 'company', 'companies') + ' asked';
-      $('doneLede').textContent = 'Replies will come to your Gmail. Check your Sent folder to see what went.';
+      $('doneLede').textContent = 'Replies will come to your ' + MAIL() + '. Check your ' + SENT_BOX() + ' folder to see what went.';
     }
 
     // What was (or would have been) sent, for the record on this page only.
@@ -1648,11 +1788,14 @@
     });
 
     paintFolder();
-    if (S.summaryCtx) paintSummaryBox(S.summaryCtx); else { $('summaryBox').hidden = false; clear($('summaryBox')).append(el('p', { text: 'Removing our Gmail access first\u2026' })); }
+    if (S.summaryCtx) paintSummaryBox(S.summaryCtx); else { $('summaryBox').hidden = false; clear($('summaryBox')).append(el('p', { text: 'Removing our ' + MAIL() + ' access first\u2026' })); }
     paintFinish();
-    $('watchText').textContent = S.mode === 'gmail' && S.folder && (S.folder.ok || S.folder.dry || S.folder.demo) ?
+    var hasFolder = S.mode === 'gmail' && S.folder && (S.folder.ok || S.folder.dry || S.folder.demo);
+    // No DeleteBot folder for Outlook, the picker or limited Gmail: replies land in the inbox.
+    $('watchHead').textContent = hasFolder ? 'Watch your DeleteBot folder' : 'Watch your inbox';
+    $('watchText').textContent = hasFolder ?
       'Replies skip your inbox. Check your DeleteBot folder, because some companies set a deadline to confirm. Allow about 30 days, then come back and press Check my replies.' :
-      'Replies come straight to you. Allow about 30 days.' + (S.mode === 'gmail' && !LIMITED ? ' Then come back and press Check my replies.' : '');
+      'Replies come straight to you. Allow about 30 days.' + (S.mode === 'gmail' && !LIMITED && !MS() ? ' Then come back and press Check my replies.' : '');
 
     var share = $('shareText');
     clear(share);
@@ -1777,7 +1920,16 @@
     if (S.mode !== 'gmail') { box.hidden = true; return; }
     box.hidden = false;
     if (DEMO) { box.textContent = 'In the real thing, your Gmail access would end here.'; return; }
-    if (S.token) { box.textContent = 'Disconnecting Gmail…'; return; }
+    if (S.token) { box.textContent = 'Disconnecting ' + MAIL() + '…'; return; }
+    if (MS()) {
+      box.className = 'revoke bad';
+      box.append(el('strong', { text: 'We deleted our Outlook access key from this page. ' }),
+        'Microsoft doesn\u2019t let apps cancel access early, so the key keeps working for up to 90 minutes, though nothing here uses it. To remove DeleteBot now, go to ',
+        el('a', { href: window.MsLogin.PERMISSIONS_PERSONAL, target: '_blank', rel: 'noreferrer', text: 'your Microsoft account\u2019s app permissions' }),
+        ' (Outlook.com and Hotmail) or ',
+        el('a', { href: window.MsLogin.PERMISSIONS_WORK, target: '_blank', rel: 'noreferrer', text: 'My Apps' }), ' (work or school).');
+      return;
+    }
     if (S.revoked) { box.append(el('strong', { text: 'Gmail access is gone. ' }), 'DeleteBot can no longer read or send your email.' + (S.revokeChecked ? ' We checked: the old access no longer works.' : '')); return; }
     box.className = 'revoke bad';
     box.append(el('strong', { text: "We couldn't confirm Gmail access was removed. " }),

@@ -254,3 +254,75 @@ test('rules set many businesses at once, and never touch hand choices or sensiti
   DB.applyRules(rows, rules, NOW);
   assert.equal(ch('dating'), 'delete');
 });
+
+/* ---------- one go: emails shaped by each company's own privacy policy ---------- */
+
+const byId = id => companies.find(c => c.id === id);
+const draftFor = (id, choice, info) => { const c = byId(id); return DB.draft(c, DB.factsFor(c, Object.assign({ scanned: true }, info), USER), choice, USER, {}); };
+
+test('linked programs from the policy are named so one email covers them', () => {
+  assert.match(draftFor('coles', 'delete'), /\n\nPlease include any details you hold for me through Liquorland, First Choice Liquor, Vintage Cellars and Coles Online\.\n\n/);
+  assert.match(draftFor('myer', 'strip'), /through MYER one\./);
+  assert.doesNotMatch(draftFor('kmart', 'delete'), /Please include any details/);
+});
+
+test('linked programs never name another company on our list', () => {
+  const names = new Set(companies.map(c => c.name.toLowerCase()));
+  for (const c of companies) for (const a of c.playbook.alsoCovers) assert.ok(!names.has(a.toLowerCase()), c.id + ': ' + a);
+});
+
+test('what the policy says it must keep by law is named, and only that is kept', () => {
+  assert.match(draftFor('commbank', 'strip'), /I understand you may need to keep some records under anti-money laundering and tax law\. Please keep only what the law requires, and delete the rest\./);
+  assert.match(draftFor('telstra', 'delete'), /customer details for 2 years after an account closes/);
+  assert.doesNotMatch(draftFor('coles', 'delete'), /I understand you may need to keep/);
+});
+
+test('a company with both an email and a form is asked to treat the email as the form request', () => {
+  assert.match(draftFor('ticketmaster', 'delete'), /please treat this email as that request/);
+  assert.doesNotMatch(draftFor('coles', 'delete'), /treat this email as that request/);
+});
+
+test('identity: a code or link to this address by default, never ID documents sent by us', () => {
+  assert.match(draftFor('coles', 'delete'), /please send a code or link to this email address rather than asking for ID documents\./);
+  assert.match(draftFor('tpg-telecom', 'delete'), /I can sign in to my account/);
+  assert.match(draftFor('zip', 'delete'), /please email first so I know the call is really from you\./);
+});
+
+test('every company email stays short enough for a mail link, with plain punctuation', () => {
+  for (const c of companies) {
+    for (const choice of ['strip', 'delete']) {
+      const b = DB.withTag(DB.draft(c, DB.factsFor(c, { scanned: true, member: 'AB123456', orders: 2, marketing: true, savedCard: true }, USER), choice, USER, {}), true);
+      const link = 'mailto:' + c.privacyEmail + '?subject=' + encodeURIComponent(DB.subjectFor(choice)) + '&body=' + encodeURIComponent(b);
+      assert.ok(link.length < 2000, c.id + ' ' + choice + ': mail link is ' + link.length + ' chars');
+      assert.doesNotMatch(b, /\u2014/, c.id + ': no em dashes');
+      assert.doesNotMatch(b, /passport|licen[cs]e|medicare|birth/i, c.id);
+    }
+  }
+});
+
+test('playbooks: read from the policy or marked as still to check, never customer details', () => {
+  for (const c of companies) {
+    const p = c.playbook;
+    assert.equal(p.templateVersion, 2, c.id);
+    assert.ok(['email', 'sign in', 'phone'].includes(p.verify), c.id);
+    if (p.policyRead) { assert.match(p.policyRead, /^https:\/\//, c.id); assert.equal(p.lastReviewed, '2026-12-18', c.id); }
+    else assert.equal(p.lastReviewed, null, c.id);
+    assert.doesNotMatch(JSON.stringify(p), /@|\d{6,}/, c.id + ': no addresses or numbers in the playbook');
+  }
+});
+
+/* ---------- test recipient ---------- */
+
+test('test recipient: off when empty, a fixed address, or self = the signed-in address', () => {
+  assert.equal(DB.testRecipient('', 'alex@example.com'), null);
+  assert.equal(DB.testRecipient('  ', 'alex@example.com'), null);
+  assert.equal(DB.testRecipient('tester@example.com', 'alex@example.com'), 'tester@example.com');
+  assert.equal(DB.testRecipient('self', 'alex@example.com'), 'alex@example.com');
+  assert.equal(DB.testRecipient(' SELF ', 'alex@example.com'), 'alex@example.com');
+});
+
+test('test recipient: self before sign-in is empty and can never be sent, so nothing falls through to a company', () => {
+  assert.equal(DB.testRecipient('self', ''), '');
+  assert.equal(DB.testRecipient('self', 'not an address\r\nBcc: x@evil.com'), '');
+  assert.throws(() => DB.buildMime(DB.testRecipient('self', ''), 'Subject', 'Body'), /Not a valid recipient/);
+});

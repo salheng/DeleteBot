@@ -1,0 +1,1147 @@
+{
+  "about": "What each company’s own privacy policy said on 18 Dec 2026, read by an automated reader. blocked: the site refused the reader; check by hand in a browser. privacyEmailUnconfirmed: seen only in a summary of the page, not verbatim; confirm before use. Source for the playbooks in data/companies.json.",
+  "companies": [
+    {
+      "id": "coles",
+      "policyUrl": "https://www.colesgroup.com.au/public/",
+      "lastUpdated": null,
+      "privacyEmail": "privacy@coles.com.au",
+      "requestFormUrl": null,
+      "inAccountDelete": null,
+      "phone": "1800 061 562",
+      "preferredRoute": "email, phone or post to Coles Privacy Officer",
+      "verification": null,
+      "alsoCovers": [
+        "Coles Supermarkets",
+        "Coles Online",
+        "Coles Financial Services",
+        "Liquorland",
+        "First Choice",
+        "Vintage Cellars",
+        "Coles Express"
+      ],
+      "retention": null,
+      "responseTime": null,
+      "quotes": [
+        "Queries regarding privacy should be directed to the Coles Privacy Officer"
+      ]
+    },
+    {
+      "id": "kmart",
+      "blocked": true
+    },
+    {
+      "id": "target",
+      "policyUrl": "https://www.target.com.au/privacy-policy",
+      "lastUpdated": "2026-12",
+      "privacyEmail": "privacyofficer@target.com.au",
+      "alsoCovers": [
+        "Flybuys",
+        "OnePass"
+      ],
+      "note": "may keep data after you leave Flybuys"
+    },
+    {
+      "id": "the-good-guys",
+      "policyUrl": "https://www.thegoodguys.com.au/privacy-policy",
+      "lastUpdated": "2026-12",
+      "privacyEmail": "privacy@thegoodguys.com.au",
+      "verify": [
+        "proof of identity"
+      ],
+      "alsoCovers": [
+        "Gold Services Extras",
+        "StoreCash"
+      ]
+    },
+    {
+      "id": "aldi",
+      "policyUrl": "https://www.aldi.com.au/privacy-policy/",
+      "privacyEmail": "dataprotection@aldi.com.au",
+      "verify": [
+        "proof of identity"
+      ],
+      "respond": "usually within 30 days"
+    },
+    {
+      "id": "endeavour",
+      "policyUrl": "https://www.endeavourgroup.com.au/privacy-at-endeavour-group/privacy-policy",
+      "lastUpdated": "2026-11",
+      "privacyEmail": "privacysupport@edg.com.au",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "Dan Murphy's",
+        "BWS",
+        "My Dan's",
+        "Langtons",
+        "ALH pubs (pub+ app)"
+      ],
+      "respond": "30 days"
+    },
+    {
+      "id": "marley-spoon",
+      "policyUrl": "https://marleyspoon.com.au/privacy",
+      "privacyEmail": "contact@marleyspoon.com.au"
+    },
+    {
+      "id": "ticketmaster",
+      "policyUrl": "https://privacy.ticketmaster.com.au/privacy-policy",
+      "lastUpdated": "2026-12-16",
+      "privacyEmail": "privacy@ticketmaster.com.au",
+      "requestFormUrl": "https://privacyportal.onetrust.com/webform/ba6f9c5b-dda5-43bd-bac4-4e06afccd928/9a08cb77-3fb6-4ef6-bbf5-322245d5d218",
+      "inAccountDelete": null,
+      "phone": null,
+      "preferredRoute": "OneTrust webform or email",
+      "verification": "Please use the email associated with your account so we can locate your personal information.",
+      "alsoCovers": [
+        "Live Nation"
+      ],
+      "retention": "Account deleted within a maximum of 90 days; purchase info kept where law requires",
+      "responseTime": "45 days (US section)",
+      "quotes": [
+        "The right to delete or erase your account cannot be made where you have a ticket or transaction for a future event"
+      ]
+    },
+    {
+      "id": "oztix",
+      "policyUrl": "https://www.oztix.com.au/legal/privacy-policy/",
+      "lastUpdated": "2026-12-10",
+      "privacyEmail": "privacy@oztix.com.au",
+      "verify": [
+        "identity check"
+      ]
+    },
+    {
+      "id": "crown-melbourne",
+      "policyUrl": "https://www.crownresorts.com.au/privacy-policy",
+      "privacyEmail": "privacymanager@crownmelbourne.com.au",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "Crown Rewards"
+      ],
+      "law": "Casino Control Act and AML/CTF Act records",
+      "respond": "30 days"
+    },
+    {
+      "id": "crown-sydney",
+      "policyUrl": "https://www.crownresorts.com.au/privacy-policy",
+      "privacyEmail": "privacymanager@crownsydney.com.au",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "Crown Rewards"
+      ],
+      "law": "Casino Control Act and AML/CTF Act records",
+      "respond": "30 days"
+    },
+    {
+      "id": "crown-perth",
+      "policyUrl": "https://www.crownresorts.com.au/privacy-policy",
+      "privacyEmail": "privacy@crownperth.com.au",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "Crown Rewards"
+      ],
+      "law": "Casino Control Act and AML/CTF Act records",
+      "respond": "30 days"
+    },
+    {
+      "id": "telstra",
+      "policyUrl": "https://www.telstra.com.au/privacy",
+      "lastUpdated": "2026-12-05",
+      "privacyEmail": "privacy@online.telstra.com.au",
+      "requestFormUrl": "https://www.telstra.com.au/forms/request-customer-account-information",
+      "inAccountDelete": null,
+      "phone": "1800 039 059",
+      "preferredRoute": "form, phone or email",
+      "verification": "Only the Account Owner or an authorised person; may take further steps to verify your identity",
+      "alsoCovers": [
+        "Telstra Energy",
+        "Boost Mobile",
+        "Belong"
+      ],
+      "retention": "Customer name, address and identification information must be held for 2 years after the closure of the relevant account",
+      "responseTime": "acknowledge within 5 business days, aim for 30 days",
+      "quotes": []
+    },
+    {
+      "id": "tpg-telecom",
+      "policyUrl": "https://www.tpgtelecom.com.au/privacy",
+      "lastUpdated": "2026-12-05",
+      "privacyEmail": "privacy@tpgtelecom.com.au",
+      "requestFormUrl": "https://www.tpgtelecom.com.au/sites/default/files/2023-03/Personal-Information-Request-Form-TPGTelecom.pdf",
+      "verify": [
+        "sign in"
+      ],
+      "alsoCovers": [
+        "Vodafone",
+        "TPG",
+        "iiNet",
+        "Lebara",
+        "Felix",
+        "Internode",
+        "Kogan Mobile",
+        "Kogan Internet"
+      ],
+      "law": "telecommunications data retention",
+      "note": "marketing may continue up to 13 months after the agreement ends unless you opt out"
+    },
+    {
+      "id": "belong",
+      "blocked": true,
+      "note": "site offline for maintenance; Telstra policy covers Belong"
+    },
+    {
+      "id": "uber",
+      "policyUrl": "https://www.uber.com/legal/en/document/?name=privacy-notice&country=australia&lang=en",
+      "lastUpdated": "2026-12-04",
+      "requestFormUrl": "https://help.uber.com/riders/article/submit-a-privacy-inquiry?nodeId=489292a2-27ce-42f5-9a47-d4dd017559fd",
+      "inAccount": "Account > Settings > Privacy > Delete account (summary, unconfirmed)",
+      "alsoCovers": [
+        "Uber Eats",
+        "Uber One"
+      ],
+      "blockers": "outstanding credit or unresolved dispute (summary)",
+      "respond": "within 90 days of deletion request (summary)"
+    },
+    {
+      "id": "hoyts",
+      "policyUrl": "https://www.hoyts.com.au/privacy-policy",
+      "route": "post: Customer Service, The HOYTS Corporation Pty Ltd, PO Box 110 Sydney NSW 2001, or contact page https://www.hoyts.com.au/contact-us",
+      "alsoCovers": [
+        "HOYTS Rewards"
+      ],
+      "law": "unless we need to keep it for legal reasons"
+    },
+    {
+      "id": "snug",
+      "policyUrl": "https://snug.com/privacy",
+      "privacyEmailUnconfirmed": "privacy@snug.com",
+      "inAccount": "delete your account, Snug profile or rental profile from your user account (summary)",
+      "verify": [
+        "identity check"
+      ],
+      "law": "tenancy law for rental applications"
+    },
+    {
+      "id": "lj-hooker",
+      "policyUrl": "https://www.ljhooker.com.au/privacy-policy",
+      "lastUpdated": "2026-10-28",
+      "privacyEmail": "compliance@ljhooker.com",
+      "verify": [
+        "proof of identity"
+      ]
+    },
+    {
+      "id": "australia-post",
+      "policyUrl": "https://auspost.com.au/privacy",
+      "lastUpdated": "2026-10-20",
+      "privacyEmailUnconfirmed": "privacy@auspost.com.au",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "MyPost",
+        "Parcel Lockers"
+      ],
+      "law": "Archives Act 1983",
+      "respond": "30 days"
+    },
+    {
+      "id": "commbank",
+      "policyUrl": "https://www.commbank.com.au/support/privacy.html",
+      "lastUpdated": "2026-12-10",
+      "privacyEmail": "myprivacyrequest@cba.com.au",
+      "privacyEmailNote": "per model summary, UK/EEA requests; not verbatim",
+      "requestFormUrl": null,
+      "inAccountDelete": null,
+      "phone": "13 2221",
+      "preferredRoute": "branch, NetBank, phone, access form PDF",
+      "verification": null,
+      "alsoCovers": [
+        "CommSec",
+        "Commonwealth Private"
+      ],
+      "retention": "up to 7 years after you stop being a customer (UK/EEA appendix)",
+      "responseTime": "30 days",
+      "quotes": []
+    },
+    {
+      "id": "ing",
+      "policyUrl": "https://www.ing.com.au/privacy.html",
+      "lastUpdated": "2026-12-01",
+      "privacyEmailUnconfirmed": "privacyaccessrequests.au@ing.com",
+      "verify": [
+        "identity check"
+      ],
+      "law": "AML/CTF and tax records"
+    },
+    {
+      "id": "nab",
+      "policyUrl": "https://www.nab.com.au/common/privacy-policy",
+      "lastUpdated": "2026-12-10",
+      "requestFormUrl": "https://www.nab.com.au/privacy/access-form",
+      "route": "access form (PDF), 13 22 65 or branch; no privacy email",
+      "law": "AML/CTF, tax and company law"
+    },
+    {
+      "id": "anz",
+      "policyUrl": "https://www.anz.com.au/privacy/centre/policy/",
+      "route": "phone 13 13 14; no privacy email",
+      "law": "kept where required by law",
+      "respond": "14 to 30 days"
+    },
+    {
+      "id": "nib",
+      "policyUrl": "https://www.nib.com.au/legal/privacy-policy",
+      "lastUpdated": "2026-12-10",
+      "privacyEmail": "privacyofficer@nib.com.au",
+      "alsoCovers": [
+        "nib Thrive",
+        "Honeysuckle Health"
+      ],
+      "law": "kept as required by law"
+    },
+    {
+      "id": "monash-ivf",
+      "policyUrl": "https://monashivf.com/privacy-policy/",
+      "lastUpdated": "2026-09-01",
+      "privacyEmail": "privacy.officer@monashivfgroup.com",
+      "alsoCovers": [
+        "Repromed",
+        "Monash Ultrasound for Women",
+        "Sydney Ultrasound for Women"
+      ],
+      "law": "medical records kept at least 7 years",
+      "respond": "usually within 30 days"
+    },
+    {
+      "id": "woolworths",
+      "policyUrl": "https://www.woolworthsgroup.com.au/au/en/privacy/policy-documents/privacy-policy.html",
+      "lastUpdated": "2026-11-30",
+      "privacyEmail": "privacy@woolworths.com.au",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "Everyday Rewards",
+        "Everyday Insurance",
+        "Everyday Mobile",
+        "Healthylife",
+        "MILKRUN",
+        "Metro"
+      ],
+      "note": "online services offline after cyber incident until the new year"
+    },
+    {
+      "id": "bigw",
+      "blocked": true,
+      "note": "Woolworths Group policy covers BIG W"
+    },
+    {
+      "id": "jbhifi",
+      "blocked": true
+    },
+    {
+      "id": "harvey-norman",
+      "blocked": true
+    },
+    {
+      "id": "bunnings",
+      "policyUrl": "https://www.bunnings.com.au/privacy-policy",
+      "lastUpdated": "2026-12",
+      "privacyEmail": "privacy@bunnings.com.au",
+      "alsoCovers": [
+        "Tool Kit Depot",
+        "Beaumont Tiles",
+        "Flybuys",
+        "OnePass"
+      ],
+      "respond": "30 days (credit policy)"
+    },
+    {
+      "id": "officeworks",
+      "blocked": true
+    },
+    {
+      "id": "myer",
+      "policyUrl": "https://www.myer.com.au/content/privacy",
+      "privacyEmail": "myer.privacy@myer.com.au",
+      "altEmail": "privacy.accessrequests@myer.com.au (access requests)",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "MYER one"
+      ]
+    },
+    {
+      "id": "david-jones",
+      "policyUrl": "https://www.davidjones.com/information/privacy-and-security",
+      "privacyEmail": "privacy@davidjones.com.au",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "David Jones Rewards"
+      ],
+      "note": "DJ credit card is Latitude's, separate policy"
+    },
+    {
+      "id": "the-iconic",
+      "blocked": true
+    },
+    {
+      "id": "catch",
+      "blocked": true
+    },
+    {
+      "id": "kogan",
+      "blocked": true
+    },
+    {
+      "id": "chemist-warehouse",
+      "policyUrl": "https://www.chemistwarehouse.com.au/help-centre/terms-and-policies/privacy-policy",
+      "lastUpdated": "2026-12",
+      "verify": [
+        "identity check"
+      ],
+      "law": "dispensing and immunisation records",
+      "note": "email hidden by Cloudflare obfuscation"
+    },
+    {
+      "id": "priceline",
+      "blocked": true
+    },
+    {
+      "id": "flybuys",
+      "blocked": true
+    },
+    {
+      "id": "qantas",
+      "blocked": true
+    },
+    {
+      "id": "jetstar",
+      "blocked": true
+    },
+    {
+      "id": "virgin-australia",
+      "blocked": true
+    },
+    {
+      "id": "webjet",
+      "policyUrl": "https://www.webjet.com.au/about/privacy/",
+      "lastUpdated": "2025-11",
+      "verify": [
+        "identity check before deletion"
+      ],
+      "note": "DPO email hidden by Cloudflare; phone +613 9828 9500",
+      "respond": "30 days"
+    },
+    {
+      "id": "flight-centre",
+      "blocked": true
+    },
+    {
+      "id": "doordash",
+      "blocked": true
+    },
+    {
+      "id": "menulog",
+      "blocked": true
+    },
+    {
+      "id": "hellofresh",
+      "blocked": true
+    },
+    {
+      "id": "ticketek",
+      "blocked": true
+    },
+    {
+      "id": "optus",
+      "blocked": true
+    },
+    {
+      "id": "canva",
+      "blocked": true
+    },
+    {
+      "id": "afterpay",
+      "blocked": true,
+      "policyUrl": "https://www.afterpay.com/en-AU/privacy-policy",
+      "lastUpdated": "2026-12-10"
+    },
+    {
+      "id": "zip",
+      "policyUrl": "https://zip.co/au/privacy",
+      "lastUpdated": "2026-12-08",
+      "privacyEmail": "privacy@zip.co",
+      "verify": [
+        "phone call to confirm identity"
+      ],
+      "law": "kept after closure for outstanding balances, disputes and fraud prevention",
+      "respond": "usually within 30 days"
+    },
+    {
+      "id": "westpac",
+      "policyUrl": "https://www.westpac.com.au/privacy/privacy-statement/",
+      "lastUpdated": "2026-12",
+      "route": "write to Privacy Officer, Reply Paid 5265, Sydney NSW 2001 (summary)",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "St.George",
+        "Bank of Melbourne",
+        "BankSA"
+      ],
+      "law": "AML/CTF and tax records"
+    },
+    {
+      "id": "st-george",
+      "policyUrl": "https://www.stgeorge.com.au/privacy/privacy-statement",
+      "lastUpdated": "2026-12",
+      "route": "write to Privacy Officer, Reply Paid 5265, Sydney NSW 2001 (summary)",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "Westpac",
+        "Bank of Melbourne",
+        "BankSA"
+      ],
+      "law": "AML/CTF and tax records"
+    },
+    {
+      "id": "bendigo-bank",
+      "policyUrl": "https://www.bendigobank.com.au/privacy-policy/full-privacy-policy/",
+      "lastUpdated": "2026-11",
+      "generalEmail": "ContactUs@bendigoadelaide.com.au",
+      "law": "AML/CTF records"
+    },
+    {
+      "id": "macquarie",
+      "policyUrl": "https://www.macquarie.com.au/privacy-and-cookies/privacy-statement.html",
+      "lastUpdated": "2026-12",
+      "privacyEmail": "privacy@macquarie.com",
+      "note": "say which: access, correction, deletion",
+      "law": "AML/CTF, tax and Corporations Act records"
+    },
+    {
+      "id": "up-bank",
+      "policyUrl": "https://www.up.com.au/privacy/up-privacy/",
+      "lastUpdated": "2026-12-08",
+      "privacyEmail": "privacy@up.com.au",
+      "route": "in-app Talk to Us, 1300 002 258 or email",
+      "law": "account data kept 7 years after you leave"
+    },
+    {
+      "id": "medibank",
+      "blocked": true
+    },
+    {
+      "id": "bupa",
+      "blocked": true,
+      "policyUrl": "https://www.bupa.com.au/help/privacy-and-security-trust-centre/privacy"
+    },
+    {
+      "id": "hcf",
+      "blocked": true
+    },
+    {
+      "id": "aami",
+      "policyUrl": "https://www.aami.com.au/privacy",
+      "route": "Suncorp Group policy; 13 22 44"
+    },
+    {
+      "id": "suncorp",
+      "blocked": true,
+      "policyUrl": "https://www.suncorp.com.au/about-us/legal/privacy.html"
+    },
+    {
+      "id": "nrma",
+      "blocked": true
+    },
+    {
+      "id": "racv",
+      "policyUrl": "https://www.racv.com.au/about-racv/corporate-governance/legal/privacy-charter.html",
+      "lastUpdated": "2026-12-09",
+      "requestFormUrl": "https://www.racv.com.au/contact-us/enquire-online.html",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "RACV membership",
+        "RACV Insurance",
+        "RACV Finance"
+      ],
+      "respond": "14 to 30 days"
+    },
+    {
+      "id": "budget-direct",
+      "blocked": true
+    },
+    {
+      "id": "youi",
+      "policyUrl": "https://www.youi.com.au/documents/privacy-policy",
+      "lastUpdated": "2026-12-05",
+      "complaintsEmail": "complaints@youi.com",
+      "route": "phone 13 9684 or post Privacy Officer, PO Box 849, Buddina QLD 4575",
+      "verify": [
+        "identity check"
+      ]
+    },
+    {
+      "id": "agl",
+      "blocked": true
+    },
+    {
+      "id": "origin",
+      "blocked": true
+    },
+    {
+      "id": "energyaustralia",
+      "policyUrl": "https://www.energyaustralia.com.au/privacy",
+      "lastUpdated": "2026-12-02",
+      "route": "post to Privacy Officer, Locked Bag 14060, Melbourne City Mail Centre VIC 8001 (summary)",
+      "verify": [
+        "identity check"
+      ]
+    },
+    {
+      "id": "red-energy",
+      "policyUrl": "https://www.redenergy.com.au/legal/privacy-policy/red-energy-privacy-policy",
+      "lastUpdated": "2026-12-09",
+      "privacyEmail": "privacyofficer@redenergy.com.au",
+      "inAccount": "Red Energy app: Delete Your Profile (deletes the online profile only, not the energy account)",
+      "law": "credit information kept for periods required by law"
+    },
+    {
+      "id": "aussie-broadband",
+      "policyUrl": "https://www.aussiebroadband.com.au/legal/privacy-policy/",
+      "privacyEmailUnconfirmed": "privacy@aussiebb.com.au",
+      "law": "telecommunications law"
+    },
+    {
+      "id": "amaysim",
+      "blocked": true
+    },
+    {
+      "id": "boost-mobile",
+      "blocked": true,
+      "note": "Boost is a Telstra brand; Telstra policy lists Boost"
+    },
+    {
+      "id": "foxtel",
+      "blocked": true
+    },
+    {
+      "id": "stan",
+      "blocked": true
+    },
+    {
+      "id": "seek",
+      "blocked": true
+    },
+    {
+      "id": "domain",
+      "blocked": true
+    },
+    {
+      "id": "rea",
+      "blocked": true
+    },
+    {
+      "id": "ray-white",
+      "blocked": true
+    },
+    {
+      "id": "gumtree",
+      "policyUrl": "https://help.gumtree.com.au/AU/articles/en_US/KB_Article/Gumtree-Privacy-Policy-AU",
+      "lastUpdated": "2026-10-12",
+      "privacyEmail": "privacy@gumtreegroup.com.au",
+      "requestFormUrl": "https://help.gumtree.com.au/AU",
+      "alsoCovers": [
+        "Carsguide",
+        "Autotrader"
+      ],
+      "respond": "30 days"
+    },
+    {
+      "id": "carsales",
+      "blocked": true
+    },
+    {
+      "id": "airtasker",
+      "policyUrl": "https://www.airtasker.com/privacy",
+      "lastUpdated": "2026-12-12",
+      "inAccount": "delete your account (support article 'How do I delete my Airtasker account')",
+      "note": "email obfuscated"
+    },
+    {
+      "id": "hipages",
+      "blocked": true
+    },
+    {
+      "id": "event-cinemas",
+      "policyUrl": "https://www.eventcinemas.com.au/terms/Privacy",
+      "lastUpdated": "2026-06",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "Cinebuzz Rewards",
+        "Rydges",
+        "QT"
+      ],
+      "note": "email obfuscated; post Privacy Officer, EVT Ltd, 478 George Street, Sydney NSW 2000"
+    },
+    {
+      "id": "dymocks",
+      "blocked": true
+    },
+    {
+      "id": "booktopia",
+      "policyUrl": "https://www.booktopia.com.au/helpCentre?p=policies&o=privacy",
+      "route": "customer service: Message Centre, chat or phone",
+      "law": "order records"
+    },
+    {
+      "id": "rebel",
+      "blocked": true
+    },
+    {
+      "id": "supercheap-auto",
+      "blocked": true
+    },
+    {
+      "id": "bcf",
+      "blocked": true
+    },
+    {
+      "id": "cotton-on",
+      "policyUrl": "https://cottonon.com/AU/privacy-policy.html",
+      "privacyEmailUnconfirmed": "privacyofficer@cottonon.com",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "Cotton On Body",
+        "Cotton On Kids",
+        "Rubi",
+        "Factorie",
+        "Typo",
+        "Supre"
+      ]
+    },
+    {
+      "id": "country-road",
+      "policyUrl": "https://www.countryroad.com.au/policies/privacy-policy",
+      "privacyEmailUnconfirmed": "privacymanager@countryroadgroup.com.au",
+      "verify": [
+        "identity check"
+      ]
+    },
+    {
+      "id": "adore-beauty",
+      "blocked": true
+    },
+    {
+      "id": "mecca",
+      "policyUrl": "https://www.mecca.com/en-au/policies/privacy-policy/",
+      "lastUpdated": "2025-12-03",
+      "privacyEmail": "privacyofficer@mecca.com.au",
+      "verify": [
+        "proof of identity"
+      ],
+      "alsoCovers": [
+        "Beauty Loop"
+      ],
+      "respond": "generally within 30 days"
+    },
+    {
+      "id": "petbarn",
+      "policyUrl": "https://www.petbarn.com.au/privacy-policy",
+      "lastUpdated": "2026-12-10",
+      "inAccount": "Petbarn app settings: delete account (also cancels Friends for Life)",
+      "alsoCovers": [
+        "Friends for Life",
+        "Healthy Pets Plus",
+        "Greencross Vets"
+      ],
+      "law": "vet records",
+      "note": "email obfuscated"
+    },
+    {
+      "id": "amart",
+      "blocked": true
+    },
+    {
+      "id": "temple-webster",
+      "blocked": true
+    },
+    {
+      "id": "linkt",
+      "policyUrl": "https://www.linkt.com.au/legal/policies/transurban-privacy-policy.html",
+      "lastUpdated": "2026-12-04",
+      "privacyEmail": "privacy@transurban.com",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "Transurban"
+      ]
+    },
+    {
+      "id": "dominos",
+      "blocked": true
+    },
+    {
+      "id": "sportsbet",
+      "blocked": true
+    },
+    {
+      "id": "specsavers",
+      "blocked": true
+    },
+    {
+      "id": "hotdoc",
+      "blocked": true
+    },
+    {
+      "id": "amazon",
+      "blocked": true
+    },
+    {
+      "id": "ebay",
+      "blocked": true
+    },
+    {
+      "id": "paypal",
+      "blocked": true
+    },
+    {
+      "id": "apple",
+      "blocked": true
+    },
+    {
+      "id": "microsoft",
+      "blocked": true
+    },
+    {
+      "id": "netflix",
+      "policyUrl": "https://help.netflix.com/legal/privacy",
+      "lastUpdated": "2026-04-10",
+      "privacyEmail": "privacy@netflix.com",
+      "inAccount": "Cancel membership, then ask to delete the account (help: https://help.netflix.com/en/node/126558, unread)",
+      "verify": [
+        "verified request"
+      ]
+    },
+    {
+      "id": "spotify",
+      "policyUrl": "https://www.spotify.com/au/legal/privacy-policy/",
+      "lastUpdated": "2026-06-12",
+      "privacyEmailUnconfirmed": "privacy@spotify.com",
+      "inAccount": "Close account at https://www.spotify.com/account/close/",
+      "fasterUrl": "https://www.spotify.com/account/close/",
+      "blockers": "you lose purchased audiobooks and live tickets"
+    },
+    {
+      "id": "disney-plus",
+      "policyUrl": "https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/",
+      "lastUpdated": "2025-09-30",
+      "requestFormUrl": "https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/data-subject-rights-portal/",
+      "inAccount": "Delete your MyDisney account at https://my.disney.com/",
+      "alsoCovers": [
+        "MyDisney",
+        "Hulu",
+        "ESPN"
+      ]
+    },
+    {
+      "id": "meta",
+      "partial": true,
+      "policyUrl": "https://www.facebook.com/privacy/policy",
+      "lastUpdated": "2026-07-23"
+    },
+    {
+      "id": "linkedin",
+      "policyUrl": "https://www.linkedin.com/legal/privacy/australia",
+      "lastUpdated": "2026-12-09",
+      "requestFormUrl": "https://www.linkedin.com/help/linkedin/ask/TSO-DPO",
+      "inAccount": "Settings > Account preferences > Close account (help: https://www.linkedin.com/help/linkedin/answer/63)"
+    },
+    {
+      "id": "x",
+      "blocked": true
+    },
+    {
+      "id": "tiktok",
+      "blocked": true
+    },
+    {
+      "id": "snapchat",
+      "policyUrl": "https://values.snap.com/privacy/privacy-policy/australia-privacy-notice",
+      "lastUpdated": "2025-12-10",
+      "privacyEmail": "dpo@snap.com",
+      "emailNote": "written as dpo [at] snap [dot] com",
+      "requestFormUrl": "https://help.snapchat.com/hc/requests/new?lang=en-US",
+      "inAccount": "Delete account at accounts.snapchat.com (help: https://help.snapchat.com/hc/articles/7012328360596)",
+      "alsoCovers": [
+        "Bitmoji"
+      ]
+    },
+    {
+      "id": "pinterest",
+      "policyUrl": "https://policy.pinterest.com/en/privacy-policy",
+      "lastUpdated": "2026-11-12",
+      "privacyEmailUnconfirmed": "privacy-support@pinterest.com",
+      "requestFormUrl": "https://help.pinterest.com/data-protection-officer-contact-form",
+      "inAccount": "Settings > Delete your data and account"
+    },
+    {
+      "id": "reddit",
+      "blocked": true
+    },
+    {
+      "id": "discord",
+      "policyUrl": "https://discord.com/privacy",
+      "lastUpdated": "2026-11-23",
+      "privacyEmailUnconfirmed": "privacy@discord.com",
+      "inAccount": "User Settings > My Account > Delete Account",
+      "verify": [
+        "identity check"
+      ]
+    },
+    {
+      "id": "airbnb",
+      "policyUrl": "https://www.airbnb.com.au/help/article/3175",
+      "lastUpdated": "2026-02-05",
+      "privacyEmail": "DPO@Airbnb.com",
+      "verify": [
+        "identity check"
+      ],
+      "law": "legal, tax and audit records",
+      "note": "reviews may stay visible"
+    },
+    {
+      "id": "booking",
+      "blocked": true
+    },
+    {
+      "id": "expedia",
+      "blocked": true
+    },
+    {
+      "id": "agoda",
+      "blocked": true
+    },
+    {
+      "id": "tripadvisor",
+      "blocked": true
+    },
+    {
+      "id": "emirates",
+      "blocked": true
+    },
+    {
+      "id": "shein",
+      "blocked": true
+    },
+    {
+      "id": "temu",
+      "blocked": true
+    },
+    {
+      "id": "aliexpress",
+      "blocked": true
+    },
+    {
+      "id": "asos",
+      "blocked": true
+    },
+    {
+      "id": "zara",
+      "blocked": true
+    },
+    {
+      "id": "hm",
+      "blocked": true
+    },
+    {
+      "id": "uniqlo",
+      "blocked": true
+    },
+    {
+      "id": "nike",
+      "blocked": true
+    },
+    {
+      "id": "adidas",
+      "blocked": true
+    },
+    {
+      "id": "etsy",
+      "blocked": true
+    },
+    {
+      "id": "ikea",
+      "policyUrl": "https://www.ikea.com/au/en/customer-service/privacy-policy/",
+      "lastUpdated": "2026-03-13",
+      "privacyEmail": "data.privacy.au@ingka.ikea.com",
+      "verify": [
+        "identity check"
+      ],
+      "alsoCovers": [
+        "IKEA Family"
+      ],
+      "note": "inactive IKEA accounts deleted after 3 years"
+    },
+    {
+      "id": "samsung",
+      "policyUrl": "https://www.samsung.com/au/info/privacy",
+      "privacyEmailUnconfirmed": "privacy.au@samsung.com"
+    },
+    {
+      "id": "dropbox",
+      "policyUrl": "https://www.dropbox.com/privacy",
+      "lastUpdated": "2025-05-30",
+      "privacyEmail": "privacy@dropbox.com",
+      "requestFormUrl": "https://www.dropbox.com/privacy/dsr/submission",
+      "inAccount": "Account settings: https://www.dropbox.com/account",
+      "blockers": "team accounts: only your admin can delete"
+    },
+    {
+      "id": "zoom",
+      "policyUrl": "https://zoom.com/en/trust/privacy/privacy-statement",
+      "lastUpdated": "2026-12-07",
+      "privacyEmailUnconfirmed": "privacy@zoom.us",
+      "verify": [
+        "sign in"
+      ]
+    },
+    {
+      "id": "duolingo",
+      "blocked": true
+    },
+    {
+      "id": "audible",
+      "blocked": true
+    },
+    {
+      "id": "strava",
+      "policyUrl": "https://strava.com/legal/privacy",
+      "lastUpdated": "2026-01-01",
+      "privacyEmail": "DPO@strava.com",
+      "inAccount": "Settings > My Account > Delete your account (help: https://support.strava.com/hc/en-us/articles/216918827)",
+      "blockers": "cancel any subscription first; it isn't cancelled by deleting"
+    },
+    {
+      "id": "tinder",
+      "policyUrl": "https://policies.tinder.com/privacy",
+      "lastUpdated": "2026-04-04",
+      "requestFormUrl": "https://www.help.tinder.com/hc/en-us/requests/new",
+      "inAccount": "Settings > Delete Account",
+      "blockers": "cancel any subscription in the app store first",
+      "law": "transaction records 10 years"
+    },
+    {
+      "id": "bumble",
+      "policyUrl": "https://bumble.com/privacy",
+      "privacyEmailUnconfirmed": "DPO@bumble.com",
+      "inAccount": "Settings > Delete account (summary)"
+    },
+    {
+      "id": "hinge",
+      "policyUrl": "https://hinge.co/privacy",
+      "lastUpdated": "2025-11-24",
+      "requestFormUrl": "https://hingeapp.zendesk.com/hc/en-us/articles/360004792234-How-can-I-make-a-Data-Request",
+      "inAccount": "Settings > Account > Delete account",
+      "law": "transaction records 10 years"
+    },
+    {
+      "id": "twitch",
+      "blocked": true
+    },
+    {
+      "id": "steam",
+      "policyUrl": "https://store.steampowered.com/privacy_agreement",
+      "lastUpdated": "2025-02-14",
+      "privacyEmail": "questions@valvesoftware.com",
+      "emailNote": "email requests need Valve's proof of ownership process",
+      "requestFormUrl": "https://help.steampowered.com/wizard/HelpAccountDataQuestion",
+      "inAccount": "help.steampowered.com: My Account > Data related to your Steam account > delete account",
+      "law": "transaction records up to 10 years"
+    },
+    {
+      "id": "playstation",
+      "policyUrl": "https://www.playstation.com/en-au/legal/privacy-policy",
+      "lastUpdated": "2026-08",
+      "privacyEmail": "siee.dpo@sony.com",
+      "requestFormUrl": "https://www.playstation.com/data-subject-request",
+      "verify": [
+        "identity check"
+      ],
+      "note": "other Sony accounts must be closed separately"
+    },
+    {
+      "id": "epic-games",
+      "blocked": true
+    },
+    {
+      "id": "nintendo",
+      "blocked": true
+    },
+    {
+      "id": "didi",
+      "blocked": true
+    }
+  ],
+  "round2": {
+    "about": "Same day, second pass: word-for-word re-reads, group policies, retried pages. A disguised headless browser for the bot-blocked sites was not used.",
+    "confirmedVerbatim": {
+      "snug": "privacy@snug.com",
+      "australia-post": "privacy@auspost.com.au",
+      "ing": "privacyaccessrequests.au@ing.com (customer.advocate.au@ing.com for access requests)",
+      "ray-white": "privacy@raywhite.com",
+      "nintendo": "nintendoaustraliaprivacy@nal.nintendo.com.au",
+      "nike": "privacy@nike.com"
+    },
+    "fromGroupPolicy": {
+      "bigw": "Woolworths Group policy names BIG W: privacy@woolworths.com.au",
+      "boost-mobile": "Telstra policy names Boost Mobile: privacy@online.telstra.com.au",
+      "rebel/supercheap-auto/bcf": "Super Retail Group policy https://superretailgroup.com.au/privacy/ (7 Oct 2026); email hidden by Cloudflare, post: Privacy Team, Super Retail Group Limited, PO Box 344, Strathpine QLD 4500"
+    },
+    "forms": {
+      "carsales": "https://help.carsales.com.au/hc/en-gb/requests/new?ticket_form_id=26179",
+      "microsoft": "https://go.microsoft.com/fwlink/?linkid=2126612 (and close the account at https://account.microsoft.com/)"
+    },
+    "removed": {
+      "commbank": "myprivacyrequest@cba.com.au is listed for UK and EEA residents only"
+    },
+    "stillSummaryOnly": {
+      "cotton-on": "privacyofficer@cottonon.com",
+      "country-road": "privacymanager@countryroadgroup.com.au",
+      "spotify": "privacy@spotify.com",
+      "discord": "privacy@discord.com",
+      "pinterest": "privacy-support@pinterest.com",
+      "zoom": "privacy@zoom.us",
+      "samsung": "privacy.au@samsung.com",
+      "bumble": "DPO@bumble.com",
+      "canva": "privacy@canva.com (form https://www.canva.com/help/legal-form/)",
+      "booking": "dataprotectionoffice@booking.com (form https://www.booking.com/content/dsar.en-gb.html)",
+      "aussie-broadband": "privacy@aussiebb.com.au"
+    },
+    "note": "stillSummaryOnly pages are longer than the reader returns word for word (about 40,000 characters); the contact section sits past that point. One look in a browser settles each."
+  }
+}
