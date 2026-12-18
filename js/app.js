@@ -107,6 +107,15 @@
     tip.hidden = !open;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
+  // A heading with an info button, and the note that drops down under it. Returns both, for el().
+  var moreSeq = 0;
+  function headMore(tag, attrs, title, note) {
+    var id = 'more' + (++moreSeq);
+    return [
+      el(tag, attrs, title, el('button', { class: 'info', type: 'button', 'aria-label': 'More about: ' + title, 'aria-expanded': 'false', 'aria-controls': id })),
+      el('p', { class: 'tip', id: id, role: 'note', hidden: true }, note)
+    ];
+  }
   function closeTip() {
     Array.prototype.forEach.call(document.querySelectorAll('button.info[aria-expanded="true"]'), function (b) { setTip(b, false); });
   }
@@ -929,8 +938,7 @@
     if (added.length) {
       var sec = $('lateGroup');
       if (!sec) {
-        sec = el('section', { class: 'group', id: 'lateGroup' }, el('h2', { text: 'Found while you were cleaning up' }),
-          el('p', { text: 'We found these after you started. We\u2019ve picked a starting point for each, like the ones above.' }), el('div', { class: 'rows' }));
+        sec = el('section', { class: 'group', id: 'lateGroup' }, headMore('h2', null, 'Found while you were cleaning up', 'We found these after you started. We\u2019ve picked a starting point for each, like the ones above.'), el('div', { class: 'rows' }));
         $('groups').appendChild(sec);
       }
       var box = sec.querySelector('.rows');
@@ -1249,7 +1257,7 @@
     GROUPS.forEach(function (gr) {
       var rows = S.rows.filter(function (r) { return r.group === gr[0] && !r.late; });
       if (!rows.length) return;
-      g.appendChild(el('section', { class: 'group' }, el('h2', { text: gr[1] }), el('p', { text: gr[2] }),
+      g.appendChild(el('section', { class: 'group' }, headMore('h2', null, gr[1], gr[2]),
         el('div', { class: 'rows' }, rows.map(rowNode))));
     });
     if (S.mode !== 'manual' && (S.noContact.length || S.others.length)) {
@@ -1258,7 +1266,7 @@
       if (S.others.length) box.appendChild(el('div', { class: 'none' },
         el('p', null, el('strong', { text: plural(S.others.length, 'other sender', 'other senders') + ' not on our list yet.' }), ' Their newsletters usually have an unsubscribe link at the bottom.'),
         el('details', { class: 'others' }, el('summary', { text: 'Show them' }), el('ul', null, S.others.slice(0, 200).map(function (n) { return el('li', { text: n }); })))));
-      g.appendChild(el('section', { class: 'group' }, el('h2', { text: 'No contact yet' }), el('p', { text: "We found these in your inbox, but don't have a privacy contact for them." }), box));
+      g.appendChild(el('section', { class: 'group' }, headMore('h2', null, 'No contact yet', "We found these in your inbox, but don't have a privacy contact for them."), box));
     }
     if (S.mode === 'gmail' && S.people) g.appendChild(el('p', { class: 'note', text: 'We left out ' + plural(S.people, 'person', 'people') + ', like friends and family. We never suggest emailing them.' }));
     if (S.mode === 'gmail') runRules();
@@ -1298,9 +1306,7 @@
       list.appendChild(li);
     });
     return el('section', { class: 'rules', 'aria-labelledby': 'rulesTitle' },
-      el('h2', { id: 'rulesTitle', text: 'Quick rules' }),
-      el('p', { class: 'why', text: 'Change lots of businesses at once, including ones we find later. Your own choices always stay.' }),
-      el('p', { class: 'small', text: 'If two rules fit, the higher one wins. Banks, insurers, health and businesses we\u2019re not sure about are never changed.' }),
+      headMore('h2', { id: 'rulesTitle' }, 'Quick rules', 'Change lots of businesses at once, including ones we find later. Your own choices always stay. If two rules fit, the higher one wins. Banks, insurers, health and businesses we\u2019re not sure about are never changed.'),
       list, el('p', { class: 'why', id: 'rulesDone', role: 'status' }));
   }
   // Applies the rules to every row, then repaints rows, counts and the dock.
@@ -1333,8 +1339,7 @@
     var top = S.mode === 'gmail' ? DB.topFive(S.rows) : [];
     var box = el('section', { class: 'firstfive', 'aria-labelledby': 'ffTitle' });
     if (top.length) {
-      box.appendChild(el('h2', { id: 'ffTitle', text: 'Do these ' + top.length + ' first' }));
-      box.appendChild(el('p', { class: 'why', text: 'Our best guess at who holds the most about you, from documents you sent, orders, saved cards, ID checks and old accounts.' }));
+      headMore('h2', { id: 'ffTitle' }, 'Do these ' + top.length + ' first', 'Our best guess at who holds the most about you, from documents you sent, orders, saved cards, ID checks and old accounts.').forEach(function (n) { box.appendChild(n); });
       box.appendChild(el('ol', null, top.map(function (t) {
         var r = rowById(t.id);
         return el('li', null, el('strong', { text: r.company.name }), t.why.length ? el('span', { class: 'why', text: ' (' + t.why.join(', ') + ')' }) : null);
@@ -2075,7 +2080,7 @@
   window.DBApp = {
     CFG: CFG, DEMO: DEMO, LIMITED: LIMITED, READ_SCOPE: READ_SCOPE, SEND_SCOPE: SEND_SCOPE,
     state: function () { return S; }, fresh: function () { var keep = S.token, exp = S.tokenExpires; fresh(); S.token = keep; S.tokenExpires = exp; return S; },
-    $: $, el: el, clear: clear, show: show, problem: problem, flash: flash, setBar: setBar, copyBtn: copyBtn, copyText: copyText,
+    $: $, el: el, clear: clear, show: show, headMore: headMore, problem: problem, flash: flash, setBar: setBar, copyBtn: copyBtn, copyText: copyText,
     revoke: revoke, setConn: setConn, wipe: wipe, dataReady: dataReady, loadGis: loadGis, tokenError: tokenError,
     needShareChoice: needShareChoice, shareAddress: shareAddress, review: function () { return REVIEW; }, contactable: contactable,
     renderShare: renderShare, resetShare: resetShare, confirmEmail: confirmEmail, deliverSummary: deliverSummary, getIdToken: getIdToken,

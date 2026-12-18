@@ -344,7 +344,7 @@
     GROUPS.forEach(function (g) {
       var rows = V.requests.filter(function (r) { return r.result.status === g[0]; });
       if (!rows.length) return;
-      box.appendChild(el('section', { class: 'group' }, el('h2', { text: g[1] }), el('p', { text: g[2] }),
+      box.appendChild(el('section', { class: 'group' }, A.headMore('h2', null, g[1], g[2]),
         el('div', { class: 'rows' }, rows.map(rowNode))));
     });
     updateActs();

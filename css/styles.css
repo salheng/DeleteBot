@@ -427,7 +427,7 @@ body:not([data-screen="start"]) .topnav{display:none}
 .info:hover{opacity:1}
 .info[aria-expanded="true"]{opacity:1;background:var(--ink);border-color:var(--ink);color:#fff}
 .top .info[aria-expanded="true"],.herowrap .pitch .info[aria-expanded="true"],footer .info[aria-expanded="true"]{background:var(--keep);border-color:var(--keep);color:var(--ink)}
-.info::before{content:none}
+.info:empty::before{content:"i"} /* script-made buttons carry no text, so a heading reads as just its words */
 .tip{display:block;flex-basis:100%;width:100%;margin:8px 0 0;font:500 15px/1.5 var(--font);letter-spacing:0;text-transform:none;color:var(--soft);max-width:60ch;text-wrap:pretty;animation:tipin .18s ease-out}
 .tip a{color:var(--ink);font-weight:650}
 @keyframes tipin{from{opacity:0;transform:translateY(-4px)}}
@@ -585,3 +585,25 @@ dialog[open] .provs:last-of-type .prov:nth-child(3){animation-delay:.2s}
   main>section,.pitch>*,.hero h1 mark,.herowrap .sheet,dialog[open] .prov,.ticker,.track,.tip{animation:none}
   .rv{opacity:1;transform:none}
 }
+
+/* headings with a dropdown note, on the review and reply screens */
+.group>h2,.rules>h2,.firstfive>h2{display:flex;align-items:center}
+.group>h2{margin-bottom:14px}
+.group>.tip{margin:-6px 0 14px}
+.rules>.tip,.firstfive>.tip{margin-top:6px;max-width:70ch}
+.note.credit{margin-top:24px}
+
+/* privacy and terms: sections open on press */
+.doc{padding-top:40px}
+.doc .draftnote{background:var(--keep2)}
+.doc>h2{margin-top:36px}
+.doc details.sec{border-top:1px solid var(--line)}
+.doc details.sec:first-of-type{margin-top:36px}
+.doc details.sec:last-of-type{border-bottom:1px solid var(--line)}
+.doc summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 2px;cursor:pointer;list-style:none}
+.doc summary::-webkit-details-marker{display:none}
+.doc summary h2{margin:0;font-size:19px}
+.doc summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .15s}
+.doc details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.doc details.sec>:last-child{margin-bottom:20px}
+.doc details.sec>summary+*{margin-top:0}
